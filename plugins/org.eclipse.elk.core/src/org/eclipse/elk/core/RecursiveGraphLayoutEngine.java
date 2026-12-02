@@ -260,8 +260,12 @@ public class RecursiveGraphLayoutEngine implements IGraphLayoutEngine {
                                 ITopdownSizeApproximator approximator = 
                                         childNode.getProperty(CoreOptions.TOPDOWN_SIZE_APPROXIMATOR);
                                 KVector size = approximator.getSize(childNode);
-                                childNode.setDimensions(Math.max(childNode.getWidth(), size.x + padding.left + padding.right),
-                                        Math.max(childNode.getHeight(), size.y + padding.top + padding.bottom));
+                                KVector sizeMinimum = new KVector(0, 0);
+                                if (childNode.hasProperty(CoreOptions.NODE_SIZE_MINIMUM)) {
+                                    sizeMinimum = childNode.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+                                }
+                                childNode.setDimensions(Math.max(Math.max(childNode.getWidth(), sizeMinimum.x), size.x + padding.left + padding.right),
+                                        Math.max(Math.max(childNode.getHeight(), sizeMinimum.y), size.y + padding.top + padding.bottom));
                             } else {
                                 // If no approximator is set, use the set sizes for atomic nodes and use the properties
                                 // that have been set for nodes containing further children
@@ -278,8 +282,13 @@ public class RecursiveGraphLayoutEngine implements IGraphLayoutEngine {
                     
                     ElkPadding padding = layoutNode.getProperty(CoreOptions.PADDING);
                     
-                    double childAreaAvailableWidth = layoutNode.getWidth() - (padding.left + padding.right);
-                    double childAreaAvailableHeight = layoutNode.getHeight() - (padding.top + padding.bottom);
+                    KVector minSize = new KVector();
+                    if (layoutNode.hasProperty(CoreOptions.NODE_SIZE_MINIMUM)) {
+                        minSize = layoutNode.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+                    }
+
+                    double childAreaAvailableWidth = Math.max(minSize.x, layoutNode.getWidth()) - (padding.left + padding.right);
+                    double childAreaAvailableHeight = Math.max(minSize.y, layoutNode.getHeight()) - (padding.top + padding.bottom);
                     
                     topdownLayoutMonitor.log("Available Child Area: (" + childAreaAvailableWidth 
                             + "|" + childAreaAvailableHeight + ")");

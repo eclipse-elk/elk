@@ -175,6 +175,12 @@ public enum TopdownSizeApproximator implements ITopdownSizeApproximator {
     LAYOUT_NEXT_LEVEL {
         @Override public KVector getSize(final ElkNode originalGraph) {
             
+            if (originalGraph.hasProperty(CoreOptions.NODE_SIZE_MINIMUM)) {
+                KVector minSize = originalGraph.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+
+                originalGraph.setDimensions(Math.max(originalGraph.getWidth(), minSize.x), Math.max(originalGraph.getHeight(), minSize.y));
+            }
+
             // do size approximations for children
             for (ElkNode childNode : originalGraph.getChildren()) {
                 if (childNode.getProperty(CoreOptions.TOPDOWN_SIZE_APPROXIMATOR) != null 
@@ -183,6 +189,13 @@ public enum TopdownSizeApproximator implements ITopdownSizeApproximator {
                             childNode.getProperty(CoreOptions.TOPDOWN_SIZE_APPROXIMATOR);
                     KVector size = approximator.getSize(childNode);
                     ElkPadding padding = childNode.getProperty(CoreOptions.PADDING);
+                    if (childNode.hasProperty(CoreOptions.NODE_SIZE_MINIMUM)) {
+                        KVector minSize = childNode.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+
+                        size.x = Math.max(size.x, minSize.x);
+                        size.y = Math.max(size.y, minSize.y);
+                    }
+
                     // never reuse the old size, always reset, otherwise calling layout multiple times leads to growing regions
                     childNode.setDimensions(Math.max(childNode.getWidth(), size.x + padding.left + padding.right),
                             Math.max(childNode.getHeight(), size.y + padding.top + padding.bottom));
