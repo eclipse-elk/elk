@@ -19,6 +19,7 @@ import static org.junit.Assert.assertTrue;
 import java.util.EnumSet;
 
 import org.eclipse.elk.alg.layered.options.LayeredOptions;
+import org.eclipse.elk.alg.test.PlainJavaInitialization;
 import org.eclipse.elk.core.RecursiveGraphLayoutEngine;
 import org.eclipse.elk.core.options.CoreOptions;
 import org.eclipse.elk.core.options.PortConstraints;
@@ -29,12 +30,18 @@ import org.eclipse.elk.graph.ElkLabel;
 import org.eclipse.elk.graph.ElkNode;
 import org.eclipse.elk.graph.ElkPort;
 import org.eclipse.elk.graph.util.ElkGraphUtil;
+import org.junit.BeforeClass;
 import org.junit.Test;
 
 /**
  * Checks outside labels with the same right border on fixed-position ports.
  */
 public class Issue1250Test {
+
+    @BeforeClass
+    public static void initializeLayout() {
+        PlainJavaInitialization.initializePlainJavaLayout();
+    }
 
     @Test
     public void testNorthPortLabels() {
