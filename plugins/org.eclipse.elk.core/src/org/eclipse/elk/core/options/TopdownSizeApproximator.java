@@ -73,8 +73,10 @@ public enum TopdownSizeApproximator implements ITopdownSizeApproximator {
                 newChild.copyProperties(child);
                 // set size according to microlayout or node count approximator
                 KVector size = TopdownSizeApproximator.COUNT_CHILDREN.getSize(child);
-                newChild.setDimensions(Math.max(child.getWidth(), size.x),
-                        Math.max(child.getHeight(), size.y));
+                KVector minimum = child.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+                newChild.setDimensions(
+                        Math.max(Math.max(child.getWidth(), size.x), minimum.x),
+                        Math.max(Math.max(child.getHeight(), size.y), minimum.y));
                 oldToNewNodeMap.put(child, newChild);
             }
             // copy edges, explicitly assuming no hyperedges here
@@ -175,6 +177,12 @@ public enum TopdownSizeApproximator implements ITopdownSizeApproximator {
     LAYOUT_NEXT_LEVEL {
         @Override public KVector getSize(final ElkNode originalGraph) {
             
+            if (originalGraph.hasProperty(CoreOptions.NODE_SIZE_MINIMUM)) {
+                KVector minSize = originalGraph.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+
+                originalGraph.setDimensions(Math.max(originalGraph.getWidth(), minSize.x), Math.max(originalGraph.getHeight(), minSize.y));
+            }
+
             // do size approximations for children
             for (ElkNode childNode : originalGraph.getChildren()) {
                 if (childNode.getProperty(CoreOptions.TOPDOWN_SIZE_APPROXIMATOR) != null 
@@ -183,17 +191,15 @@ public enum TopdownSizeApproximator implements ITopdownSizeApproximator {
                             childNode.getProperty(CoreOptions.TOPDOWN_SIZE_APPROXIMATOR);
                     KVector size = approximator.getSize(childNode);
                     ElkPadding padding = childNode.getProperty(CoreOptions.PADDING);
-                    // never reuse the old size, always reset, otherwise calling layout multiple times leads to growing regions
-                    childNode.setDimensions(Math.max(childNode.getWidth(), size.x + padding.left + padding.right),
-                            Math.max(childNode.getHeight(), size.y + padding.top + padding.bottom));
-                } else {
-                    if (childNode.getChildren().size() != 0) {
-                        childNode.setDimensions(
-                                childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_WIDTH),
-                                childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_WIDTH) /
-                                childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_ASPECT_RATIO)
-                        );
-                    }
+                    KVector minimum = childNode.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+                    childNode.setDimensions(
+                            Math.max(Math.max(childNode.getWidth(), minimum.x), size.x + padding.left + padding.right),
+                            Math.max(Math.max(childNode.getHeight(), minimum.y), size.y + padding.top + padding.bottom));
+                } else if (!childNode.getChildren().isEmpty()) {
+                    double width = childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_WIDTH);
+                    double height = width / childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_ASPECT_RATIO);
+                    KVector minimum = childNode.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+                    childNode.setDimensions(Math.max(width, minimum.x), Math.max(height, minimum.y));
                 }
             }
             
