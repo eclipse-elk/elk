@@ -24,6 +24,7 @@ import org.eclipse.elk.alg.layered.compaction.components.IComponent;
 import org.eclipse.elk.alg.layered.compaction.components.IConnectedComponents;
 import org.eclipse.elk.alg.layered.compaction.components.IExternalExtension;
 import org.eclipse.elk.alg.layered.compaction.components.OneDimensionalComponentsCompaction;
+import org.eclipse.elk.alg.layered.compaction.oned.algs.LongestPathCompaction.CyclicConstraintsException;
 import org.eclipse.elk.alg.layered.compaction.recthull.Point;
 import org.eclipse.elk.alg.layered.compaction.recthull.RectilinearConvexHull;
 import org.eclipse.elk.alg.layered.graph.LEdge;
@@ -61,9 +62,6 @@ import com.google.common.math.DoubleMath;
  */
 public class ComponentsCompactor {
 
-    /** Instance of the compactor we use. */
-    private OneDimensionalComponentsCompaction<LNode, Set<LEdge>> compactor;
-    
     /** The offset after compaction has been applied. */
     private KVector yetAnotherOffset;
     /** The graph size after compaciton. */
@@ -80,6 +78,9 @@ public class ComponentsCompactor {
     // ------------------------------------------------------------------------------------------------
     
     /**
+     * Compacts components whose placement has already been applied to their geometry.
+     * If their separation constraints form a cycle, keeps the placement and original graph size.
+     *
      * @param graphs
      *            the components to be compacted
      * @param originalGraphsSize
@@ -107,18 +108,31 @@ public class ComponentsCompactor {
         
         // from the lgraphs, create connected components
         IConnectedComponents<LNode, Set<LEdge>> ccs = new InternalConnectedComponents();
+        List<LNode> dummyNodes = new ArrayList<>();
         for (LGraph graph : graphs) {
-            IComponent<LNode, Set<LEdge>> c = transformLGraph(graph);
+            IComponent<LNode, Set<LEdge>> c = transformLGraph(graph, dummyNodes);
             ccs.getComponents().add(c);
             ((InternalComponent) c).containsRegularNodes |=
                     !c.getExternalExtensionSides().isEmpty();
         }
         
-        // for every component we create an element in the compactor
-        compactor = OneDimensionalComponentsCompaction.init(ccs, spacing);
+        OneDimensionalComponentsCompaction<LNode, Set<LEdge>> compactor =
+                OneDimensionalComponentsCompaction.init(ccs, spacing);
         
-        // execute compaction
-        compactor.compact(new BasicProgressMonitor());
+        try {
+            compactor.compact(new BasicProgressMonitor());
+        } catch (CyclicConstraintsException e) {
+            for (LNode dummy : dummyNodes) {
+                LEdge edge = dummy.getPorts().get(0).getIncomingEdges().get(0);
+                edge.setSource(null);
+                edge.setTarget(null);
+                dummy.getGraph().getLayerlessNodes().remove(dummy);
+            }
+            // The placers have already applied their offsets to the original geometry.
+            yetAnotherOffset = new KVector();
+            compactedGraphSize = originalGraphsSize.clone();
+            return;
+        }
 
         yetAnotherOffset = new KVector();
         compactedGraphSize = compactor.getGraphSize();
@@ -198,12 +212,12 @@ public class ComponentsCompactor {
      * Converts a {@link LGraph} into an component, i.e. a set of rectangles 
      * describing the space occupied by the component and a set of external extensions.
      */
-    private IComponent<LNode, Set<LEdge>> transformLGraph(final LGraph graph) {
+    private IComponent<LNode, Set<LEdge>> transformLGraph(final LGraph graph, final List<LNode> dummyNodes) {
         
         InternalComponent component = new InternalComponent(graph);
         
         if (!component.containsRegularNodes) {
-            createDummyNode(graph);
+            dummyNodes.add(createDummyNode(graph));
         }
         
         // #1 convert the nodes to hull points

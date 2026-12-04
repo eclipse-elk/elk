@@ -32,6 +32,16 @@ import com.google.common.collect.Lists;
  */
 public class LongestPathCompaction implements ICompactionAlgorithm {
 
+    /** The group constraints cannot be processed by the sink traversal. */
+    public static final class CyclicConstraintsException extends IllegalStateException {
+
+        private static final long serialVersionUID = 1L;
+
+        CyclicConstraintsException() {
+            super("Cycle in one-dimensional compaction constraints.");
+        }
+    }
+
     @Override
     public void compact(final OneDimensionalCompactor compactor) {
 
@@ -51,10 +61,11 @@ public class LongestPathCompaction implements ICompactionAlgorithm {
                 sinks.add(group);
             }
         }
-        // process sinks until every node in the constraint graph was handled
+        int processedGroups = 0;
         while (!sinks.isEmpty()) {
             
             CGroup group = sinks.poll();
+            processedGroups++;
             
             // record the movement of this group during the current compaction
             // this has to be recorded _before_ the nodes' positions are updated
@@ -125,6 +136,9 @@ public class LongestPathCompaction implements ICompactionAlgorithm {
         // ------------------------------------------------------
         // #3 setting hitbox positions to new starting positions
         // ------------------------------------------------------
+        if (processedGroups != compactor.cGraph.cGroups.size()) {
+            throw new CyclicConstraintsException();
+        }
         for (CNode cNode : compactor.cGraph.cNodes) {
             cNode.applyPosition();
         }

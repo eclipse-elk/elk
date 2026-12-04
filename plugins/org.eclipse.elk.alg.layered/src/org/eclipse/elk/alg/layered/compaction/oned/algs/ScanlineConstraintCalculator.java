@@ -198,8 +198,11 @@ public class ScanlineConstraintCalculator implements IConstraintCalculationAlgor
          * Note: the methods to query for neighbor elements (e.g., {@link TreeSet#lower(Object)})
          * are not constant time.
          */
-        private TreeSet<CNode> intervals = Sets.newTreeSet((c1, c2) -> Double.compare(
-                c1.hitbox.x + (c1.hitbox.width / 2), c2.hitbox.x + (c2.hitbox.width / 2)));
+        private final TreeSet<CNode> intervals = Sets.newTreeSet((c1, c2) -> {
+            int byCenter = Double.compare(c1.hitbox.x + c1.hitbox.width / 2, c2.hitbox.x + c2.hitbox.width / 2);
+            // Keep distinct active intervals even when their hitbox centers coincide.
+            return byCenter != 0 ? byCenter : Integer.compare(c1.id, c2.id);
+        });
         /** Candidate array with possible constraints. */
         private CNode[] cand;
         
