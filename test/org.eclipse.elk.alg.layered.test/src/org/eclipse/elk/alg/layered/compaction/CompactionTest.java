@@ -15,14 +15,18 @@
 package org.eclipse.elk.alg.layered.compaction;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 
 import org.eclipse.elk.alg.layered.compaction.oned.CGraph;
 import org.eclipse.elk.alg.layered.compaction.oned.CGroup;
 import org.eclipse.elk.alg.layered.compaction.oned.CNode;
 import org.eclipse.elk.alg.layered.compaction.oned.OneDimensionalCompactor;
+import org.eclipse.elk.alg.layered.compaction.oned.algs.LongestPathCompaction.CyclicConstraintsException;
 import org.eclipse.elk.core.math.ElkRectangle;
 import org.eclipse.elk.core.options.Direction;
 import org.junit.Test;
@@ -557,6 +561,37 @@ public class CompactionTest {
         assertEquals(0, three.hitbox.y, EPSILON);
     }
     
+    @Test
+    public void testEqualCentersKeepBothScanlineIntervals() {
+        CGraph graph = new CGraph(EnumSet.allOf(Direction.class));
+        CTestNode tall = new CTestNode(new ElkRectangle(0, 0, 10, 20));
+        CTestNode shortNode = new CTestNode(new ElkRectangle(0, 5, 10, 5));
+        CTestNode right = new CTestNode(new ElkRectangle(30, 12, 10, 4));
+        graph.cNodes.addAll(List.of(tall, shortNode, right));
+
+        new OneDimensionalCompactor(graph).changeDirection(Direction.LEFT);
+
+        assertTrue(tall.constraints.contains(right));
+    }
+
+    @Test
+    public void testCyclicGroupConstraintsLeaveHitboxesUnchanged() {
+        CGraph graph = new CGraph(EnumSet.allOf(Direction.class));
+        CTestNode aTop = new CTestNode(new ElkRectangle(0, 0, 10, 10));
+        CTestNode aBottom = new CTestNode(new ElkRectangle(50, 50, 10, 10));
+        CTestNode bTop = new CTestNode(new ElkRectangle(50, 0, 10, 10));
+        CTestNode bBottom = new CTestNode(new ElkRectangle(0, 50, 10, 10));
+        CTestNode independent = new CTestNode(new ElkRectangle(80, 80, 10, 10));
+        graph.cNodes.addAll(List.of(aTop, aBottom, bTop, bBottom, independent));
+        graph.cGroups.add(new CGroup(aTop, aBottom));
+        graph.cGroups.add(new CGroup(bTop, bBottom));
+        OneDimensionalCompactor compactor = new OneDimensionalCompactor(graph).changeDirection(Direction.LEFT);
+
+        assertThrows(CyclicConstraintsException.class, compactor::compact);
+        assertEquals(List.of(0.0, 50.0, 50.0, 0.0, 80.0),
+                graph.cNodes.stream().map(node -> node.hitbox.x).toList());
+    }
+
     ////////////////////////////////// Internal Convenience API //////////////////////////////////
     
     private OneDimensionalCompactor compacter(final CGraph graph) {
