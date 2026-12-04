@@ -172,13 +172,19 @@ class ElkGraphImporter {
     private static PortSide resolvePortSide(final ElkPort port, final Direction direction,
             final PortConstraints constraints) {
         PortSide forward = PortSide.fromDirection(direction);
-        return switch (getFixedRelativeSide(port, constraints)) {
-        case FORWARD -> forward;
-        case BACKWARD -> forward.opposed();
-        case LEFT -> forward.left();
-        case RIGHT -> forward.right();
-        case UNDEFINED -> port.getProperty(LayeredOptions.PORT_SIDE);
-        };
+        switch (getFixedRelativeSide(port, constraints)) {
+        case FORWARD:
+            return forward;
+        case BACKWARD:
+            return forward.opposed();
+        case LEFT:
+            return forward.left();
+        case RIGHT:
+            return forward.right();
+        case UNDEFINED:
+        default:
+            return port.getProperty(LayeredOptions.PORT_SIDE);
+        }
     }
 
     /**
