@@ -52,7 +52,8 @@ jobs:
       # As line breaks do not seem to be supported, env variables are used as workaround to make the mvn call readable
       run: mvn $opts $doc $test $test_models clean verify
       env:
-        opts: --fail-at-end --no-transfer-progress
+        # Smaller batches keep Eclipse Dash requests below the service gateway timeout.
+        opts: --fail-at-end --no-transfer-progress -Ddash.batch=100
         doc: --define elk.metadata.documentation.outputPath=/home/runner/work/elk/elk/elk/docs
         test: --define tests.paths.elk-repo=/home/runner/work/elk/elk/elk
         test_models: --define tests.paths.models-repo=/home/runner/work/elk/elk/elk-models
