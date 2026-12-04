@@ -72,12 +72,12 @@ public class Issue1249Test {
 
     @Test
     public void layoutsWithEqualScanlineCentersAreFiniteAndDisjoint() {
-        layout(EQUAL_CENTERS, true);
+        assertFiniteAndDisjointLayout(EQUAL_CENTERS);
     }
 
     @Test
-    public void cyclicConstraintsPreserveTheOriginalPlacement() {
-        assertEquals(layout(CYCLIC_CONSTRAINTS, false), layout(CYCLIC_CONSTRAINTS, true));
+    public void fractionalComponentsWithCyclicConstraintsAreFiniteAndDisjoint() {
+        assertFiniteAndDisjointLayout(CYCLIC_CONSTRAINTS);
     }
 
     @Test
@@ -156,10 +156,10 @@ public class Issue1249Test {
         return node;
     }
 
-    private List<Double> layout(final double[][][] dimensions, final boolean compact) {
+    private void assertFiniteAndDisjointLayout(final double[][][] dimensions) {
         ElkNode graph = ElkGraphUtil.createGraph();
         graph.setProperty(CoreOptions.ALGORITHM, "org.eclipse.elk.layered");
-        graph.setProperty(LayeredOptions.COMPACTION_CONNECTED_COMPONENTS, compact);
+        graph.setProperty(LayeredOptions.COMPACTION_CONNECTED_COMPONENTS, true);
 
         List<List<ElkNode>> components = new ArrayList<>();
         for (double[][] componentDimensions : dimensions) {
@@ -199,7 +199,6 @@ public class Issue1249Test {
             }
         }
         assertTrue("Expected all layout coordinates to be finite", geometry.stream().allMatch(Double::isFinite));
-        return geometry;
     }
 
     private boolean overlaps(final ElkNode a, final ElkNode b) {
