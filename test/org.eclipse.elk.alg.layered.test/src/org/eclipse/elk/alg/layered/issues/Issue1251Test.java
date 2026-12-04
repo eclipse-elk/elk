@@ -19,11 +19,13 @@ import static org.junit.Assert.assertTrue;
 import java.util.List;
 
 import org.eclipse.elk.alg.layered.options.LayeredOptions;
+import org.eclipse.elk.alg.test.PlainJavaInitialization;
 import org.eclipse.elk.core.RecursiveGraphLayoutEngine;
 import org.eclipse.elk.core.options.CoreOptions;
 import org.eclipse.elk.core.util.NullElkProgressMonitor;
 import org.eclipse.elk.graph.ElkNode;
 import org.eclipse.elk.graph.util.ElkGraphUtil;
+import org.junit.BeforeClass;
 import org.junit.Test;
 
 /**
@@ -33,6 +35,11 @@ public class Issue1251Test {
 
     private static final double SPACING = 20;
     private static final double EPSILON = 0.000001;
+
+    @BeforeClass
+    public static void initializeLayout() {
+        PlainJavaInitialization.initializePlainJavaLayout();
+    }
 
     @Test
     public void preservesSpacingBetweenIsolatedNodes() {
