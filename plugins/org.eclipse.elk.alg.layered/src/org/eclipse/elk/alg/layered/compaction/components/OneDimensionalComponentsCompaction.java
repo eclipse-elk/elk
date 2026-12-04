@@ -14,6 +14,7 @@
  *******************************************************************************/
 package org.eclipse.elk.alg.layered.compaction.components;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -22,6 +23,7 @@ import org.eclipse.elk.alg.layered.compaction.oned.CGraph;
 import org.eclipse.elk.alg.layered.compaction.oned.CGroup;
 import org.eclipse.elk.alg.layered.compaction.oned.CNode;
 import org.eclipse.elk.alg.layered.compaction.oned.OneDimensionalCompactor;
+import org.eclipse.elk.core.math.ElkRectangle;
 import org.eclipse.elk.core.math.KVector;
 import org.eclipse.elk.core.options.Direction;
 import org.eclipse.elk.core.util.IElkProgressMonitor;
@@ -43,6 +45,7 @@ import com.google.common.collect.Sets;
 public final class OneDimensionalComponentsCompaction<N, E> {
 
     private CGraph compactionGraph;
+    private double spacing;
 
     private ComponentsToCGraphTransformer<N, E> transformer;
     
@@ -86,6 +89,7 @@ public final class OneDimensionalComponentsCompaction<N, E> {
 
         OneDimensionalComponentsCompaction<N, E> compaction =
                 new OneDimensionalComponentsCompaction<N, E>();
+        compaction.spacing = spacing;
         compaction.transformer = new ComponentsToCGraphTransformer<N, E>(spacing);
         compaction.compactionGraph = compaction.transformer.transform(ccs);
         
@@ -149,11 +153,13 @@ public final class OneDimensionalComponentsCompaction<N, E> {
         // in #compact() first, though
         compactor.setLockingStrategy((pair) -> pair.getFirst().cGroup.outDegree != 0);
         
+        List<CNode> hulls = Lists.newArrayList(compactionGraph.cNodes);
+
         // now execute compaction until no improvement is made or we hit the maximum number of iterations
         int run = 0;
         double delta;
         do {
-            delta = compact(run);
+            delta = compact(hulls);
             run++;
         } while ((run < 2 || delta > EPSILON) && run < MAX_ITERATION);
 
@@ -162,7 +168,7 @@ public final class OneDimensionalComponentsCompaction<N, E> {
                     pair.getFirst().lock.get(pair.getSecond())
                 || (pair.getFirst().cGroup.outDegree != 0 
                     && pair.getFirst().lock.get(pair.getSecond())));
-        compact(0);
+        compact(hulls);
         
         // finish it!
         // make sure that the external edge representations have been removed from the 
@@ -177,7 +183,7 @@ public final class OneDimensionalComponentsCompaction<N, E> {
      * Internal compaction method, performs 3 compactions into each direction (horizontal first,
      * then vertical). The first compaction is unconstrained, the latter two consider the node locks.
      */
-    private double compact(final int run) {
+    private double compact(final List<CNode> hulls) {
         
         double delta = 0;
         
@@ -196,25 +202,7 @@ public final class OneDimensionalComponentsCompaction<N, E> {
         addPlaceholders(Dir.HORZ);
         addExternalEdgeRepresentations(verticalExternalExtensions);
         compactor.calculateGroupOffsets();
-        // there are new nodes in the compaction graph, we have to update the constraints
-        compactor.forceConstraintsRecalculation();
-        
-        Direction direction = Direction.LEFT;
-        // compact horizontally
-        compactor
-            .changeDirection(direction)
-            .compact()
-            .changeDirection(direction.opposite())
-            .applyLockingStrategy()
-            .compact()
-            .changeDirection(direction)
-            .applyLockingStrategy()
-            .compact();
-        
-        // very important to transform back to LEFT 
-        // because the hitboxes representing external edges 
-        // that will be added in a second have not been transformed yet
-        compactor.changeDirection(Direction.LEFT);
+        compactAxis(Direction.LEFT, hulls);
 
         // remove the vertical external edges again
         removeExternalEdgeRepresentations(verticalExternalExtensions);
@@ -243,22 +231,8 @@ public final class OneDimensionalComponentsCompaction<N, E> {
             g.deltaNormalized = 0;
         }
 
-        direction = Direction.UP;
-        // compact vertically
-        compactor
-            .changeDirection(direction)
-            .forceConstraintsRecalculation()
-            .compact()
-            .changeDirection(direction.opposite())
-            .applyLockingStrategy()
-            .compact()
-            .changeDirection(direction)
-            .applyLockingStrategy()
-            .compact();
-        
-        // transform back to LEFT
-        compactor.changeDirection(Direction.LEFT);
-        
+        compactAxis(Direction.UP, hulls);
+
         // remove the horizontal external edges
         removeExternalEdgeRepresentations(horizontalExternalExtensions);
         removePlaceholders(Dir.VERT);
@@ -278,6 +252,89 @@ public final class OneDimensionalComponentsCompaction<N, E> {
         return delta;
     }
     
+    /**
+     * Tries a sequence of compaction passes along one axis. The scanline only imposes spacing
+     * constraints between hitboxes whose perpendicular projections overlap. Keep the previous
+     * positions if the proposed move puts any component hulls too close together.
+     */
+    private void compactAxis(final Direction direction, final List<CNode> hulls) {
+        // Temporary hitboxes were added before this call, so recalculate the constraints.
+        compactor.changeDirection(direction).forceConstraintsRecalculation();
+        List<CNode> nodes = compactionGraph.cNodes;
+        List<CGroup> groups = compactionGraph.cGroups;
+        double[] positions = new double[nodes.size()];
+        boolean[] groupReposition = new boolean[groups.size()];
+        for (int i = 0; i < nodes.size(); i++) {
+            positions[i] = nodes.get(i).hitbox.x;
+        }
+        for (int i = 0; i < groups.size(); i++) {
+            groupReposition[i] = groups.get(i).reposition;
+        }
+
+        // Stop before reversing constraints or transposing non-finite hitboxes.
+        boolean valid = compactWithFinitePositions()
+                && compactWithFinitePositions(direction.opposite())
+                && compactWithFinitePositions(direction)
+                && hasRequiredSpacing(hulls);
+        if (!valid) {
+            if (compactor.direction != direction) {
+                // Undo the reversed pass with finite, mirrored positions before switching back.
+                for (int i = 0; i < nodes.size(); i++) {
+                    ElkRectangle hitbox = nodes.get(i).hitbox;
+                    hitbox.x = -positions[i] - hitbox.width;
+                }
+                compactor.changeDirection(direction);
+            }
+            for (int i = 0; i < nodes.size(); i++) {
+                nodes.get(i).hitbox.x = positions[i];
+            }
+            for (int i = 0; i < groups.size(); i++) {
+                CGroup group = groups.get(i);
+                group.reposition = groupReposition[i];
+                // The caller shifts omitted external extensions and placeholders using these deltas.
+                group.delta = 0;
+                group.deltaNormalized = 0;
+            }
+            compactor.calculateGroupOffsets().forceConstraintsRecalculation();
+        }
+
+        // Temporary hitboxes for the next axis are in the original coordinate system.
+        compactor.changeDirection(Direction.LEFT);
+    }
+
+    private boolean compactWithFinitePositions(final Direction direction) {
+        compactor.changeDirection(direction).applyLockingStrategy();
+        return compactWithFinitePositions();
+    }
+
+    private boolean compactWithFinitePositions() {
+        compactor.compact();
+        return compactionGraph.cNodes.stream().allMatch(node ->
+                Double.isFinite(node.hitbox.x) && Double.isFinite(node.hitbox.getMaxX()));
+    }
+
+    private boolean hasRequiredSpacing(final List<CNode> hulls) {
+        hulls.sort(Comparator.comparingDouble(node -> node.hitbox.x));
+        for (int i = 0; i < hulls.size(); i++) {
+            CNode left = hulls.get(i);
+            ElkRectangle a = left.hitbox;
+            double requiredRightX = a.getMaxX() + spacing;
+            for (int j = i + 1; j < hulls.size(); j++) {
+                CNode right = hulls.get(j);
+                ElkRectangle b = right.hitbox;
+                if (b.x >= requiredRightX) {
+                    break;
+                }
+                if (left.cGroup != right.cGroup
+                        && b.y < a.getMaxY() + spacing
+                        && a.y < b.getMaxY() + spacing) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     /**
      * @return After {@link #compact(IKielerProgressMonitor)} has been executed, returns the new
      *         size of the graph. That is, the size of a rectangle that represents the bounding box
