@@ -282,13 +282,8 @@ public class RecursiveGraphLayoutEngine implements IGraphLayoutEngine {
                     
                     ElkPadding padding = layoutNode.getProperty(CoreOptions.PADDING);
                     
-                    KVector minSize = new KVector();
-                    if (layoutNode.hasProperty(CoreOptions.NODE_SIZE_MINIMUM)) {
-                        minSize = layoutNode.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
-                    }
-
-                    double childAreaAvailableWidth = Math.max(minSize.x, layoutNode.getWidth()) - (padding.left + padding.right);
-                    double childAreaAvailableHeight = Math.max(minSize.y, layoutNode.getHeight()) - (padding.top + padding.bottom);
+                    double childAreaAvailableWidth = layoutNode.getWidth() - (padding.left + padding.right);
+                    double childAreaAvailableHeight = layoutNode.getHeight() - (padding.top + padding.bottom);
                     
                     topdownLayoutMonitor.log("Available Child Area: (" + childAreaAvailableWidth 
                             + "|" + childAreaAvailableHeight + ")");
