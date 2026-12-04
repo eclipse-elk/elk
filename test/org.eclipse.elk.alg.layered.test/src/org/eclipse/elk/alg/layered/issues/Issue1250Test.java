@@ -57,8 +57,10 @@ public class Issue1250Test {
 
         // Each label starts at a different x coordinate but ends at the same right border.
         ElkLabel[] labels = new ElkLabel[3];
+        ElkPort[] ports = new ElkPort[labels.length];
         for (int i = 0; i < labels.length; i++) {
             ElkPort port = ElkGraphUtil.createPort(node);
+            ports[i] = port;
             port.setProperty(CoreOptions.PORT_SIDE, side);
             port.setLocation(10 + 20 * i, portY);
             port.setDimensions(10, 10);
@@ -72,8 +74,8 @@ public class Issue1250Test {
             for (int j = i + 1; j < labels.length; j++) {
                 ElkLabel first = labels[i];
                 ElkLabel second = labels[j];
-                double firstY = ((ElkPort) first.eContainer()).getY() + first.getY();
-                double secondY = ((ElkPort) second.eContainer()).getY() + second.getY();
+                double firstY = ports[i].getY() + first.getY();
+                double secondY = ports[j].getY() + second.getY();
                 assertTrue(side + " port labels overlap: " + first.getText() + " and " + second.getText(),
                         firstY + first.getHeight() <= secondY || secondY + second.getHeight() <= firstY);
             }
