@@ -33,6 +33,7 @@ import org.eclipse.elk.alg.layered.graph.LPort;
 import org.eclipse.elk.alg.layered.options.GraphProperties;
 import org.eclipse.elk.alg.layered.options.InternalProperties;
 import org.eclipse.elk.alg.layered.options.LayeredOptions;
+import org.eclipse.elk.alg.test.PlainJavaInitialization;
 import org.eclipse.elk.core.RecursiveGraphLayoutEngine;
 import org.eclipse.elk.core.math.KVector;
 import org.eclipse.elk.core.math.KVectorChain;
@@ -45,6 +46,7 @@ import org.eclipse.elk.graph.ElkEdge;
 import org.eclipse.elk.graph.ElkEdgeSection;
 import org.eclipse.elk.graph.ElkNode;
 import org.eclipse.elk.graph.util.ElkGraphUtil;
+import org.junit.BeforeClass;
 import org.junit.Test;
 
 /** Regression tests for connected-component compaction with fractional dimensions. */
@@ -62,6 +64,11 @@ public class Issue1249Test {
         {{40.64614702791641, 25.012238268772002}, {49.19205940114004, 49.17566884855343},
             {35.7475344141001, 41.08419263966738}},
     };
+
+    @BeforeClass
+    public static void initializeLayout() {
+        PlainJavaInitialization.initializePlainJavaLayout();
+    }
 
     @Test
     public void layoutsWithEqualScanlineCentersAreFiniteAndDisjoint() {
