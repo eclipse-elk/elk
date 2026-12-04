@@ -73,8 +73,10 @@ public enum TopdownSizeApproximator implements ITopdownSizeApproximator {
                 newChild.copyProperties(child);
                 // set size according to microlayout or node count approximator
                 KVector size = TopdownSizeApproximator.COUNT_CHILDREN.getSize(child);
-                newChild.setDimensions(Math.max(child.getWidth(), size.x),
-                        Math.max(child.getHeight(), size.y));
+                KVector minimum = child.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+                newChild.setDimensions(
+                        Math.max(Math.max(child.getWidth(), size.x), minimum.x),
+                        Math.max(Math.max(child.getHeight(), size.y), minimum.y));
                 oldToNewNodeMap.put(child, newChild);
             }
             // copy edges, explicitly assuming no hyperedges here
@@ -193,14 +195,11 @@ public enum TopdownSizeApproximator implements ITopdownSizeApproximator {
                     childNode.setDimensions(
                             Math.max(Math.max(childNode.getWidth(), minimum.x), size.x + padding.left + padding.right),
                             Math.max(Math.max(childNode.getHeight(), minimum.y), size.y + padding.top + padding.bottom));
-                } else {
-                    if (childNode.getChildren().size() != 0) {
-                        childNode.setDimensions(
-                                childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_WIDTH),
-                                childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_WIDTH) /
-                                childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_ASPECT_RATIO)
-                        );
-                    }
+                } else if (!childNode.getChildren().isEmpty()) {
+                    double width = childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_WIDTH);
+                    double height = width / childNode.getProperty(CoreOptions.TOPDOWN_HIERARCHICAL_NODE_ASPECT_RATIO);
+                    KVector minimum = childNode.getProperty(CoreOptions.NODE_SIZE_MINIMUM);
+                    childNode.setDimensions(Math.max(width, minimum.x), Math.max(height, minimum.y));
                 }
             }
             
