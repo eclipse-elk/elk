@@ -126,6 +126,7 @@ algorithm layered(LayeredLayoutProvider) {
     supports org.eclipse.elk.noLayout
     supports org.eclipse.elk.portConstraints
     supports org.eclipse.elk.port.side
+    supports org.eclipse.elk.port.side.relative
     supports org.eclipse.elk.debugMode
     supports org.eclipse.elk.alignment
     supports org.eclipse.elk.hierarchyHandling

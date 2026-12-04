@@ -794,7 +794,7 @@ group port {
             "The index of a port in the fixed order around a node. The order is assumed as clockwise,
             starting with the leftmost port on the top side. This option must be set if 'Port
             Constraints' is set to FIXED_ORDER and no specific positions are given for the ports.
-            Additionally, the option 'Port Side' must be defined in this case."
+            Additionally, 'Port Side' or a supported 'Relative Port Side' must be defined in this case."
         targets ports
     }
 
@@ -803,9 +803,23 @@ group port {
         description
             "The side of a node on which a port is situated. This option must be set if 'Port
             Constraints' is set to FIXED_SIDE or FIXED_ORDER and no specific positions are given
-            for the ports."
+            for the ports, unless a supported relative port side is set."
         default = PortSide.UNDEFINED
         targets ports
+    }
+
+    group side {
+        option relative: RelativePortSide {
+            label "Relative Port Side"
+            description
+                "The side of a port relative to the effective layout direction. FORWARD follows the flow,
+                BACKWARD opposes it, and LEFT and RIGHT are from the perspective of someone facing forward.
+                For fixed port sides, a defined relative side takes precedence over Port Side. UNDEFINED
+                uses the usual absolute port side behavior. A compound node's boundary ports follow
+                the enclosing graph's direction, including ports connected only to inside edges."
+            default = RelativePortSide.UNDEFINED
+            targets ports
+        }
     }
 
     option borderOffset: double {
