@@ -1179,7 +1179,7 @@ group considerModelOrder {
             default = GroupOrderStrategy.ONLY_WITHIN_GROUP
             targets parents
         }
-        option cmEnforcedGroupOrders: List<Integer> {
+        advanced option cmEnforcedGroupOrders: List<Integer> {
             label "Crossing Minimization Enforced Group Orders"
             description "Holds all group ids which are enforcing their order during crossing minimization strategies.
                          E.g. if only groups 2 and -1 (default) enforce their ordering. Other groups e.g. the group of
