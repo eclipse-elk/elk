@@ -57,6 +57,7 @@ import org.eclipse.elk.core.options.HierarchyHandling;
 import org.eclipse.elk.core.options.PortConstraints;
 import org.eclipse.elk.core.options.PortLabelPlacement;
 import org.eclipse.elk.core.options.PortSide;
+import org.eclipse.elk.core.options.RelativePortSide;
 import org.eclipse.elk.core.options.SizeConstraint;
 import org.eclipse.elk.core.util.ElkUtil;
 import org.eclipse.elk.core.util.adapters.ElkGraphAdapters;
@@ -99,9 +100,13 @@ class ElkGraphImporter {
         // Create the layered graph
         final LGraph topLevelGraph = createLGraph(elkgraph);
         
-        List<ElkPort> ports = elkgraph.getPorts();
-        // Assign defined port sides to all external ports 
-        elkgraph.getPorts().stream().forEach(elkport -> ensureDefinedPortSide(topLevelGraph, elkport));
+        // Use the same frame as the outer layout for ports on a separately laid out compound.
+        Direction boundaryDirection = elkgraph.getParent() == null
+                ? topLevelGraph.getProperty(LayeredOptions.DIRECTION)
+                : LGraphUtil.getDirectionFromOptions(enclosingLayoutGraph(elkgraph));
+        for (ElkPort elkport : elkgraph.getPorts()) {
+            ensureDefinedPortSide(topLevelGraph, elkport, boundaryDirection);
+        }
         
         // Transform the external ports, if any
         Set<GraphProperties> graphProperties = topLevelGraph.getProperty(InternalProperties.GRAPH_PROPERTIES);
@@ -142,13 +147,54 @@ class ElkGraphImporter {
         return topLevelGraph;
     }
     
+    private static ElkNode enclosingLayoutGraph(final ElkNode node) {
+        ElkNode graph = node.getParent();
+        ElkNode ancestor = graph.getParent();
+        // Included Layered subgraphs use the direction of their enclosing layout.
+        while (ancestor != null
+                && graph.getProperty(LayeredOptions.HIERARCHY_HANDLING) == HierarchyHandling.INCLUDE_CHILDREN
+                && ancestor.getProperty(LayeredOptions.HIERARCHY_HANDLING) == HierarchyHandling.INCLUDE_CHILDREN
+                && graph.getProperty(CoreOptions.RESOLVED_ALGORITHM) != null
+                && graph.getProperty(CoreOptions.RESOLVED_ALGORITHM).getId().equals(LayeredOptions.ALGORITHM_ID)
+                && graph.getProperty(CoreOptions.RESOLVED_ALGORITHM)
+                        .equals(ancestor.getProperty(CoreOptions.RESOLVED_ALGORITHM))) {
+            graph = ancestor;
+            ancestor = graph.getParent();
+        }
+        return graph;
+    }
+
+    private static RelativePortSide getFixedRelativeSide(final ElkPort port, final PortConstraints constraints) {
+        return constraints.isSideFixed() ? port.getProperty(LayeredOptions.PORT_SIDE_RELATIVE)
+                : RelativePortSide.UNDEFINED;
+    }
+
+    private static PortSide resolvePortSide(final ElkPort port, final Direction direction,
+            final PortConstraints constraints) {
+        PortSide forward = PortSide.fromDirection(direction);
+        switch (getFixedRelativeSide(port, constraints)) {
+        case FORWARD:
+            return forward;
+        case BACKWARD:
+            return forward.opposed();
+        case LEFT:
+            return forward.left();
+        case RIGHT:
+            return forward.right();
+        case UNDEFINED:
+        default:
+            return port.getProperty(LayeredOptions.PORT_SIDE);
+        }
+    }
+
     /**
      * Ensures that the given port has a defined port side.
      */
-    private void ensureDefinedPortSide(final LGraph lgraph, final ElkPort elkport) {
+    private void ensureDefinedPortSide(final LGraph lgraph, final ElkPort elkport,
+            final Direction relativeDirection) {
         Direction layoutDirection = lgraph.getProperty(LayeredOptions.DIRECTION);
-        PortSide portSide = elkport.getProperty(LayeredOptions.PORT_SIDE);
         PortConstraints portConstraints = lgraph.getProperty(LayeredOptions.PORT_CONSTRAINTS);
+        PortSide portSide = resolvePortSide(elkport, relativeDirection, portConstraints);
         
         if (!portConstraints.isSideFixed()) {
             // We are free to assign ports to sides, so the port side will depend on the layout direction and the
@@ -357,7 +403,7 @@ class ElkGraphImporter {
                     if (shouldCalculateMinimumGraphSize(elknode)) {
                         final LGraph finalNestedGraph = nestedGraph;
                         elknode.getPorts().stream()
-                            .forEach(elkport -> ensureDefinedPortSide(finalNestedGraph, elkport));
+                            .forEach(elkport -> ensureDefinedPortSide(finalNestedGraph, elkport, parentGraphDirection));
                         calculateMinimumGraphSize(elknode, nestedGraph);
                     }
                 }
@@ -788,8 +834,10 @@ class ElkGraphImporter {
         PortSide portSide = elkport.getProperty(LayeredOptions.PORT_SIDE);
         assert portSide != PortSide.UNDEFINED;
         
-        // If we don't have a port offset, infer one
-        if (!elkport.getAllProperties().containsKey(LayeredOptions.PORT_BORDER_OFFSET)) {
+        // For a relative side, coordinates may come from a different side on an earlier run.
+        // Use the default (zero) when the caller supplied no offset.
+        if (getFixedRelativeSide(elkport, portConstraints) == RelativePortSide.UNDEFINED
+                && !elkport.getAllProperties().containsKey(LayeredOptions.PORT_BORDER_OFFSET)) {
             double portOffset;
             // if port coordinates are (0,0), we default to port offset 0 to make the common case frustration-free
             if (elkport.getX() == 0.0 && elkport.getY() == 0.0) {
@@ -854,14 +902,14 @@ class ElkGraphImporter {
             }
         }
         
-        // Remember the relevant spacings that will apply to the labels here. It's not the spacings in the graph, but
-        // in the parent
+        // Use the outer graph's label spacing when the boundary belongs to a compound node.
+        ElkNode spacingGraph = elkgraph.getParent() == null ? elkgraph : elkgraph.getParent();
         dummy.setProperty(LayeredOptions.SPACING_LABEL_PORT_HORIZONTAL,
-                elkgraph.getParent().getProperty(LayeredOptions.SPACING_LABEL_PORT_HORIZONTAL));
+                spacingGraph.getProperty(LayeredOptions.SPACING_LABEL_PORT_HORIZONTAL));
         dummy.setProperty(LayeredOptions.SPACING_LABEL_PORT_VERTICAL,
-                elkgraph.getParent().getProperty(LayeredOptions.SPACING_LABEL_PORT_VERTICAL));
+                spacingGraph.getProperty(LayeredOptions.SPACING_LABEL_PORT_VERTICAL));
         dummy.setProperty(LayeredOptions.SPACING_LABEL_LABEL,
-                elkgraph.getParent().getProperty(LayeredOptions.SPACING_LABEL_LABEL));
+                spacingGraph.getProperty(LayeredOptions.SPACING_LABEL_LABEL));
         
         // Put the external port dummy into our graph and associate it with the original KPort
         lgraph.getLayerlessNodes().add(dummy);
@@ -1052,7 +1100,7 @@ class ElkGraphImporter {
         // create layered port, copying its position
         LPort lport = new LPort();
         lport.copyProperties(elkport);
-        lport.setSide(elkport.getProperty(LayeredOptions.PORT_SIDE));
+        lport.setSide(resolvePortSide(elkport, layoutDirection, portConstraints));
         lport.setProperty(InternalProperties.ORIGIN, elkport);
         lport.setNode(parentLNode);
         

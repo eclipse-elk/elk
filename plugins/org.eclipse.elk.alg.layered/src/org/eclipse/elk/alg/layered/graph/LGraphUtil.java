@@ -1132,9 +1132,18 @@ public final class LGraphUtil {
      * @return the layout direction to apply for the graph
      */
     public static Direction getDirection(final LGraph graph) {
-        Direction direction = graph.getProperty(LayeredOptions.DIRECTION);
+        return getDirectionFromOptions(graph);
+    }
+
+    /**
+     * Determines the effective layout direction from a graph's layout options.
+     * @param options the graph's layout options
+     * @return the effective direction
+     */
+    public static Direction getDirectionFromOptions(final IPropertyHolder options) {
+        Direction direction = options.getProperty(LayeredOptions.DIRECTION);
         if (direction == Direction.UNDEFINED) {
-            double aspectRatio = graph.getProperty(LayeredOptions.ASPECT_RATIO);
+            double aspectRatio = options.getProperty(LayeredOptions.ASPECT_RATIO);
             if (aspectRatio >= 1) {
                 // Default due to default value of the ASPECT_RATIO option for the algorithm
                 return Direction.RIGHT;
