@@ -15,7 +15,6 @@
 package org.eclipse.elk.graph.text.serializer
 
 import com.google.inject.Inject
-import java.util.List
 import java.util.Map
 import org.eclipse.elk.core.util.internal.LayoutOptionProxy
 import org.eclipse.elk.graph.impl.ElkPropertyToValueMapEntryImpl
@@ -36,24 +35,25 @@ class ElkGraphSemanticSequencer extends AbstractElkGraphSemanticSequencer {
     override protected sequence_Property(ISerializationContext context, Map.Entry semanticObject) {
         if (semanticObject instanceof ElkPropertyToValueMapEntryImpl) {
             val key = semanticObject.key
-            val value = semanticObject.value
+            var value = semanticObject.value
             if (value instanceof IPropertyValueProxy && key !== null) {
                 val resolvedValue = (value as IPropertyValueProxy).resolveValue(key)
                 if (resolvedValue !== null)
-                    semanticObject.value = resolvedValue
+                    value = resolvedValue
             }
             if (errorAcceptor !== null && key === null) {
                 errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, ELK_PROPERTY_TO_VALUE_MAP_ENTRY__KEY))
             }
             
+            val listLiteral = LayoutOptionProxy.listLiteral(key, value)
             val feeder = createSequencerFeeder(context, semanticObject)
             feeder.accept(grammarAccess.propertyAccess.keyPropertyKeyParserRuleCall_0_0, key)
             if (value instanceof Boolean) {
                 feeder.accept(grammarAccess.propertyAccess.valueBooleanValueParserRuleCall_2_3_0, value)
             } else if (value instanceof Number) {
                 feeder.accept(grammarAccess.propertyAccess.valueNumberValueParserRuleCall_2_2_0, value)
-            } else if (value instanceof List<?> || (value instanceof LayoutOptionProxy && (value as LayoutOptionProxy).isList)) {
-                feeder.accept(grammarAccess.propertyAccess.valueListValueParserRuleCall_2_4_0, value)
+            } else if (listLiteral !== null) {
+                feeder.accept(grammarAccess.propertyAccess.valueListValueParserRuleCall_2_4_0, listLiteral)
             } else if (value !== null) {
                 val string = value.toString
                 if (string.isQuotingNecessary)

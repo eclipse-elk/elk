@@ -15,7 +15,6 @@
 package org.eclipse.elk.graph.json.text.serializer
 
 import com.google.inject.Inject
-import java.util.List
 import java.util.Map
 import org.eclipse.elk.core.util.internal.LayoutOptionProxy
 import org.eclipse.elk.graph.impl.ElkPropertyToValueMapEntryImpl
@@ -29,10 +28,11 @@ class ElkGraphJsonSemanticSequencer extends AbstractElkGraphJsonSemanticSequence
     override protected sequence_Property(ISerializationContext context, Map.Entry semanticObject) {
         if (semanticObject instanceof ElkPropertyToValueMapEntryImpl) {
             val value = semanticObject.value
-            if (value instanceof List<?> || (value instanceof LayoutOptionProxy && (value as LayoutOptionProxy).isList)) {
+            val listLiteral = LayoutOptionProxy.listLiteral(semanticObject.key, value)
+            if (listLiteral !== null) {
                 val feeder = createSequencerFeeder(context, semanticObject)
                 feeder.accept(grammarAccess.propertyAccess.keyPropertyKeyParserRuleCall_0_0, semanticObject.key)
-                feeder.accept(grammarAccess.propertyAccess.valueListValueParserRuleCall_2_3_0, value)
+                feeder.accept(grammarAccess.propertyAccess.valueListValueParserRuleCall_2_3_0, listLiteral)
                 feeder.finish()
                 return
             }

@@ -477,18 +477,18 @@ final class JsonImporter {
         val value = options.toJsonObject.getJsonObj(id)
         val array = value.optLayoutOptionArray
         if (option.type === Type.LIST) {
-            if (array === null || option.listElementClass !== Integer) {
+            if (array === null || !option.canParseValue) {
                 return null
             }
-            val integers = new ArrayList<Integer>(array.sizeJsonArr)
+            val elements = new ArrayList<Object>(array.sizeJsonArr)
             for (i : 0 ..< array.sizeJsonArr) {
-                val integer = array.getJsonArr(i).layoutOptionInteger
-                if (integer === null) {
+                val element = option.parseListElement(array.getJsonArr(i).layoutOptionLiteral)
+                if (element === null) {
                     return null
                 }
-                integers.add(integer)
+                elements.add(element)
             }
-            return integers
+            return elements
         }
         if (array === null) {
             return option.parseValue(value?.stringVal)

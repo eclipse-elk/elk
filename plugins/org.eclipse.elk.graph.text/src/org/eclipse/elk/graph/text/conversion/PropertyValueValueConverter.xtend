@@ -15,7 +15,6 @@
 package org.eclipse.elk.graph.text.conversion
 
 import com.google.inject.Inject
-import java.util.List
 import org.eclipse.elk.core.util.internal.LayoutOptionProxy
 import org.eclipse.elk.graph.impl.ElkPropertyToValueMapEntryImpl
 import org.eclipse.elk.graph.properties.IPropertyValueProxy
@@ -31,7 +30,7 @@ class PropertyValueValueConverter extends AbstractValueConverter<Object> {
     @Inject ElkGraphQualifiedNameConverter qualifiedNameConverter
     
     override toString(Object value) throws ValueConverterException {
-        if (value instanceof List<?> || (value instanceof LayoutOptionProxy && (value as LayoutOptionProxy).isList))
+        if (value instanceof LayoutOptionProxy && (value as LayoutOptionProxy).isList)
             return value.toString
 
         // Here we assume that the toString() implementation of the proxy yields a meaningful value

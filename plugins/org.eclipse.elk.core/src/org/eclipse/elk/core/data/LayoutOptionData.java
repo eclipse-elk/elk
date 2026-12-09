@@ -91,8 +91,8 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
     private final Object defaultValue;
     /** the class that represents this option type. */
     private final Class<?> clazz;
-    /** element class for a list option with a concrete element type. */
-    private final Class<?> listElementClass;
+    /** Scalar metadata used to interpret the elements of a list option. */
+    private final LayoutOptionData listElement;
     /** type of the layout option. */
     private final Type type;
     /** user friendly name of the layout option. */
@@ -125,7 +125,15 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
         this.upperBound = builder.upperBound;
         this.type = builder.type;
         this.clazz = builder.clazz;
-        this.listElementClass = builder.listElementClass;
+        Type elementType = builder.listElementType;
+        // Metadata generated before list element kinds were recorded used only Integer.class.
+        if (elementType == null && builder.listElementClass == Integer.class) {
+            elementType = Type.INT;
+        }
+        this.listElement = builder.type == Type.LIST && builder.listElementClass != null
+                && elementType != null && elementType != Type.LIST
+                    ? new Builder().id(builder.id).type(elementType).optionClass(builder.listElementClass).create()
+                    : null;
         if (builder.targets == null) {
             this.targets = EnumSet.noneOf(Target.class);
         } else {
@@ -204,7 +212,7 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
          if (type == Type.UNDEFINED) {
              return false;
          } else if (type == Type.LIST) {
-             return listElementClass == Integer.class;
+             return listElement != null && listElement.canParseValue();
          } else if (type == Type.OBJECT) {
              return clazz != null 
                      // elkjs-exclude-start
@@ -283,27 +291,142 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
     /**
      * Parses the bracketed representation used by text resources and XMI.
      */
-    private List<Integer> parseListValue(final String valueString) {
-        if (listElementClass != Integer.class) {
+    private List<Object> parseListValue(final String valueString) {
+        if (!canParseValue()) {
             return null;
         }
-        String list = valueString.trim();
-        if (list.length() < 2 || list.charAt(0) != '[' || list.charAt(list.length() - 1) != ']') {
+        List<String> literals = ListOptionSyntax.split(valueString);
+        if (literals == null) {
             return null;
         }
 
-        String elements = list.substring(1, list.length() - 1).trim();
-        List<Integer> result = new ArrayList<>();
-        if (!elements.isEmpty()) {
-            for (String element : elements.split(",", -1)) {
-                try {
-                    result.add(Integer.valueOf(element.trim()));
-                } catch (NumberFormatException exception) {
-                    return null;
+        List<Object> result = new ArrayList<>();
+        for (String literal : literals) {
+            Object value = parseListElement(literal);
+            if (value == null) {
+                return null;
+            }
+            result.add(value);
+        }
+        return result;
+    }
+
+    /**
+     * Parses a single list literal.
+     *
+     * @param literal the element, including the quotes of a string literal if present
+     * @return the typed element, or {@code null} if the literal is invalid for this option
+     */
+    public Object parseListElement(final String literal) {
+        if (literal == null || listElement == null || !listElement.canParseValue()) {
+            return null;
+        }
+        boolean quoted = ListOptionSyntax.isQuoted(literal);
+        Type elementType = listElement.type;
+        switch (elementType) {
+        case BOOLEAN:
+        case INT:
+            if (quoted) {
+                return null;
+            }
+            break;
+        case STRING:
+        case ENUMSET:
+        case OBJECT:
+            if (!quoted) {
+                return null;
+            }
+            break;
+        default:
+            break;
+        }
+
+        String value = quoted ? ListOptionSyntax.unquote(literal) : literal;
+        if (elementType == Type.STRING) {
+            return value;
+        }
+        if (elementType == Type.DOUBLE && quoted
+                && !"NaN".equals(value) && !"Infinity".equals(value) && !"-Infinity".equals(value)) {
+            return null;
+        }
+        Object parsed = listElement.parseValue(value);
+        if (parsed instanceof Double && listElement.clazz == Float.class) {
+            return ((Double) parsed).floatValue();
+        }
+        return parsed;
+    }
+
+    /**
+     * Describes why a list literal cannot be read, including the first invalid element when known.
+     *
+     * @param literal the serialized list
+     * @return a diagnostic for the input
+     */
+    public String describeInvalidListValue(final String literal) {
+        if (listElement == null || !listElement.canParseValue()) {
+            return "This option has no supported list element type.";
+        }
+
+        String expected = listElement.type == Type.ENUMSET
+                ? "enum set of " + listElement.clazz.getSimpleName()
+                : listElement.clazz.getSimpleName();
+        List<String> elements = literal == null ? null : ListOptionSyntax.split(literal);
+        if (elements != null) {
+            for (int i = 0; i < elements.size(); i++) {
+                if (parseListElement(elements.get(i)) == null) {
+                    return "List element " + (i + 1) + " is not a valid " + expected + " value.";
                 }
             }
         }
-        return result;
+        return "Expected a bracketed list of " + expected + " values.";
+    }
+
+    /**
+     * Formats a list in the bracketed syntax shared by the graph formats.
+     *
+     * @param values the list elements
+     * @return the serialized list
+     */
+    public String formatListValue(final List<?> values) {
+        if (listElement == null || !listElement.canParseValue()) {
+            throw new IllegalArgumentException("List element type cannot be serialized for option " + id);
+        }
+        StringBuilder result = new StringBuilder("[");
+        for (Object value : values) {
+            if (value == null) {
+                throw new IllegalArgumentException("Null element in layout option " + id);
+            }
+            if (result.length() > 1) {
+                result.append(", ");
+            }
+            switch (listElement.type) {
+            case INT:
+            case BOOLEAN:
+                result.append(value);
+                break;
+            case DOUBLE:
+                double number = ((Number) value).doubleValue();
+                result.append(Double.isFinite(number) ? value.toString() : ListOptionSyntax.quote(value.toString()));
+                break;
+            case ENUM:
+                result.append(ListOptionSyntax.quote(((Enum<?>) value).name()));
+                break;
+            case ENUMSET:
+                StringBuilder names = new StringBuilder();
+                for (Object entry : (EnumSet<?>) value) {
+                    if (names.length() > 0) {
+                        names.append(' ');
+                    }
+                    names.append(((Enum<?>) entry).name());
+                }
+                result.append(ListOptionSyntax.quote(names.toString()));
+                break;
+            default:
+                result.append(ListOptionSyntax.quote(value.toString()));
+                break;
+            }
+        }
+        return result.append(']').toString();
     }
 
     /**
@@ -618,11 +741,19 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
 
     /**
      * Returns the element class of a list option, or {@code null} if there is no concrete element class.
+     * For a list of enum sets, this is the class of the enum inside each set.
      *
      * @return the list element class
      */
     public Class<?> getListElementClass() {
-        return listElementClass;
+        return listElement == null ? null : listElement.clazz;
+    }
+
+    /**
+     * Returns the scalar type of the list elements, or {@code null} when it is unknown.
+     */
+    public Type getListElementType() {
+        return listElement == null ? null : listElement.type;
     }
 
     /**
@@ -652,6 +783,7 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
         private Object defaultValue;
         private Class<?> clazz;
         private Class<?> listElementClass;
+        private Type listElementType;
         private Type type;
         private String name;
         private String description;
@@ -712,6 +844,14 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
          */
         public Builder listElementClass(final Class<?> elementClass) {
             this.listElementClass = elementClass;
+            return this;
+        }
+
+        /**
+         * Configure the {@link LayoutOptionData#getListElementType() list element type}.
+         */
+        public Builder listElementType(final Type elementType) {
+            this.listElementType = elementType;
             return this;
         }
 

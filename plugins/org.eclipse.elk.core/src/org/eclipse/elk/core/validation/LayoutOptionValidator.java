@@ -119,7 +119,14 @@ public class LayoutOptionValidator implements IValidatingGraphElementVisitor {
                     return false;
                 }
                 Class<?> elementClass = optionData.getListElementClass();
-                return elementClass == null || ((List<?>) value).stream().allMatch(elementClass::isInstance);
+                if (elementClass == null) {
+                    return true;
+                }
+                if (optionData.getListElementType() == LayoutOptionData.Type.ENUMSET) {
+                    return ((List<?>) value).stream().allMatch(element -> element instanceof EnumSet<?>
+                            && ((EnumSet<?>) element).stream().allMatch(elementClass::isInstance));
+                }
+                return ((List<?>) value).stream().allMatch(elementClass::isInstance);
             default:
                 return optionData.getOptionClass().isInstance(value);
         }

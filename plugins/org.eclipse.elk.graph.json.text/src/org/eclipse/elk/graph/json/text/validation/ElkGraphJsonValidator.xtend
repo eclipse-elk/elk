@@ -40,7 +40,7 @@ class ElkGraphJsonValidator extends AbstractElkGraphJsonValidator {
             if (value.isList && option.type != LayoutOptionData.Type.LIST) {
                 error("The layout option '" + option.id + "' does not accept a list.", ELK_PROPERTY_TO_VALUE_MAP_ENTRY__VALUE)
             } else if (option.type == LayoutOptionData.Type.LIST && value.resolveValue(option) === null) {
-                error("Expected a list of " + (option.listElementClass?.simpleName ?: "supported") + " values.",
+                error(option.describeInvalidListValue(value.toString),
                     ELK_PROPERTY_TO_VALUE_MAP_ENTRY__VALUE)
             }
         }

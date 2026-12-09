@@ -86,6 +86,7 @@ class ElkGraphValidator extends AbstractElkGraphValidator {
     	        return
     	    }
     	    if (value instanceof IPropertyValueProxy) {
+                val literal = value.toString
     	        value = value.resolveValue(option)
     	        if (value === null) {
         	        switch option.type {
@@ -100,7 +101,7 @@ class ElkGraphValidator extends AbstractElkGraphValidator {
         	            case ENUMSET:
                             expectPropertyType(EnumSet)
                         case LIST:
-                            error("Expected a list of " + (option.listElementClass?.simpleName ?: "supported") + " values.",
+                            error(option.describeInvalidListValue(literal),
                                 ELK_PROPERTY_TO_VALUE_MAP_ENTRY__VALUE)
         	            default:
         	                if (option.optionClass !== null)

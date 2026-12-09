@@ -216,6 +216,8 @@ public class LayoutPropertySource implements IPropertySource {
             
             return result;
         case LIST:
+            return value instanceof List<?> && optionData.canParseValue()
+                    ? optionData.formatListValue((List<?>) value) : value.toString();
         case OBJECT:          // TextCellEditor
             return value.toString();
         default:
@@ -231,7 +233,9 @@ public class LayoutPropertySource implements IPropertySource {
             Runnable modelChange = new Runnable() {
                 public void run() {
                     Object value = translateFromUI(thevalue, optionData);
-                    layoutConfig.setOptionValue(optionData.getId(), value.toString());
+                    String serialized = optionData.getType() == LayoutOptionData.Type.LIST
+                            ? optionData.formatListValue((List<?>) value) : value.toString();
+                    layoutConfig.setOptionValue(optionData.getId(), serialized);
                 }
             };
             ElkUiUtil.runModelChange(modelChange, layoutConfig.getEditingDomain(), Messages.getString("elk.ui.11"));

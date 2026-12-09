@@ -32,7 +32,9 @@ assign layout option values to the element.
 }
 ```
 
-Supply a layout option declared as `List<Integer>` as a JSON array of integers.
+Supply list-valued layout options as JSON arrays.
+Use JSON numbers and booleans for those element types, and strings for text, enum names, enum sets, and
+objects with a scalar text representation such as `ElkPadding`. Quote each padding value individually.
 Use `[]` for an explicit empty list.
 
 ```json

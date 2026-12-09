@@ -347,11 +347,7 @@ final class JsonExporter {
         val jsonProps = jsonPropsA.toJsonObject
         val key = if (shortLayoutOptionKeys) property.id.shortOptionKey else property.id
         if (option?.type === Type.LIST && option.canParseValue && value instanceof List<?>) {
-            val array = newJsonArray
-            for (element : value as List<?>) {
-                array.addJsonArr(element)
-            }
-            jsonProps.addJsonObj(key, array)
+            jsonProps.addJsonObj(key, option.formatListValue(value as List<?>).parseLayoutOptionArray)
         } else {
             jsonProps.addJsonObj(key, value.toString)
         }

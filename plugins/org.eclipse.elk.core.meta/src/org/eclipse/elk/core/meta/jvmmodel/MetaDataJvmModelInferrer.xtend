@@ -231,8 +231,10 @@ class MetaDataJvmModelInferrer extends AbstractModelInferrer {
                 «ENDIF»
                 .type(«LayoutOptionData».Type.«option.optionType»)
                 .optionClass(«option.optionTypeClass».class)
-                «IF option.listElementType !== null»
-                    .listElementClass(«option.listElementType».class)
+                «val element = option.listElementType»
+                «IF element !== null»
+                    .listElementType(«LayoutOptionData».Type.«element.typeKind»)
+                    .listElementClass(«element.listElementClass».class)
                 «ENDIF»
                 «IF !option.targets.empty»
                     .targets(«EnumSet».of(«FOR t : option.targets SEPARATOR ', '»«LayoutOptionData».Target.«t.toString.toUpperCase»«ENDFOR»))
@@ -515,7 +517,11 @@ class MetaDataJvmModelInferrer extends AbstractModelInferrer {
     }
     
     private def String getOptionType(MdOption option) {
-        val jvmType = option.type?.type
+        option.type.typeKind
+    }
+
+    private def String getTypeKind(JvmTypeReference reference) {
+        val jvmType = reference?.type
         switch jvmType {
             
             JvmPrimitiveType: switch jvmType.identifier {
@@ -551,13 +557,23 @@ class MetaDataJvmModelInferrer extends AbstractModelInferrer {
                 val element = reference.arguments.head
                 if (element instanceof JvmParameterizedTypeReference) {
                     val type = element.type
-                    if (element.arguments.empty && type instanceof JvmDeclaredType && !type.eIsProxy) {
-                        return element.cloneWithProxies
+                    if (type instanceof JvmDeclaredType && !type.eIsProxy
+                            && if (type.identifier == EnumSet.canonicalName)
+                                element.arguments.head?.type instanceof JvmEnumerationType
+                            else element.arguments.empty) {
+                        return element
                     }
                 }
             }
         }
         return null
+    }
+
+    private def JvmTypeReference getListElementClass(JvmTypeReference element) {
+        if (element.typeKind == "ENUMSET") {
+            return (element as JvmParameterizedTypeReference).arguments.head.cloneWithProxies
+        }
+        return element.cloneWithProxies
     }
 
     private def JvmTypeReference getOptionTypeClass(MdOption property) {

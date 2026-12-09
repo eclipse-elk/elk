@@ -14,7 +14,6 @@
  *******************************************************************************/
 package org.eclipse.elk.graph.json.text.conversion
 
-import java.util.List
 import org.eclipse.elk.core.util.internal.LayoutOptionProxy
 import org.eclipse.elk.graph.impl.ElkPropertyToValueMapEntryImpl
 import org.eclipse.elk.graph.properties.IPropertyValueProxy
@@ -29,7 +28,7 @@ import org.eclipse.xtext.nodemodel.INode
 class PropertyValueValueConverter extends AbstractValueConverter<Object> {
 
     override toString(Object value) throws ValueConverterException {
-        if (value instanceof List<?> || (value instanceof LayoutOptionProxy && (value as LayoutOptionProxy).isList))
+        if (value instanceof LayoutOptionProxy && (value as LayoutOptionProxy).isList)
             return value.toString
 
         // Here we assume that the toString() implementation of the proxy yields a meaningful value
