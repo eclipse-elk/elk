@@ -15,7 +15,11 @@
 package org.eclipse.elk.graph.json.test
 
 import com.google.common.base.CharMatcher
+import com.google.gson.JsonParser
+import java.util.List
 import org.eclipse.elk.alg.test.PlainJavaInitialization
+import org.eclipse.elk.core.data.LayoutMetaDataService
+import org.eclipse.elk.core.data.LayoutOptionData
 import org.eclipse.elk.core.options.CoreOptions
 import org.eclipse.elk.core.options.Direction
 import org.eclipse.elk.graph.json.ElkGraphJson
@@ -29,9 +33,18 @@ import static org.junit.Assert.*
  */
 class LayoutOptionsTest {
     
+    static val INTEGER_LIST = new LayoutOptionData.Builder()
+        .id("org.eclipse.elk.graph.json.test.integerList")
+        .group("test")
+        .type(LayoutOptionData.Type.LIST)
+        .optionClass(List)
+        .listElementClass(Integer)
+        .create
+
     @BeforeClass
     static def void init() {
         PlainJavaInitialization.initializePlainJavaLayout
+        LayoutMetaDataService.instance.registerLayoutMetaDataProviders([ registry | registry.register(INTEGER_LIST) ])
     }
     
     @Test
@@ -95,4 +108,59 @@ class LayoutOptionsTest {
         assertEquals(expected, cleanJson)
     }
     
+
+    @Test
+    def void testIntegerListRoundTrip() {
+        val root = importIntegerList("[7, -2147483648, 7, 2147483647]")
+        assertEquals(#[7, Integer.MIN_VALUE, 7, Integer.MAX_VALUE], root.getProperty(INTEGER_LIST))
+
+        val json = ElkGraphJson.forGraph(root).shortLayoutOptionKeys(false).toJson
+        val options = JsonParser.parseString(json).asJsonObject.getAsJsonObject("layoutOptions")
+        val array = options.getAsJsonArray(INTEGER_LIST.id)
+        assertEquals("[7,-2147483648,7,2147483647]", array.toString)
+        assertEquals(root.getProperty(INTEGER_LIST), ElkGraphJson.forGraph(json).toElk.getProperty(INTEGER_LIST))
+    }
+
+    @Test
+    def void testEmptyIntegerList() {
+        val root = importIntegerList("[]")
+        assertTrue(root.hasProperty(INTEGER_LIST))
+        assertEquals(#[], root.getProperty(INTEGER_LIST))
+        val roundTrip = ElkGraphJson.forGraph(ElkGraphJson.forGraph(root).toJson).toElk
+        assertTrue(roundTrip.hasProperty(INTEGER_LIST))
+        assertEquals(#[], roundTrip.getProperty(INTEGER_LIST))
+    }
+
+    @Test
+    def void testInvalidIntegerListsAreIgnored() {
+        for (invalid : #['"[]"', '17', 'null', '{}', '[1, null]', '[true]', '[[]]', '["1"]',
+            '[1.5]', '[1.0]', '[1e2]', '[2147483648]', '[-2147483649]']) {
+            assertFalse(invalid, importIntegerList(invalid).hasProperty(INTEGER_LIST))
+        }
+    }
+
+    @Test
+    def void testArraysForUnknownAndScalarOptionsAreIgnored() {
+        val graph = '''
+        {
+          "id": "root",
+          "layoutOptions": {
+            "elk.direction": ["DOWN"],
+            "unregistered.option": [1, 2]
+          }
+        }
+        '''
+        assertFalse(ElkGraphJson.forGraph(graph).toElk.hasProperty(CoreOptions.DIRECTION))
+    }
+
+    private def importIntegerList(String value) {
+        ElkGraphJson.forGraph('''
+        {
+          "id": "root",
+          "layoutOptions": {
+            "«INTEGER_LIST.id»": «value»
+          }
+        }
+        ''').toElk
+    }
 }

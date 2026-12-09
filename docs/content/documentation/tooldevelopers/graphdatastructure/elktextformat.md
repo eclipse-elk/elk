@@ -28,6 +28,13 @@ layoutOption2: "ENUM_VALUE_1 ENUM_VALUE_2"
 layoutOption3: 10.0
 ```
 
+For a layout option declared as `List<Integer>`, use a comma-separated list in square brackets.
+The list preserves order and repeated values. Use `[]` to explicitly set an empty list.
+
+```elkt
+org.eclipse.elk.layered.wrapping.cutting.cuts: [1, 3, 5]
+```
+
 A special case is [_padding_]({{< relref "reference/options/org-eclipse-elk-padding.html" >}}).
 
 ```elkt

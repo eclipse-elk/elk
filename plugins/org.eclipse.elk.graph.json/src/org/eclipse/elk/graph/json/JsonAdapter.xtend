@@ -89,6 +89,24 @@ final class JsonAdapter {
         e.asString
     }
     
+    def JsonArray optLayoutOptionArray(JsonElement value) {
+        if (value !== null && value.isJsonArray) {
+            return value.asJsonArray
+        }
+        return null
+    }
+
+    def Integer layoutOptionInteger(JsonElement value) {
+        if (value !== null && value.isJsonPrimitive && value.asJsonPrimitive.isNumber) {
+            try {
+                return Integer.valueOf(value.asString)
+            } catch (NumberFormatException exception) {
+                return null
+            }
+        }
+        return null
+    }
+
     def String optString(JsonObject o, String element) {
         o.get(element)?.stringVal
     }

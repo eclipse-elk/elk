@@ -114,7 +114,7 @@ fragment ShapeElement returns ElkShape:
 ;
 
 Property returns ElkPropertyToValueMapEntry:
-    key=PropertyKey ':' (value=StringValue | value=NumberValue | value=BooleanValue)
+    key=PropertyKey ':' (value=StringValue | value=NumberValue | value=BooleanValue | value=ListValue)
 ;
 
 PropertyKey returns IProperty hidden():
@@ -169,3 +169,8 @@ KeySources: '"sources"' | "'sources'" | 'sources';
 KeyTargets: '"targets"' | "'targets'" | 'targets';
 KeyText: '"text"' | "'text'" | 'text';
 
+ListValue returns ecore::EJavaObject:
+    '[' (ListElement (',' ListElement)*)? ']';
+
+ListElement:
+    SIGNED_INT | FLOAT | STRING | 'true' | 'false' | 'null';

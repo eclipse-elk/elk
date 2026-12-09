@@ -215,6 +215,7 @@ public class LayoutPropertySource implements IPropertySource {
             }
             
             return result;
+        case LIST:
         case OBJECT:          // TextCellEditor
             return value.toString();
         default:

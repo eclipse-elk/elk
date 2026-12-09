@@ -15,22 +15,35 @@
 package org.eclipse.elk.graph.json.text.validation
 
 
-/**
- * This class contains custom validation rules. 
- *
- * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#validation
- */
+import org.eclipse.elk.core.data.LayoutMetaDataService
+import org.eclipse.elk.core.data.LayoutOptionData
+import org.eclipse.elk.core.util.internal.LayoutOptionProxy
+import org.eclipse.elk.graph.impl.ElkPropertyToValueMapEntryImpl
+import org.eclipse.xtext.validation.Check
+
+import static org.eclipse.elk.graph.ElkGraphPackage.Literals.*
+
 class ElkGraphJsonValidator extends AbstractElkGraphJsonValidator {
-	
-//	public static val INVALID_NAME = 'invalidName'
-//
-//	@Check
-//	def checkGreetingStartsWithCapital(Greeting greeting) {
-//		if (!Character.isUpperCase(greeting.name.charAt(0))) {
-//			warning('Name should start with a capital', 
-//					ElkGraphJsonPackage.Literals.GREETING__NAME,
-//					INVALID_NAME)
-//		}
-//	}
-	
+
+    @Check
+    def void checkListPropertyValue(ElkPropertyToValueMapEntryImpl entry) {
+        val key = entry.key
+        if (key === null)
+            return
+        val option = if (key instanceof LayoutOptionData) key
+                     else LayoutMetaDataService.instance.getOptionData(key.id)
+        if (option === null)
+            return
+
+        val value = entry.value
+        if (value instanceof LayoutOptionProxy) {
+            if (value.isList && option.type != LayoutOptionData.Type.LIST) {
+                error("The layout option '" + option.id + "' does not accept a list.", ELK_PROPERTY_TO_VALUE_MAP_ENTRY__VALUE)
+            } else if (option.type == LayoutOptionData.Type.LIST && value.resolveValue(option) === null) {
+                error("Expected a list of " + (option.listElementClass?.simpleName ?: "supported") + " values.",
+                    ELK_PROPERTY_TO_VALUE_MAP_ENTRY__VALUE)
+            }
+        }
+    }
+
 }

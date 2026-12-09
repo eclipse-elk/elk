@@ -15,11 +15,9 @@
 package org.eclipse.elk.graph.text.conversion
 
 import com.google.inject.Inject
-import org.eclipse.elk.core.data.LayoutMetaDataService
-import org.eclipse.elk.core.data.LayoutOptionData
+import java.util.List
 import org.eclipse.elk.core.util.internal.LayoutOptionProxy
 import org.eclipse.elk.graph.impl.ElkPropertyToValueMapEntryImpl
-import org.eclipse.elk.graph.properties.IProperty
 import org.eclipse.elk.graph.properties.IPropertyValueProxy
 import org.eclipse.elk.graph.text.naming.ElkGraphQualifiedNameConverter
 import org.eclipse.xtext.conversion.ValueConverterException
@@ -33,6 +31,9 @@ class PropertyValueValueConverter extends AbstractValueConverter<Object> {
     @Inject ElkGraphQualifiedNameConverter qualifiedNameConverter
     
     override toString(Object value) throws ValueConverterException {
+        if (value instanceof List<?> || (value instanceof LayoutOptionProxy && (value as LayoutOptionProxy).isList))
+            return value.toString
+
         // Here we assume that the toString() implementation of the proxy yields a meaningful value
         val v = if (value instanceof IPropertyValueProxy) value.toString else value
 
@@ -66,15 +67,15 @@ class PropertyValueValueConverter extends AbstractValueConverter<Object> {
     
     override toValue(String string, INode node) throws ValueConverterException {
         if (!string.nullOrEmpty && string != 'null') {
-            val unquotedString = string.unquoteIfNecessary
+            val proxy = if (string.startsWith('[')) LayoutOptionProxy.forList(string)
+                        else LayoutOptionProxy.forScalar(string.unquoteIfNecessary)
             val semanticElem = node?.semanticElement
             if (semanticElem instanceof ElkPropertyToValueMapEntryImpl) {
-                val option = semanticElem.key.toLayoutOption
-                val value = option?.parseValue(unquotedString)
+                val value = proxy.resolveValue(semanticElem.key)
                 if (value !== null)
                     return value
             }
-            return new LayoutOptionProxy(unquotedString)
+            return proxy
         }
     }
     
@@ -86,13 +87,6 @@ class PropertyValueValueConverter extends AbstractValueConverter<Object> {
             return qname.toString(ElkGraphQualifiedNameConverter.DELIMITER)
         } else
             return s
-    }
-    
-    private def toLayoutOption(IProperty<?> property) {
-        if (property instanceof LayoutOptionData)
-            return property
-        else if (property !== null)
-            return LayoutMetaDataService.instance.getOptionData(property.id)
     }
     
 }

@@ -133,6 +133,14 @@ public class LayoutPropertyDescriptor implements IPropertyDescriptor {
             return new ComboBoxCellEditor(parent, getEnumerationChoices(optionData), SWT.READ_ONLY);
         case ENUMSET:
             return new MultipleOptionsCellEditor(parent, getEnumerationChoices(optionData), true);
+        case LIST:
+            if (!optionData.canParseValue()) {
+                return null;
+            }
+            CellEditor listEditor = new TextCellEditor(parent);
+            listEditor.setValidator(value -> optionData.parseValue((String) value) == null
+                    ? Messages.getString("elk.ui.79") : null);
+            return listEditor;
         case OBJECT:
             return new TextCellEditor(parent);
         default:

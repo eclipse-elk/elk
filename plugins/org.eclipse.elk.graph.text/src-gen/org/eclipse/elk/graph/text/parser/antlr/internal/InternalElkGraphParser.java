@@ -37,7 +37,7 @@ import java.util.ArrayList;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
-
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License v. 2.0 are satisfied: GPL-3.0 which is available at
@@ -127,7 +127,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleRootNode"
-    // InternalElkGraph.g:68:1: entryRuleRootNode returns [EObject current=null] : iv_ruleRootNode= ruleRootNode EOF ;
+    // InternalElkGraph.g:75:1: entryRuleRootNode returns [EObject current=null] : iv_ruleRootNode= ruleRootNode EOF ;
     public final EObject entryRuleRootNode() throws RecognitionException {
         EObject current = null;
 
@@ -135,8 +135,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:68:49: (iv_ruleRootNode= ruleRootNode EOF )
-            // InternalElkGraph.g:69:2: iv_ruleRootNode= ruleRootNode EOF
+            // InternalElkGraph.g:75:49: (iv_ruleRootNode= ruleRootNode EOF )
+            // InternalElkGraph.g:76:2: iv_ruleRootNode= ruleRootNode EOF
             {
              newCompositeNode(grammarAccess.getRootNodeRule()); 
             pushFollow(FOLLOW_1);
@@ -163,7 +163,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleRootNode"
-    // InternalElkGraph.g:75:1: ruleRootNode returns [EObject current=null] : ( () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* ) ;
+    // InternalElkGraph.g:82:1: ruleRootNode returns [EObject current=null] : ( () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* ) ;
     public final EObject ruleRootNode() throws RecognitionException {
         EObject current = null;
 
@@ -186,14 +186,14 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:81:2: ( ( () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* ) )
-            // InternalElkGraph.g:82:2: ( () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* )
+            // InternalElkGraph.g:88:2: ( ( () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* ) )
+            // InternalElkGraph.g:89:2: ( () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* )
             {
-            // InternalElkGraph.g:82:2: ( () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* )
-            // InternalElkGraph.g:83:3: () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )*
+            // InternalElkGraph.g:89:2: ( () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* )
+            // InternalElkGraph.g:90:3: () (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )? (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )*
             {
-            // InternalElkGraph.g:83:3: ()
-            // InternalElkGraph.g:84:4: 
+            // InternalElkGraph.g:90:3: ()
+            // InternalElkGraph.g:91:4:
             {
 
             				current = forceCreateModelElement(
@@ -203,7 +203,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:90:3: (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )?
+            // InternalElkGraph.g:97:3: (otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) ) )?
             int alt1=2;
             int LA1_0 = input.LA(1);
 
@@ -212,17 +212,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt1) {
                 case 1 :
-                    // InternalElkGraph.g:91:4: otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) )
+                    // InternalElkGraph.g:98:4: otherlv_1= 'graph' ( (lv_identifier_2_0= RULE_ID ) )
                     {
                     otherlv_1=(Token)match(input,13,FOLLOW_3); 
 
                     				newLeafNode(otherlv_1, grammarAccess.getRootNodeAccess().getGraphKeyword_1_0());
                     			
-                    // InternalElkGraph.g:95:4: ( (lv_identifier_2_0= RULE_ID ) )
-                    // InternalElkGraph.g:96:5: (lv_identifier_2_0= RULE_ID )
+                    // InternalElkGraph.g:102:4: ( (lv_identifier_2_0= RULE_ID ) )
+                    // InternalElkGraph.g:103:5: (lv_identifier_2_0= RULE_ID )
                     {
-                    // InternalElkGraph.g:96:5: (lv_identifier_2_0= RULE_ID )
-                    // InternalElkGraph.g:97:6: lv_identifier_2_0= RULE_ID
+                    // InternalElkGraph.g:103:5: (lv_identifier_2_0= RULE_ID )
+                    // InternalElkGraph.g:104:6: lv_identifier_2_0= RULE_ID
                     {
                     lv_identifier_2_0=(Token)match(input,RULE_ID,FOLLOW_4); 
 
@@ -250,7 +250,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:114:3: (this_ShapeLayout_3= ruleShapeLayout[$current] )?
+            // InternalElkGraph.g:121:3: (this_ShapeLayout_3= ruleShapeLayout[$current] )?
             int alt2=2;
             int LA2_0 = input.LA(1);
 
@@ -259,7 +259,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt2) {
                 case 1 :
-                    // InternalElkGraph.g:115:4: this_ShapeLayout_3= ruleShapeLayout[$current]
+                    // InternalElkGraph.g:122:4: this_ShapeLayout_3= ruleShapeLayout[$current]
                     {
 
                     				if (current==null) {
@@ -282,7 +282,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:127:3: ( (lv_properties_4_0= ruleProperty ) )*
+            // InternalElkGraph.g:134:3: ( (lv_properties_4_0= ruleProperty ) )*
             loop3:
             do {
                 int alt3=2;
@@ -295,10 +295,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt3) {
             	case 1 :
-            	    // InternalElkGraph.g:128:4: (lv_properties_4_0= ruleProperty )
+                    // InternalElkGraph.g:135:4: (lv_properties_4_0= ruleProperty )
             	    {
-            	    // InternalElkGraph.g:128:4: (lv_properties_4_0= ruleProperty )
-            	    // InternalElkGraph.g:129:5: lv_properties_4_0= ruleProperty
+                    // InternalElkGraph.g:135:4: (lv_properties_4_0= ruleProperty )
+                    // InternalElkGraph.g:136:5: lv_properties_4_0= ruleProperty
             	    {
 
             	    					newCompositeNode(grammarAccess.getRootNodeAccess().getPropertiesPropertyParserRuleCall_3_0());
@@ -331,7 +331,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                 }
             } while (true);
 
-            // InternalElkGraph.g:146:3: ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )*
+            // InternalElkGraph.g:153:3: ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )*
             loop4:
             do {
                 int alt4=5;
@@ -361,13 +361,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt4) {
             	case 1 :
-            	    // InternalElkGraph.g:147:4: ( (lv_labels_5_0= ruleElkLabel ) )
+                    // InternalElkGraph.g:154:4: ( (lv_labels_5_0= ruleElkLabel ) )
             	    {
-            	    // InternalElkGraph.g:147:4: ( (lv_labels_5_0= ruleElkLabel ) )
-            	    // InternalElkGraph.g:148:5: (lv_labels_5_0= ruleElkLabel )
+                    // InternalElkGraph.g:154:4: ( (lv_labels_5_0= ruleElkLabel ) )
+                    // InternalElkGraph.g:155:5: (lv_labels_5_0= ruleElkLabel )
             	    {
-            	    // InternalElkGraph.g:148:5: (lv_labels_5_0= ruleElkLabel )
-            	    // InternalElkGraph.g:149:6: lv_labels_5_0= ruleElkLabel
+                    // InternalElkGraph.g:155:5: (lv_labels_5_0= ruleElkLabel )
+                    // InternalElkGraph.g:156:6: lv_labels_5_0= ruleElkLabel
             	    {
 
             	    						newCompositeNode(grammarAccess.getRootNodeAccess().getLabelsElkLabelParserRuleCall_4_0_0());
@@ -398,13 +398,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 2 :
-            	    // InternalElkGraph.g:167:4: ( (lv_ports_6_0= ruleElkPort ) )
+                    // InternalElkGraph.g:174:4: ( (lv_ports_6_0= ruleElkPort ) )
             	    {
-            	    // InternalElkGraph.g:167:4: ( (lv_ports_6_0= ruleElkPort ) )
-            	    // InternalElkGraph.g:168:5: (lv_ports_6_0= ruleElkPort )
+                    // InternalElkGraph.g:174:4: ( (lv_ports_6_0= ruleElkPort ) )
+                    // InternalElkGraph.g:175:5: (lv_ports_6_0= ruleElkPort )
             	    {
-            	    // InternalElkGraph.g:168:5: (lv_ports_6_0= ruleElkPort )
-            	    // InternalElkGraph.g:169:6: lv_ports_6_0= ruleElkPort
+                    // InternalElkGraph.g:175:5: (lv_ports_6_0= ruleElkPort )
+                    // InternalElkGraph.g:176:6: lv_ports_6_0= ruleElkPort
             	    {
 
             	    						newCompositeNode(grammarAccess.getRootNodeAccess().getPortsElkPortParserRuleCall_4_1_0());
@@ -435,13 +435,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 3 :
-            	    // InternalElkGraph.g:187:4: ( (lv_children_7_0= ruleElkNode ) )
+                    // InternalElkGraph.g:194:4: ( (lv_children_7_0= ruleElkNode ) )
             	    {
-            	    // InternalElkGraph.g:187:4: ( (lv_children_7_0= ruleElkNode ) )
-            	    // InternalElkGraph.g:188:5: (lv_children_7_0= ruleElkNode )
+                    // InternalElkGraph.g:194:4: ( (lv_children_7_0= ruleElkNode ) )
+                    // InternalElkGraph.g:195:5: (lv_children_7_0= ruleElkNode )
             	    {
-            	    // InternalElkGraph.g:188:5: (lv_children_7_0= ruleElkNode )
-            	    // InternalElkGraph.g:189:6: lv_children_7_0= ruleElkNode
+                    // InternalElkGraph.g:195:5: (lv_children_7_0= ruleElkNode )
+                    // InternalElkGraph.g:196:6: lv_children_7_0= ruleElkNode
             	    {
 
             	    						newCompositeNode(grammarAccess.getRootNodeAccess().getChildrenElkNodeParserRuleCall_4_2_0());
@@ -472,13 +472,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 4 :
-            	    // InternalElkGraph.g:207:4: ( (lv_containedEdges_8_0= ruleElkEdge ) )
+                    // InternalElkGraph.g:214:4: ( (lv_containedEdges_8_0= ruleElkEdge ) )
             	    {
-            	    // InternalElkGraph.g:207:4: ( (lv_containedEdges_8_0= ruleElkEdge ) )
-            	    // InternalElkGraph.g:208:5: (lv_containedEdges_8_0= ruleElkEdge )
+                    // InternalElkGraph.g:214:4: ( (lv_containedEdges_8_0= ruleElkEdge ) )
+                    // InternalElkGraph.g:215:5: (lv_containedEdges_8_0= ruleElkEdge )
             	    {
-            	    // InternalElkGraph.g:208:5: (lv_containedEdges_8_0= ruleElkEdge )
-            	    // InternalElkGraph.g:209:6: lv_containedEdges_8_0= ruleElkEdge
+                    // InternalElkGraph.g:215:5: (lv_containedEdges_8_0= ruleElkEdge )
+                    // InternalElkGraph.g:216:6: lv_containedEdges_8_0= ruleElkEdge
             	    {
 
             	    						newCompositeNode(grammarAccess.getRootNodeAccess().getContainedEdgesElkEdgeParserRuleCall_4_3_0());
@@ -537,7 +537,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkNode"
-    // InternalElkGraph.g:231:1: entryRuleElkNode returns [EObject current=null] : iv_ruleElkNode= ruleElkNode EOF ;
+    // InternalElkGraph.g:238:1: entryRuleElkNode returns [EObject current=null] : iv_ruleElkNode= ruleElkNode EOF ;
     public final EObject entryRuleElkNode() throws RecognitionException {
         EObject current = null;
 
@@ -545,8 +545,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:231:48: (iv_ruleElkNode= ruleElkNode EOF )
-            // InternalElkGraph.g:232:2: iv_ruleElkNode= ruleElkNode EOF
+            // InternalElkGraph.g:238:48: (iv_ruleElkNode= ruleElkNode EOF )
+            // InternalElkGraph.g:239:2: iv_ruleElkNode= ruleElkNode EOF
             {
              newCompositeNode(grammarAccess.getElkNodeRule()); 
             pushFollow(FOLLOW_1);
@@ -573,7 +573,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkNode"
-    // InternalElkGraph.g:238:1: ruleElkNode returns [EObject current=null] : (otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )? ) ;
+    // InternalElkGraph.g:245:1: ruleElkNode returns [EObject current=null] : (otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )? ) ;
     public final EObject ruleElkNode() throws RecognitionException {
         EObject current = null;
 
@@ -598,21 +598,21 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:244:2: ( (otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )? ) )
-            // InternalElkGraph.g:245:2: (otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )? )
+            // InternalElkGraph.g:251:2: ( (otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )? ) )
+            // InternalElkGraph.g:252:2: (otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )? )
             {
-            // InternalElkGraph.g:245:2: (otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )? )
-            // InternalElkGraph.g:246:3: otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )?
+            // InternalElkGraph.g:252:2: (otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )? )
+            // InternalElkGraph.g:253:3: otherlv_0= 'node' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )?
             {
             otherlv_0=(Token)match(input,14,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkNodeAccess().getNodeKeyword_0());
             		
-            // InternalElkGraph.g:250:3: ( (lv_identifier_1_0= RULE_ID ) )
-            // InternalElkGraph.g:251:4: (lv_identifier_1_0= RULE_ID )
+            // InternalElkGraph.g:257:3: ( (lv_identifier_1_0= RULE_ID ) )
+            // InternalElkGraph.g:258:4: (lv_identifier_1_0= RULE_ID )
             {
-            // InternalElkGraph.g:251:4: (lv_identifier_1_0= RULE_ID )
-            // InternalElkGraph.g:252:5: lv_identifier_1_0= RULE_ID
+            // InternalElkGraph.g:258:4: (lv_identifier_1_0= RULE_ID )
+            // InternalElkGraph.g:259:5: lv_identifier_1_0= RULE_ID
             {
             lv_identifier_1_0=(Token)match(input,RULE_ID,FOLLOW_7); 
 
@@ -634,7 +634,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:268:3: (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )?
+            // InternalElkGraph.g:275:3: (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}' )?
             int alt8=2;
             int LA8_0 = input.LA(1);
 
@@ -643,13 +643,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt8) {
                 case 1 :
-                    // InternalElkGraph.g:269:4: otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}'
+                    // InternalElkGraph.g:276:4: otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )* otherlv_9= '}'
                     {
                     otherlv_2=(Token)match(input,15,FOLLOW_8); 
 
                     				newLeafNode(otherlv_2, grammarAccess.getElkNodeAccess().getLeftCurlyBracketKeyword_2_0());
                     			
-                    // InternalElkGraph.g:273:4: (this_ShapeLayout_3= ruleShapeLayout[$current] )?
+                    // InternalElkGraph.g:280:4: (this_ShapeLayout_3= ruleShapeLayout[$current] )?
                     int alt5=2;
                     int LA5_0 = input.LA(1);
 
@@ -658,7 +658,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     switch (alt5) {
                         case 1 :
-                            // InternalElkGraph.g:274:5: this_ShapeLayout_3= ruleShapeLayout[$current]
+                            // InternalElkGraph.g:281:5: this_ShapeLayout_3= ruleShapeLayout[$current]
                             {
 
                             					if (current==null) {
@@ -681,7 +681,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraph.g:286:4: ( (lv_properties_4_0= ruleProperty ) )*
+                    // InternalElkGraph.g:293:4: ( (lv_properties_4_0= ruleProperty ) )*
                     loop6:
                     do {
                         int alt6=2;
@@ -694,10 +694,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt6) {
                     	case 1 :
-                    	    // InternalElkGraph.g:287:5: (lv_properties_4_0= ruleProperty )
+                            // InternalElkGraph.g:294:5: (lv_properties_4_0= ruleProperty )
                     	    {
-                    	    // InternalElkGraph.g:287:5: (lv_properties_4_0= ruleProperty )
-                    	    // InternalElkGraph.g:288:6: lv_properties_4_0= ruleProperty
+                            // InternalElkGraph.g:294:5: (lv_properties_4_0= ruleProperty )
+                            // InternalElkGraph.g:295:6: lv_properties_4_0= ruleProperty
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getElkNodeAccess().getPropertiesPropertyParserRuleCall_2_2_0());
@@ -730,7 +730,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                         }
                     } while (true);
 
-                    // InternalElkGraph.g:305:4: ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )*
+                    // InternalElkGraph.g:312:4: ( ( (lv_labels_5_0= ruleElkLabel ) ) | ( (lv_ports_6_0= ruleElkPort ) ) | ( (lv_children_7_0= ruleElkNode ) ) | ( (lv_containedEdges_8_0= ruleElkEdge ) ) )*
                     loop7:
                     do {
                         int alt7=5;
@@ -760,13 +760,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt7) {
                     	case 1 :
-                    	    // InternalElkGraph.g:306:5: ( (lv_labels_5_0= ruleElkLabel ) )
+                            // InternalElkGraph.g:313:5: ( (lv_labels_5_0= ruleElkLabel ) )
                     	    {
-                    	    // InternalElkGraph.g:306:5: ( (lv_labels_5_0= ruleElkLabel ) )
-                    	    // InternalElkGraph.g:307:6: (lv_labels_5_0= ruleElkLabel )
+                            // InternalElkGraph.g:313:5: ( (lv_labels_5_0= ruleElkLabel ) )
+                            // InternalElkGraph.g:314:6: (lv_labels_5_0= ruleElkLabel )
                     	    {
-                    	    // InternalElkGraph.g:307:6: (lv_labels_5_0= ruleElkLabel )
-                    	    // InternalElkGraph.g:308:7: lv_labels_5_0= ruleElkLabel
+                            // InternalElkGraph.g:314:6: (lv_labels_5_0= ruleElkLabel )
+                            // InternalElkGraph.g:315:7: lv_labels_5_0= ruleElkLabel
                     	    {
 
                     	    							newCompositeNode(grammarAccess.getElkNodeAccess().getLabelsElkLabelParserRuleCall_2_3_0_0());
@@ -797,13 +797,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     	    }
                     	    break;
                     	case 2 :
-                    	    // InternalElkGraph.g:326:5: ( (lv_ports_6_0= ruleElkPort ) )
+                            // InternalElkGraph.g:333:5: ( (lv_ports_6_0= ruleElkPort ) )
                     	    {
-                    	    // InternalElkGraph.g:326:5: ( (lv_ports_6_0= ruleElkPort ) )
-                    	    // InternalElkGraph.g:327:6: (lv_ports_6_0= ruleElkPort )
+                            // InternalElkGraph.g:333:5: ( (lv_ports_6_0= ruleElkPort ) )
+                            // InternalElkGraph.g:334:6: (lv_ports_6_0= ruleElkPort )
                     	    {
-                    	    // InternalElkGraph.g:327:6: (lv_ports_6_0= ruleElkPort )
-                    	    // InternalElkGraph.g:328:7: lv_ports_6_0= ruleElkPort
+                            // InternalElkGraph.g:334:6: (lv_ports_6_0= ruleElkPort )
+                            // InternalElkGraph.g:335:7: lv_ports_6_0= ruleElkPort
                     	    {
 
                     	    							newCompositeNode(grammarAccess.getElkNodeAccess().getPortsElkPortParserRuleCall_2_3_1_0());
@@ -834,13 +834,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     	    }
                     	    break;
                     	case 3 :
-                    	    // InternalElkGraph.g:346:5: ( (lv_children_7_0= ruleElkNode ) )
+                            // InternalElkGraph.g:353:5: ( (lv_children_7_0= ruleElkNode ) )
                     	    {
-                    	    // InternalElkGraph.g:346:5: ( (lv_children_7_0= ruleElkNode ) )
-                    	    // InternalElkGraph.g:347:6: (lv_children_7_0= ruleElkNode )
+                            // InternalElkGraph.g:353:5: ( (lv_children_7_0= ruleElkNode ) )
+                            // InternalElkGraph.g:354:6: (lv_children_7_0= ruleElkNode )
                     	    {
-                    	    // InternalElkGraph.g:347:6: (lv_children_7_0= ruleElkNode )
-                    	    // InternalElkGraph.g:348:7: lv_children_7_0= ruleElkNode
+                            // InternalElkGraph.g:354:6: (lv_children_7_0= ruleElkNode )
+                            // InternalElkGraph.g:355:7: lv_children_7_0= ruleElkNode
                     	    {
 
                     	    							newCompositeNode(grammarAccess.getElkNodeAccess().getChildrenElkNodeParserRuleCall_2_3_2_0());
@@ -871,13 +871,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     	    }
                     	    break;
                     	case 4 :
-                    	    // InternalElkGraph.g:366:5: ( (lv_containedEdges_8_0= ruleElkEdge ) )
+                            // InternalElkGraph.g:373:5: ( (lv_containedEdges_8_0= ruleElkEdge ) )
                     	    {
-                    	    // InternalElkGraph.g:366:5: ( (lv_containedEdges_8_0= ruleElkEdge ) )
-                    	    // InternalElkGraph.g:367:6: (lv_containedEdges_8_0= ruleElkEdge )
+                            // InternalElkGraph.g:373:5: ( (lv_containedEdges_8_0= ruleElkEdge ) )
+                            // InternalElkGraph.g:374:6: (lv_containedEdges_8_0= ruleElkEdge )
                     	    {
-                    	    // InternalElkGraph.g:367:6: (lv_containedEdges_8_0= ruleElkEdge )
-                    	    // InternalElkGraph.g:368:7: lv_containedEdges_8_0= ruleElkEdge
+                            // InternalElkGraph.g:374:6: (lv_containedEdges_8_0= ruleElkEdge )
+                            // InternalElkGraph.g:375:7: lv_containedEdges_8_0= ruleElkEdge
                     	    {
 
                     	    							newCompositeNode(grammarAccess.getElkNodeAccess().getContainedEdgesElkEdgeParserRuleCall_2_3_3_0());
@@ -946,7 +946,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkLabel"
-    // InternalElkGraph.g:395:1: entryRuleElkLabel returns [EObject current=null] : iv_ruleElkLabel= ruleElkLabel EOF ;
+    // InternalElkGraph.g:402:1: entryRuleElkLabel returns [EObject current=null] : iv_ruleElkLabel= ruleElkLabel EOF ;
     public final EObject entryRuleElkLabel() throws RecognitionException {
         EObject current = null;
 
@@ -954,8 +954,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:395:49: (iv_ruleElkLabel= ruleElkLabel EOF )
-            // InternalElkGraph.g:396:2: iv_ruleElkLabel= ruleElkLabel EOF
+            // InternalElkGraph.g:402:49: (iv_ruleElkLabel= ruleElkLabel EOF )
+            // InternalElkGraph.g:403:2: iv_ruleElkLabel= ruleElkLabel EOF
             {
              newCompositeNode(grammarAccess.getElkLabelRule()); 
             pushFollow(FOLLOW_1);
@@ -982,7 +982,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkLabel"
-    // InternalElkGraph.g:402:1: ruleElkLabel returns [EObject current=null] : (otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )? ) ;
+    // InternalElkGraph.g:409:1: ruleElkLabel returns [EObject current=null] : (otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )? ) ;
     public final EObject ruleElkLabel() throws RecognitionException {
         EObject current = null;
 
@@ -1003,17 +1003,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:408:2: ( (otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )? ) )
-            // InternalElkGraph.g:409:2: (otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )? )
+            // InternalElkGraph.g:415:2: ( (otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )? ) )
+            // InternalElkGraph.g:416:2: (otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )? )
             {
-            // InternalElkGraph.g:409:2: (otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )? )
-            // InternalElkGraph.g:410:3: otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )?
+            // InternalElkGraph.g:416:2: (otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )? )
+            // InternalElkGraph.g:417:3: otherlv_0= 'label' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( (lv_text_3_0= RULE_STRING ) ) (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )?
             {
             otherlv_0=(Token)match(input,17,FOLLOW_11); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkLabelAccess().getLabelKeyword_0());
             		
-            // InternalElkGraph.g:414:3: ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )?
+            // InternalElkGraph.g:421:3: ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )?
             int alt9=2;
             int LA9_0 = input.LA(1);
 
@@ -1022,13 +1022,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt9) {
                 case 1 :
-                    // InternalElkGraph.g:415:4: ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':'
+                    // InternalElkGraph.g:422:4: ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':'
                     {
-                    // InternalElkGraph.g:415:4: ( (lv_identifier_1_0= RULE_ID ) )
-                    // InternalElkGraph.g:416:5: (lv_identifier_1_0= RULE_ID )
+                    // InternalElkGraph.g:422:4: ( (lv_identifier_1_0= RULE_ID ) )
+                    // InternalElkGraph.g:423:5: (lv_identifier_1_0= RULE_ID )
                     {
-                    // InternalElkGraph.g:416:5: (lv_identifier_1_0= RULE_ID )
-                    // InternalElkGraph.g:417:6: lv_identifier_1_0= RULE_ID
+                    // InternalElkGraph.g:423:5: (lv_identifier_1_0= RULE_ID )
+                    // InternalElkGraph.g:424:6: lv_identifier_1_0= RULE_ID
                     {
                     lv_identifier_1_0=(Token)match(input,RULE_ID,FOLLOW_12); 
 
@@ -1060,11 +1060,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:438:3: ( (lv_text_3_0= RULE_STRING ) )
-            // InternalElkGraph.g:439:4: (lv_text_3_0= RULE_STRING )
+            // InternalElkGraph.g:445:3: ( (lv_text_3_0= RULE_STRING ) )
+            // InternalElkGraph.g:446:4: (lv_text_3_0= RULE_STRING )
             {
-            // InternalElkGraph.g:439:4: (lv_text_3_0= RULE_STRING )
-            // InternalElkGraph.g:440:5: lv_text_3_0= RULE_STRING
+            // InternalElkGraph.g:446:4: (lv_text_3_0= RULE_STRING )
+            // InternalElkGraph.g:447:5: lv_text_3_0= RULE_STRING
             {
             lv_text_3_0=(Token)match(input,RULE_STRING,FOLLOW_7); 
 
@@ -1086,7 +1086,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:456:3: (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )?
+            // InternalElkGraph.g:463:3: (otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}' )?
             int alt13=2;
             int LA13_0 = input.LA(1);
 
@@ -1095,13 +1095,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt13) {
                 case 1 :
-                    // InternalElkGraph.g:457:4: otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}'
+                    // InternalElkGraph.g:464:4: otherlv_4= '{' (this_ShapeLayout_5= ruleShapeLayout[$current] )? ( (lv_properties_6_0= ruleProperty ) )* ( (lv_labels_7_0= ruleElkLabel ) )* otherlv_8= '}'
                     {
                     otherlv_4=(Token)match(input,15,FOLLOW_14); 
 
                     				newLeafNode(otherlv_4, grammarAccess.getElkLabelAccess().getLeftCurlyBracketKeyword_3_0());
                     			
-                    // InternalElkGraph.g:461:4: (this_ShapeLayout_5= ruleShapeLayout[$current] )?
+                    // InternalElkGraph.g:468:4: (this_ShapeLayout_5= ruleShapeLayout[$current] )?
                     int alt10=2;
                     int LA10_0 = input.LA(1);
 
@@ -1110,7 +1110,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     switch (alt10) {
                         case 1 :
-                            // InternalElkGraph.g:462:5: this_ShapeLayout_5= ruleShapeLayout[$current]
+                            // InternalElkGraph.g:469:5: this_ShapeLayout_5= ruleShapeLayout[$current]
                             {
 
                             					if (current==null) {
@@ -1133,7 +1133,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraph.g:474:4: ( (lv_properties_6_0= ruleProperty ) )*
+                    // InternalElkGraph.g:481:4: ( (lv_properties_6_0= ruleProperty ) )*
                     loop11:
                     do {
                         int alt11=2;
@@ -1146,10 +1146,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt11) {
                     	case 1 :
-                    	    // InternalElkGraph.g:475:5: (lv_properties_6_0= ruleProperty )
+                            // InternalElkGraph.g:482:5: (lv_properties_6_0= ruleProperty )
                     	    {
-                    	    // InternalElkGraph.g:475:5: (lv_properties_6_0= ruleProperty )
-                    	    // InternalElkGraph.g:476:6: lv_properties_6_0= ruleProperty
+                            // InternalElkGraph.g:482:5: (lv_properties_6_0= ruleProperty )
+                            // InternalElkGraph.g:483:6: lv_properties_6_0= ruleProperty
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getElkLabelAccess().getPropertiesPropertyParserRuleCall_3_2_0());
@@ -1182,7 +1182,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                         }
                     } while (true);
 
-                    // InternalElkGraph.g:493:4: ( (lv_labels_7_0= ruleElkLabel ) )*
+                    // InternalElkGraph.g:500:4: ( (lv_labels_7_0= ruleElkLabel ) )*
                     loop12:
                     do {
                         int alt12=2;
@@ -1195,10 +1195,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt12) {
                     	case 1 :
-                    	    // InternalElkGraph.g:494:5: (lv_labels_7_0= ruleElkLabel )
+                            // InternalElkGraph.g:501:5: (lv_labels_7_0= ruleElkLabel )
                     	    {
-                    	    // InternalElkGraph.g:494:5: (lv_labels_7_0= ruleElkLabel )
-                    	    // InternalElkGraph.g:495:6: lv_labels_7_0= ruleElkLabel
+                            // InternalElkGraph.g:501:5: (lv_labels_7_0= ruleElkLabel )
+                            // InternalElkGraph.g:502:6: lv_labels_7_0= ruleElkLabel
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getElkLabelAccess().getLabelsElkLabelParserRuleCall_3_3_0());
@@ -1264,7 +1264,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkPort"
-    // InternalElkGraph.g:521:1: entryRuleElkPort returns [EObject current=null] : iv_ruleElkPort= ruleElkPort EOF ;
+    // InternalElkGraph.g:528:1: entryRuleElkPort returns [EObject current=null] : iv_ruleElkPort= ruleElkPort EOF ;
     public final EObject entryRuleElkPort() throws RecognitionException {
         EObject current = null;
 
@@ -1272,8 +1272,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:521:48: (iv_ruleElkPort= ruleElkPort EOF )
-            // InternalElkGraph.g:522:2: iv_ruleElkPort= ruleElkPort EOF
+            // InternalElkGraph.g:528:48: (iv_ruleElkPort= ruleElkPort EOF )
+            // InternalElkGraph.g:529:2: iv_ruleElkPort= ruleElkPort EOF
             {
              newCompositeNode(grammarAccess.getElkPortRule()); 
             pushFollow(FOLLOW_1);
@@ -1300,7 +1300,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkPort"
-    // InternalElkGraph.g:528:1: ruleElkPort returns [EObject current=null] : (otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )? ) ;
+    // InternalElkGraph.g:535:1: ruleElkPort returns [EObject current=null] : (otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )? ) ;
     public final EObject ruleElkPort() throws RecognitionException {
         EObject current = null;
 
@@ -1319,21 +1319,21 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:534:2: ( (otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )? ) )
-            // InternalElkGraph.g:535:2: (otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )? )
+            // InternalElkGraph.g:541:2: ( (otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )? ) )
+            // InternalElkGraph.g:542:2: (otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )? )
             {
-            // InternalElkGraph.g:535:2: (otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )? )
-            // InternalElkGraph.g:536:3: otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )?
+            // InternalElkGraph.g:542:2: (otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )? )
+            // InternalElkGraph.g:543:3: otherlv_0= 'port' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )?
             {
             otherlv_0=(Token)match(input,19,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkPortAccess().getPortKeyword_0());
             		
-            // InternalElkGraph.g:540:3: ( (lv_identifier_1_0= RULE_ID ) )
-            // InternalElkGraph.g:541:4: (lv_identifier_1_0= RULE_ID )
+            // InternalElkGraph.g:547:3: ( (lv_identifier_1_0= RULE_ID ) )
+            // InternalElkGraph.g:548:4: (lv_identifier_1_0= RULE_ID )
             {
-            // InternalElkGraph.g:541:4: (lv_identifier_1_0= RULE_ID )
-            // InternalElkGraph.g:542:5: lv_identifier_1_0= RULE_ID
+            // InternalElkGraph.g:548:4: (lv_identifier_1_0= RULE_ID )
+            // InternalElkGraph.g:549:5: lv_identifier_1_0= RULE_ID
             {
             lv_identifier_1_0=(Token)match(input,RULE_ID,FOLLOW_7); 
 
@@ -1355,7 +1355,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:558:3: (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )?
+            // InternalElkGraph.g:565:3: (otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}' )?
             int alt17=2;
             int LA17_0 = input.LA(1);
 
@@ -1364,13 +1364,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt17) {
                 case 1 :
-                    // InternalElkGraph.g:559:4: otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}'
+                    // InternalElkGraph.g:566:4: otherlv_2= '{' (this_ShapeLayout_3= ruleShapeLayout[$current] )? ( (lv_properties_4_0= ruleProperty ) )* ( (lv_labels_5_0= ruleElkLabel ) )* otherlv_6= '}'
                     {
                     otherlv_2=(Token)match(input,15,FOLLOW_14); 
 
                     				newLeafNode(otherlv_2, grammarAccess.getElkPortAccess().getLeftCurlyBracketKeyword_2_0());
                     			
-                    // InternalElkGraph.g:563:4: (this_ShapeLayout_3= ruleShapeLayout[$current] )?
+                    // InternalElkGraph.g:570:4: (this_ShapeLayout_3= ruleShapeLayout[$current] )?
                     int alt14=2;
                     int LA14_0 = input.LA(1);
 
@@ -1379,7 +1379,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     switch (alt14) {
                         case 1 :
-                            // InternalElkGraph.g:564:5: this_ShapeLayout_3= ruleShapeLayout[$current]
+                            // InternalElkGraph.g:571:5: this_ShapeLayout_3= ruleShapeLayout[$current]
                             {
 
                             					if (current==null) {
@@ -1402,7 +1402,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraph.g:576:4: ( (lv_properties_4_0= ruleProperty ) )*
+                    // InternalElkGraph.g:583:4: ( (lv_properties_4_0= ruleProperty ) )*
                     loop15:
                     do {
                         int alt15=2;
@@ -1415,10 +1415,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt15) {
                     	case 1 :
-                    	    // InternalElkGraph.g:577:5: (lv_properties_4_0= ruleProperty )
+                            // InternalElkGraph.g:584:5: (lv_properties_4_0= ruleProperty )
                     	    {
-                    	    // InternalElkGraph.g:577:5: (lv_properties_4_0= ruleProperty )
-                    	    // InternalElkGraph.g:578:6: lv_properties_4_0= ruleProperty
+                            // InternalElkGraph.g:584:5: (lv_properties_4_0= ruleProperty )
+                            // InternalElkGraph.g:585:6: lv_properties_4_0= ruleProperty
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getElkPortAccess().getPropertiesPropertyParserRuleCall_2_2_0());
@@ -1451,7 +1451,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                         }
                     } while (true);
 
-                    // InternalElkGraph.g:595:4: ( (lv_labels_5_0= ruleElkLabel ) )*
+                    // InternalElkGraph.g:602:4: ( (lv_labels_5_0= ruleElkLabel ) )*
                     loop16:
                     do {
                         int alt16=2;
@@ -1464,10 +1464,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt16) {
                     	case 1 :
-                    	    // InternalElkGraph.g:596:5: (lv_labels_5_0= ruleElkLabel )
+                            // InternalElkGraph.g:603:5: (lv_labels_5_0= ruleElkLabel )
                     	    {
-                    	    // InternalElkGraph.g:596:5: (lv_labels_5_0= ruleElkLabel )
-                    	    // InternalElkGraph.g:597:6: lv_labels_5_0= ruleElkLabel
+                            // InternalElkGraph.g:603:5: (lv_labels_5_0= ruleElkLabel )
+                            // InternalElkGraph.g:604:6: lv_labels_5_0= ruleElkLabel
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getElkPortAccess().getLabelsElkLabelParserRuleCall_2_3_0());
@@ -1533,7 +1533,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleShapeLayout"
-    // InternalElkGraph.g:624:1: ruleShapeLayout[EObject in_current] returns [EObject current=in_current] : (otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']' ) ;
+    // InternalElkGraph.g:631:1: ruleShapeLayout[EObject in_current] returns [EObject current=in_current] : (otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']' ) ;
     public final EObject ruleShapeLayout(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -1559,11 +1559,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:630:2: ( (otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']' ) )
-            // InternalElkGraph.g:631:2: (otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']' )
+            // InternalElkGraph.g:637:2: ( (otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']' ) )
+            // InternalElkGraph.g:638:2: (otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']' )
             {
-            // InternalElkGraph.g:631:2: (otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']' )
-            // InternalElkGraph.g:632:3: otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']'
+            // InternalElkGraph.g:638:2: (otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']' )
+            // InternalElkGraph.g:639:3: otherlv_0= 'layout' otherlv_1= '[' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) ) otherlv_13= ']'
             {
             otherlv_0=(Token)match(input,20,FOLLOW_17); 
 
@@ -1573,19 +1573,19 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getShapeLayoutAccess().getLeftSquareBracketKeyword_1());
             		
-            // InternalElkGraph.g:640:3: ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) )
-            // InternalElkGraph.g:641:4: ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) )
+            // InternalElkGraph.g:647:3: ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) ) )
+            // InternalElkGraph.g:648:4: ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) )
             {
-            // InternalElkGraph.g:641:4: ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) )
-            // InternalElkGraph.g:642:5: ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* )
+            // InternalElkGraph.g:648:4: ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* ) )
+            // InternalElkGraph.g:649:5: ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* )
             {
              
             				  getUnorderedGroupHelper().enter(grammarAccess.getShapeLayoutAccess().getUnorderedGroup_2());
             				
-            // InternalElkGraph.g:645:5: ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* )
-            // InternalElkGraph.g:646:6: ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )*
+            // InternalElkGraph.g:652:5: ( ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )* )
+            // InternalElkGraph.g:653:6: ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )*
             {
-            // InternalElkGraph.g:646:6: ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )*
+            // InternalElkGraph.g:653:6: ( ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) ) )*
             loop18:
             do {
                 int alt18=3;
@@ -1601,28 +1601,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt18) {
             	case 1 :
-            	    // InternalElkGraph.g:647:4: ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:654:4: ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:647:4: ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) )
-            	    // InternalElkGraph.g:648:5: {...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:654:4: ({...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:655:5: {...}? => ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getShapeLayoutAccess().getUnorderedGroup_2(), 0) ) {
             	        throw new FailedPredicateException(input, "ruleShapeLayout", "getUnorderedGroupHelper().canSelect(grammarAccess.getShapeLayoutAccess().getUnorderedGroup_2(), 0)");
             	    }
-            	    // InternalElkGraph.g:648:108: ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) )
-            	    // InternalElkGraph.g:649:6: ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:655:108: ( ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:656:6: ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) )
             	    {
 
             	    						getUnorderedGroupHelper().select(grammarAccess.getShapeLayoutAccess().getUnorderedGroup_2(), 0);
             	    					
-            	    // InternalElkGraph.g:652:9: ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) )
-            	    // InternalElkGraph.g:652:10: {...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:659:9: ({...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:659:10: {...}? => (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleShapeLayout", "true");
             	    }
-            	    // InternalElkGraph.g:652:19: (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) )
-            	    // InternalElkGraph.g:652:20: otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) )
+                    // InternalElkGraph.g:659:19: (otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:659:20: otherlv_3= 'position' otherlv_4= ':' ( (lv_x_5_0= ruleNumber ) ) otherlv_6= ',' ( (lv_y_7_0= ruleNumber ) )
             	    {
             	    otherlv_3=(Token)match(input,22,FOLLOW_12); 
 
@@ -1632,11 +1632,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    									newLeafNode(otherlv_4, grammarAccess.getShapeLayoutAccess().getColonKeyword_2_0_1());
             	    								
-            	    // InternalElkGraph.g:660:9: ( (lv_x_5_0= ruleNumber ) )
-            	    // InternalElkGraph.g:661:10: (lv_x_5_0= ruleNumber )
+                    // InternalElkGraph.g:667:9: ( (lv_x_5_0= ruleNumber ) )
+                    // InternalElkGraph.g:668:10: (lv_x_5_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:661:10: (lv_x_5_0= ruleNumber )
-            	    // InternalElkGraph.g:662:11: lv_x_5_0= ruleNumber
+                    // InternalElkGraph.g:668:10: (lv_x_5_0= ruleNumber )
+                    // InternalElkGraph.g:669:11: lv_x_5_0= ruleNumber
             	    {
 
             	    											newCompositeNode(grammarAccess.getShapeLayoutAccess().getXNumberParserRuleCall_2_0_2_0());
@@ -1667,11 +1667,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    									newLeafNode(otherlv_6, grammarAccess.getShapeLayoutAccess().getCommaKeyword_2_0_3());
             	    								
-            	    // InternalElkGraph.g:683:9: ( (lv_y_7_0= ruleNumber ) )
-            	    // InternalElkGraph.g:684:10: (lv_y_7_0= ruleNumber )
+                    // InternalElkGraph.g:690:9: ( (lv_y_7_0= ruleNumber ) )
+                    // InternalElkGraph.g:691:10: (lv_y_7_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:684:10: (lv_y_7_0= ruleNumber )
-            	    // InternalElkGraph.g:685:11: lv_y_7_0= ruleNumber
+                    // InternalElkGraph.g:691:10: (lv_y_7_0= ruleNumber )
+                    // InternalElkGraph.g:692:11: lv_y_7_0= ruleNumber
             	    {
 
             	    											newCompositeNode(grammarAccess.getShapeLayoutAccess().getYNumberParserRuleCall_2_0_4_0());
@@ -1717,28 +1717,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 2 :
-            	    // InternalElkGraph.g:708:4: ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:715:4: ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:708:4: ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) )
-            	    // InternalElkGraph.g:709:5: {...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:715:4: ({...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:716:5: {...}? => ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getShapeLayoutAccess().getUnorderedGroup_2(), 1) ) {
             	        throw new FailedPredicateException(input, "ruleShapeLayout", "getUnorderedGroupHelper().canSelect(grammarAccess.getShapeLayoutAccess().getUnorderedGroup_2(), 1)");
             	    }
-            	    // InternalElkGraph.g:709:108: ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) )
-            	    // InternalElkGraph.g:710:6: ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:716:108: ( ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:717:6: ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) )
             	    {
 
             	    						getUnorderedGroupHelper().select(grammarAccess.getShapeLayoutAccess().getUnorderedGroup_2(), 1);
             	    					
-            	    // InternalElkGraph.g:713:9: ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) )
-            	    // InternalElkGraph.g:713:10: {...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:720:9: ({...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:720:10: {...}? => (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleShapeLayout", "true");
             	    }
-            	    // InternalElkGraph.g:713:19: (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) )
-            	    // InternalElkGraph.g:713:20: otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) )
+                    // InternalElkGraph.g:720:19: (otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:720:20: otherlv_8= 'size' otherlv_9= ':' ( (lv_width_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_height_12_0= ruleNumber ) )
             	    {
             	    otherlv_8=(Token)match(input,24,FOLLOW_12); 
 
@@ -1748,11 +1748,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    									newLeafNode(otherlv_9, grammarAccess.getShapeLayoutAccess().getColonKeyword_2_1_1());
             	    								
-            	    // InternalElkGraph.g:721:9: ( (lv_width_10_0= ruleNumber ) )
-            	    // InternalElkGraph.g:722:10: (lv_width_10_0= ruleNumber )
+                    // InternalElkGraph.g:728:9: ( (lv_width_10_0= ruleNumber ) )
+                    // InternalElkGraph.g:729:10: (lv_width_10_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:722:10: (lv_width_10_0= ruleNumber )
-            	    // InternalElkGraph.g:723:11: lv_width_10_0= ruleNumber
+                    // InternalElkGraph.g:729:10: (lv_width_10_0= ruleNumber )
+                    // InternalElkGraph.g:730:11: lv_width_10_0= ruleNumber
             	    {
 
             	    											newCompositeNode(grammarAccess.getShapeLayoutAccess().getWidthNumberParserRuleCall_2_1_2_0());
@@ -1783,11 +1783,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    									newLeafNode(otherlv_11, grammarAccess.getShapeLayoutAccess().getCommaKeyword_2_1_3());
             	    								
-            	    // InternalElkGraph.g:744:9: ( (lv_height_12_0= ruleNumber ) )
-            	    // InternalElkGraph.g:745:10: (lv_height_12_0= ruleNumber )
+                    // InternalElkGraph.g:751:9: ( (lv_height_12_0= ruleNumber ) )
+                    // InternalElkGraph.g:752:10: (lv_height_12_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:745:10: (lv_height_12_0= ruleNumber )
-            	    // InternalElkGraph.g:746:11: lv_height_12_0= ruleNumber
+                    // InternalElkGraph.g:752:10: (lv_height_12_0= ruleNumber )
+                    // InternalElkGraph.g:753:11: lv_height_12_0= ruleNumber
             	    {
 
             	    											newCompositeNode(grammarAccess.getShapeLayoutAccess().getHeightNumberParserRuleCall_2_1_4_0());
@@ -1877,7 +1877,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkEdge"
-    // InternalElkGraph.g:784:1: entryRuleElkEdge returns [EObject current=null] : iv_ruleElkEdge= ruleElkEdge EOF ;
+    // InternalElkGraph.g:791:1: entryRuleElkEdge returns [EObject current=null] : iv_ruleElkEdge= ruleElkEdge EOF ;
     public final EObject entryRuleElkEdge() throws RecognitionException {
         EObject current = null;
 
@@ -1885,8 +1885,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:784:48: (iv_ruleElkEdge= ruleElkEdge EOF )
-            // InternalElkGraph.g:785:2: iv_ruleElkEdge= ruleElkEdge EOF
+            // InternalElkGraph.g:791:48: (iv_ruleElkEdge= ruleElkEdge EOF )
+            // InternalElkGraph.g:792:2: iv_ruleElkEdge= ruleElkEdge EOF
             {
              newCompositeNode(grammarAccess.getElkEdgeRule()); 
             pushFollow(FOLLOW_1);
@@ -1913,7 +1913,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkEdge"
-    // InternalElkGraph.g:791:1: ruleElkEdge returns [EObject current=null] : (otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )? ) ;
+    // InternalElkGraph.g:798:1: ruleElkEdge returns [EObject current=null] : (otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )? ) ;
     public final EObject ruleElkEdge() throws RecognitionException {
         EObject current = null;
 
@@ -1936,17 +1936,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:797:2: ( (otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )? ) )
-            // InternalElkGraph.g:798:2: (otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )? )
+            // InternalElkGraph.g:804:2: ( (otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )? ) )
+            // InternalElkGraph.g:805:2: (otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )? )
             {
-            // InternalElkGraph.g:798:2: (otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )? )
-            // InternalElkGraph.g:799:3: otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )?
+            // InternalElkGraph.g:805:2: (otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )? )
+            // InternalElkGraph.g:806:3: otherlv_0= 'edge' ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )? ( ( ruleQualifiedId ) ) (otherlv_4= ',' ( ( ruleQualifiedId ) ) )* otherlv_6= '->' ( ( ruleQualifiedId ) ) (otherlv_8= ',' ( ( ruleQualifiedId ) ) )* (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )?
             {
             otherlv_0=(Token)match(input,26,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkEdgeAccess().getEdgeKeyword_0());
             		
-            // InternalElkGraph.g:803:3: ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )?
+            // InternalElkGraph.g:810:3: ( ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':' )?
             int alt19=2;
             int LA19_0 = input.LA(1);
 
@@ -1959,13 +1959,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt19) {
                 case 1 :
-                    // InternalElkGraph.g:804:4: ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':'
+                    // InternalElkGraph.g:811:4: ( (lv_identifier_1_0= RULE_ID ) ) otherlv_2= ':'
                     {
-                    // InternalElkGraph.g:804:4: ( (lv_identifier_1_0= RULE_ID ) )
-                    // InternalElkGraph.g:805:5: (lv_identifier_1_0= RULE_ID )
+                    // InternalElkGraph.g:811:4: ( (lv_identifier_1_0= RULE_ID ) )
+                    // InternalElkGraph.g:812:5: (lv_identifier_1_0= RULE_ID )
                     {
-                    // InternalElkGraph.g:805:5: (lv_identifier_1_0= RULE_ID )
-                    // InternalElkGraph.g:806:6: lv_identifier_1_0= RULE_ID
+                    // InternalElkGraph.g:812:5: (lv_identifier_1_0= RULE_ID )
+                    // InternalElkGraph.g:813:6: lv_identifier_1_0= RULE_ID
                     {
                     lv_identifier_1_0=(Token)match(input,RULE_ID,FOLLOW_12); 
 
@@ -1997,11 +1997,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:827:3: ( ( ruleQualifiedId ) )
-            // InternalElkGraph.g:828:4: ( ruleQualifiedId )
+            // InternalElkGraph.g:834:3: ( ( ruleQualifiedId ) )
+            // InternalElkGraph.g:835:4: ( ruleQualifiedId )
             {
-            // InternalElkGraph.g:828:4: ( ruleQualifiedId )
-            // InternalElkGraph.g:829:5: ruleQualifiedId
+            // InternalElkGraph.g:835:4: ( ruleQualifiedId )
+            // InternalElkGraph.g:836:5: ruleQualifiedId
             {
 
             					if (current==null) {
@@ -2025,7 +2025,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:843:3: (otherlv_4= ',' ( ( ruleQualifiedId ) ) )*
+            // InternalElkGraph.g:850:3: (otherlv_4= ',' ( ( ruleQualifiedId ) ) )*
             loop20:
             do {
                 int alt20=2;
@@ -2038,17 +2038,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt20) {
             	case 1 :
-            	    // InternalElkGraph.g:844:4: otherlv_4= ',' ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:851:4: otherlv_4= ',' ( ( ruleQualifiedId ) )
             	    {
             	    otherlv_4=(Token)match(input,23,FOLLOW_3); 
 
             	    				newLeafNode(otherlv_4, grammarAccess.getElkEdgeAccess().getCommaKeyword_3_0());
             	    			
-            	    // InternalElkGraph.g:848:4: ( ( ruleQualifiedId ) )
-            	    // InternalElkGraph.g:849:5: ( ruleQualifiedId )
+                    // InternalElkGraph.g:855:4: ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:856:5: ( ruleQualifiedId )
             	    {
-            	    // InternalElkGraph.g:849:5: ( ruleQualifiedId )
-            	    // InternalElkGraph.g:850:6: ruleQualifiedId
+                    // InternalElkGraph.g:856:5: ( ruleQualifiedId )
+                    // InternalElkGraph.g:857:6: ruleQualifiedId
             	    {
 
             	    						if (current==null) {
@@ -2085,11 +2085,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_6, grammarAccess.getElkEdgeAccess().getHyphenMinusGreaterThanSignKeyword_4());
             		
-            // InternalElkGraph.g:869:3: ( ( ruleQualifiedId ) )
-            // InternalElkGraph.g:870:4: ( ruleQualifiedId )
+            // InternalElkGraph.g:876:3: ( ( ruleQualifiedId ) )
+            // InternalElkGraph.g:877:4: ( ruleQualifiedId )
             {
-            // InternalElkGraph.g:870:4: ( ruleQualifiedId )
-            // InternalElkGraph.g:871:5: ruleQualifiedId
+            // InternalElkGraph.g:877:4: ( ruleQualifiedId )
+            // InternalElkGraph.g:878:5: ruleQualifiedId
             {
 
             					if (current==null) {
@@ -2113,7 +2113,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:885:3: (otherlv_8= ',' ( ( ruleQualifiedId ) ) )*
+            // InternalElkGraph.g:892:3: (otherlv_8= ',' ( ( ruleQualifiedId ) ) )*
             loop21:
             do {
                 int alt21=2;
@@ -2126,17 +2126,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt21) {
             	case 1 :
-            	    // InternalElkGraph.g:886:4: otherlv_8= ',' ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:893:4: otherlv_8= ',' ( ( ruleQualifiedId ) )
             	    {
             	    otherlv_8=(Token)match(input,23,FOLLOW_3); 
 
             	    				newLeafNode(otherlv_8, grammarAccess.getElkEdgeAccess().getCommaKeyword_6_0());
             	    			
-            	    // InternalElkGraph.g:890:4: ( ( ruleQualifiedId ) )
-            	    // InternalElkGraph.g:891:5: ( ruleQualifiedId )
+                    // InternalElkGraph.g:897:4: ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:898:5: ( ruleQualifiedId )
             	    {
-            	    // InternalElkGraph.g:891:5: ( ruleQualifiedId )
-            	    // InternalElkGraph.g:892:6: ruleQualifiedId
+                    // InternalElkGraph.g:898:5: ( ruleQualifiedId )
+                    // InternalElkGraph.g:899:6: ruleQualifiedId
             	    {
 
             	    						if (current==null) {
@@ -2169,7 +2169,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                 }
             } while (true);
 
-            // InternalElkGraph.g:907:3: (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )?
+            // InternalElkGraph.g:914:3: (otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}' )?
             int alt25=2;
             int LA25_0 = input.LA(1);
 
@@ -2178,13 +2178,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt25) {
                 case 1 :
-                    // InternalElkGraph.g:908:4: otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}'
+                    // InternalElkGraph.g:915:4: otherlv_10= '{' (this_EdgeLayout_11= ruleEdgeLayout[$current] )? ( (lv_properties_12_0= ruleProperty ) )* ( (lv_labels_13_0= ruleElkLabel ) )* otherlv_14= '}'
                     {
                     otherlv_10=(Token)match(input,15,FOLLOW_14); 
 
                     				newLeafNode(otherlv_10, grammarAccess.getElkEdgeAccess().getLeftCurlyBracketKeyword_7_0());
                     			
-                    // InternalElkGraph.g:912:4: (this_EdgeLayout_11= ruleEdgeLayout[$current] )?
+                    // InternalElkGraph.g:919:4: (this_EdgeLayout_11= ruleEdgeLayout[$current] )?
                     int alt22=2;
                     int LA22_0 = input.LA(1);
 
@@ -2193,7 +2193,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     switch (alt22) {
                         case 1 :
-                            // InternalElkGraph.g:913:5: this_EdgeLayout_11= ruleEdgeLayout[$current]
+                            // InternalElkGraph.g:920:5: this_EdgeLayout_11= ruleEdgeLayout[$current]
                             {
 
                             					if (current==null) {
@@ -2216,7 +2216,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraph.g:925:4: ( (lv_properties_12_0= ruleProperty ) )*
+                    // InternalElkGraph.g:932:4: ( (lv_properties_12_0= ruleProperty ) )*
                     loop23:
                     do {
                         int alt23=2;
@@ -2229,10 +2229,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt23) {
                     	case 1 :
-                    	    // InternalElkGraph.g:926:5: (lv_properties_12_0= ruleProperty )
+                            // InternalElkGraph.g:933:5: (lv_properties_12_0= ruleProperty )
                     	    {
-                    	    // InternalElkGraph.g:926:5: (lv_properties_12_0= ruleProperty )
-                    	    // InternalElkGraph.g:927:6: lv_properties_12_0= ruleProperty
+                            // InternalElkGraph.g:933:5: (lv_properties_12_0= ruleProperty )
+                            // InternalElkGraph.g:934:6: lv_properties_12_0= ruleProperty
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getElkEdgeAccess().getPropertiesPropertyParserRuleCall_7_2_0());
@@ -2265,7 +2265,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                         }
                     } while (true);
 
-                    // InternalElkGraph.g:944:4: ( (lv_labels_13_0= ruleElkLabel ) )*
+                    // InternalElkGraph.g:951:4: ( (lv_labels_13_0= ruleElkLabel ) )*
                     loop24:
                     do {
                         int alt24=2;
@@ -2278,10 +2278,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt24) {
                     	case 1 :
-                    	    // InternalElkGraph.g:945:5: (lv_labels_13_0= ruleElkLabel )
+                            // InternalElkGraph.g:952:5: (lv_labels_13_0= ruleElkLabel )
                     	    {
-                    	    // InternalElkGraph.g:945:5: (lv_labels_13_0= ruleElkLabel )
-                    	    // InternalElkGraph.g:946:6: lv_labels_13_0= ruleElkLabel
+                            // InternalElkGraph.g:952:5: (lv_labels_13_0= ruleElkLabel )
+                            // InternalElkGraph.g:953:6: lv_labels_13_0= ruleElkLabel
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getElkEdgeAccess().getLabelsElkLabelParserRuleCall_7_3_0());
@@ -2347,7 +2347,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEdgeLayout"
-    // InternalElkGraph.g:973:1: ruleEdgeLayout[EObject in_current] returns [EObject current=in_current] : (otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']' ) ;
+    // InternalElkGraph.g:980:1: ruleEdgeLayout[EObject in_current] returns [EObject current=in_current] : (otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']' ) ;
     public final EObject ruleEdgeLayout(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -2363,11 +2363,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:979:2: ( (otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']' ) )
-            // InternalElkGraph.g:980:2: (otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']' )
+            // InternalElkGraph.g:986:2: ( (otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']' ) )
+            // InternalElkGraph.g:987:2: (otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']' )
             {
-            // InternalElkGraph.g:980:2: (otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']' )
-            // InternalElkGraph.g:981:3: otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']'
+            // InternalElkGraph.g:987:2: (otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']' )
+            // InternalElkGraph.g:988:3: otherlv_0= 'layout' otherlv_1= '[' ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ ) otherlv_4= ']'
             {
             otherlv_0=(Token)match(input,20,FOLLOW_17); 
 
@@ -2377,7 +2377,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getEdgeLayoutAccess().getLeftSquareBracketKeyword_1());
             		
-            // InternalElkGraph.g:989:3: ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ )
+            // InternalElkGraph.g:996:3: ( ( (lv_sections_2_0= ruleElkSingleEdgeSection ) ) | ( (lv_sections_3_0= ruleElkEdgeSection ) )+ )
             int alt27=2;
             int LA27_0 = input.LA(1);
 
@@ -2395,13 +2395,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt27) {
                 case 1 :
-                    // InternalElkGraph.g:990:4: ( (lv_sections_2_0= ruleElkSingleEdgeSection ) )
+                    // InternalElkGraph.g:997:4: ( (lv_sections_2_0= ruleElkSingleEdgeSection ) )
                     {
-                    // InternalElkGraph.g:990:4: ( (lv_sections_2_0= ruleElkSingleEdgeSection ) )
-                    // InternalElkGraph.g:991:5: (lv_sections_2_0= ruleElkSingleEdgeSection )
+                    // InternalElkGraph.g:997:4: ( (lv_sections_2_0= ruleElkSingleEdgeSection ) )
+                    // InternalElkGraph.g:998:5: (lv_sections_2_0= ruleElkSingleEdgeSection )
                     {
-                    // InternalElkGraph.g:991:5: (lv_sections_2_0= ruleElkSingleEdgeSection )
-                    // InternalElkGraph.g:992:6: lv_sections_2_0= ruleElkSingleEdgeSection
+                    // InternalElkGraph.g:998:5: (lv_sections_2_0= ruleElkSingleEdgeSection )
+                    // InternalElkGraph.g:999:6: lv_sections_2_0= ruleElkSingleEdgeSection
                     {
 
                     						newCompositeNode(grammarAccess.getEdgeLayoutAccess().getSectionsElkSingleEdgeSectionParserRuleCall_2_0_0());
@@ -2432,9 +2432,9 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraph.g:1010:4: ( (lv_sections_3_0= ruleElkEdgeSection ) )+
+                    // InternalElkGraph.g:1017:4: ( (lv_sections_3_0= ruleElkEdgeSection ) )+
                     {
-                    // InternalElkGraph.g:1010:4: ( (lv_sections_3_0= ruleElkEdgeSection ) )+
+                    // InternalElkGraph.g:1017:4: ( (lv_sections_3_0= ruleElkEdgeSection ) )+
                     int cnt26=0;
                     loop26:
                     do {
@@ -2448,10 +2448,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt26) {
                     	case 1 :
-                    	    // InternalElkGraph.g:1011:5: (lv_sections_3_0= ruleElkEdgeSection )
+                            // InternalElkGraph.g:1018:5: (lv_sections_3_0= ruleElkEdgeSection )
                     	    {
-                    	    // InternalElkGraph.g:1011:5: (lv_sections_3_0= ruleElkEdgeSection )
-                    	    // InternalElkGraph.g:1012:6: lv_sections_3_0= ruleElkEdgeSection
+                            // InternalElkGraph.g:1018:5: (lv_sections_3_0= ruleElkEdgeSection )
+                            // InternalElkGraph.g:1019:6: lv_sections_3_0= ruleElkEdgeSection
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getEdgeLayoutAccess().getSectionsElkEdgeSectionParserRuleCall_2_1_0());
@@ -2521,7 +2521,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkSingleEdgeSection"
-    // InternalElkGraph.g:1038:1: entryRuleElkSingleEdgeSection returns [EObject current=null] : iv_ruleElkSingleEdgeSection= ruleElkSingleEdgeSection EOF ;
+    // InternalElkGraph.g:1045:1: entryRuleElkSingleEdgeSection returns [EObject current=null] : iv_ruleElkSingleEdgeSection= ruleElkSingleEdgeSection EOF ;
     public final EObject entryRuleElkSingleEdgeSection() throws RecognitionException {
         EObject current = null;
 
@@ -2529,8 +2529,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:1038:61: (iv_ruleElkSingleEdgeSection= ruleElkSingleEdgeSection EOF )
-            // InternalElkGraph.g:1039:2: iv_ruleElkSingleEdgeSection= ruleElkSingleEdgeSection EOF
+            // InternalElkGraph.g:1045:61: (iv_ruleElkSingleEdgeSection= ruleElkSingleEdgeSection EOF )
+            // InternalElkGraph.g:1046:2: iv_ruleElkSingleEdgeSection= ruleElkSingleEdgeSection EOF
             {
              newCompositeNode(grammarAccess.getElkSingleEdgeSectionRule()); 
             pushFollow(FOLLOW_1);
@@ -2557,7 +2557,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkSingleEdgeSection"
-    // InternalElkGraph.g:1045:1: ruleElkSingleEdgeSection returns [EObject current=null] : ( () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* ) ) ;
+    // InternalElkGraph.g:1052:1: ruleElkSingleEdgeSection returns [EObject current=null] : ( () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* ) ) ;
     public final EObject ruleElkSingleEdgeSection() throws RecognitionException {
         EObject current = null;
 
@@ -2593,14 +2593,14 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:1051:2: ( ( () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* ) ) )
-            // InternalElkGraph.g:1052:2: ( () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* ) )
+            // InternalElkGraph.g:1058:2: ( ( () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* ) ) )
+            // InternalElkGraph.g:1059:2: ( () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* ) )
             {
-            // InternalElkGraph.g:1052:2: ( () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* ) )
-            // InternalElkGraph.g:1053:3: () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* )
+            // InternalElkGraph.g:1059:2: ( () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* ) )
+            // InternalElkGraph.g:1060:3: () ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* )
             {
-            // InternalElkGraph.g:1053:3: ()
-            // InternalElkGraph.g:1054:4: 
+            // InternalElkGraph.g:1060:3: ()
+            // InternalElkGraph.g:1061:4:
             {
 
             				current = forceCreateModelElement(
@@ -2610,22 +2610,22 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:1060:3: ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* )
-            // InternalElkGraph.g:1061:4: ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )*
+            // InternalElkGraph.g:1067:3: ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )* )
+            // InternalElkGraph.g:1068:4: ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_23_0= ruleProperty ) )*
             {
-            // InternalElkGraph.g:1061:4: ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) )
-            // InternalElkGraph.g:1062:5: ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) )
+            // InternalElkGraph.g:1068:4: ( ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) ) )
+            // InternalElkGraph.g:1069:5: ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) )
             {
-            // InternalElkGraph.g:1062:5: ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) )
-            // InternalElkGraph.g:1063:6: ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* )
+            // InternalElkGraph.g:1069:5: ( ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* ) )
+            // InternalElkGraph.g:1070:6: ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* )
             {
              
             					  getUnorderedGroupHelper().enter(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0());
             					
-            // InternalElkGraph.g:1066:6: ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* )
-            // InternalElkGraph.g:1067:7: ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )*
+            // InternalElkGraph.g:1073:6: ( ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )* )
+            // InternalElkGraph.g:1074:7: ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )*
             {
-            // InternalElkGraph.g:1067:7: ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )*
+            // InternalElkGraph.g:1074:7: ( ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) ) )*
             loop28:
             do {
                 int alt28=5;
@@ -2647,28 +2647,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt28) {
             	case 1 :
-            	    // InternalElkGraph.g:1068:5: ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) )
+                    // InternalElkGraph.g:1075:5: ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:1068:5: ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) )
-            	    // InternalElkGraph.g:1069:6: {...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) )
+                    // InternalElkGraph.g:1075:5: ({...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) ) )
+                    // InternalElkGraph.g:1076:6: {...}? => ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 0) ) {
             	        throw new FailedPredicateException(input, "ruleElkSingleEdgeSection", "getUnorderedGroupHelper().canSelect(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 0)");
             	    }
-            	    // InternalElkGraph.g:1069:120: ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) )
-            	    // InternalElkGraph.g:1070:7: ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) )
+                    // InternalElkGraph.g:1076:120: ( ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) ) )
+                    // InternalElkGraph.g:1077:7: ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) )
             	    {
 
             	    							getUnorderedGroupHelper().select(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 0);
             	    						
-            	    // InternalElkGraph.g:1073:10: ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) )
-            	    // InternalElkGraph.g:1073:11: {...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) )
+                    // InternalElkGraph.g:1080:10: ({...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) ) )
+                    // InternalElkGraph.g:1080:11: {...}? => (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleElkSingleEdgeSection", "true");
             	    }
-            	    // InternalElkGraph.g:1073:20: (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) )
-            	    // InternalElkGraph.g:1073:21: otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:1080:20: (otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) ) )
+                    // InternalElkGraph.g:1080:21: otherlv_2= 'incoming' otherlv_3= ':' ( ( ruleQualifiedId ) )
             	    {
             	    otherlv_2=(Token)match(input,28,FOLLOW_12); 
 
@@ -2678,11 +2678,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_3, grammarAccess.getElkSingleEdgeSectionAccess().getColonKeyword_1_0_0_1());
             	    									
-            	    // InternalElkGraph.g:1081:10: ( ( ruleQualifiedId ) )
-            	    // InternalElkGraph.g:1082:11: ( ruleQualifiedId )
+                    // InternalElkGraph.g:1088:10: ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:1089:11: ( ruleQualifiedId )
             	    {
-            	    // InternalElkGraph.g:1082:11: ( ruleQualifiedId )
-            	    // InternalElkGraph.g:1083:12: ruleQualifiedId
+                    // InternalElkGraph.g:1089:11: ( ruleQualifiedId )
+                    // InternalElkGraph.g:1090:12: ruleQualifiedId
             	    {
 
             	    												if (current==null) {
@@ -2725,28 +2725,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 2 :
-            	    // InternalElkGraph.g:1103:5: ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) )
+                    // InternalElkGraph.g:1110:5: ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:1103:5: ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) )
-            	    // InternalElkGraph.g:1104:6: {...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) )
+                    // InternalElkGraph.g:1110:5: ({...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) ) )
+                    // InternalElkGraph.g:1111:6: {...}? => ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 1) ) {
             	        throw new FailedPredicateException(input, "ruleElkSingleEdgeSection", "getUnorderedGroupHelper().canSelect(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 1)");
             	    }
-            	    // InternalElkGraph.g:1104:120: ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) )
-            	    // InternalElkGraph.g:1105:7: ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) )
+                    // InternalElkGraph.g:1111:120: ( ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) ) )
+                    // InternalElkGraph.g:1112:7: ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) )
             	    {
 
             	    							getUnorderedGroupHelper().select(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 1);
             	    						
-            	    // InternalElkGraph.g:1108:10: ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) )
-            	    // InternalElkGraph.g:1108:11: {...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) )
+                    // InternalElkGraph.g:1115:10: ({...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) ) )
+                    // InternalElkGraph.g:1115:11: {...}? => (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleElkSingleEdgeSection", "true");
             	    }
-            	    // InternalElkGraph.g:1108:20: (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) )
-            	    // InternalElkGraph.g:1108:21: otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:1115:20: (otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) ) )
+                    // InternalElkGraph.g:1115:21: otherlv_5= 'outgoing' otherlv_6= ':' ( ( ruleQualifiedId ) )
             	    {
             	    otherlv_5=(Token)match(input,29,FOLLOW_12); 
 
@@ -2756,11 +2756,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_6, grammarAccess.getElkSingleEdgeSectionAccess().getColonKeyword_1_0_1_1());
             	    									
-            	    // InternalElkGraph.g:1116:10: ( ( ruleQualifiedId ) )
-            	    // InternalElkGraph.g:1117:11: ( ruleQualifiedId )
+                    // InternalElkGraph.g:1123:10: ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:1124:11: ( ruleQualifiedId )
             	    {
-            	    // InternalElkGraph.g:1117:11: ( ruleQualifiedId )
-            	    // InternalElkGraph.g:1118:12: ruleQualifiedId
+                    // InternalElkGraph.g:1124:11: ( ruleQualifiedId )
+                    // InternalElkGraph.g:1125:12: ruleQualifiedId
             	    {
 
             	    												if (current==null) {
@@ -2803,28 +2803,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 3 :
-            	    // InternalElkGraph.g:1138:5: ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:1145:5: ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:1138:5: ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) )
-            	    // InternalElkGraph.g:1139:6: {...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:1145:5: ({...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:1146:6: {...}? => ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 2) ) {
             	        throw new FailedPredicateException(input, "ruleElkSingleEdgeSection", "getUnorderedGroupHelper().canSelect(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 2)");
             	    }
-            	    // InternalElkGraph.g:1139:120: ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) )
-            	    // InternalElkGraph.g:1140:7: ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:1146:120: ( ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:1147:7: ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) )
             	    {
 
             	    							getUnorderedGroupHelper().select(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 2);
             	    						
-            	    // InternalElkGraph.g:1143:10: ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) )
-            	    // InternalElkGraph.g:1143:11: {...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:1150:10: ({...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:1150:11: {...}? => (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleElkSingleEdgeSection", "true");
             	    }
-            	    // InternalElkGraph.g:1143:20: (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) )
-            	    // InternalElkGraph.g:1143:21: otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) )
+                    // InternalElkGraph.g:1150:20: (otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:1150:21: otherlv_8= 'start' otherlv_9= ':' ( (lv_startX_10_0= ruleNumber ) ) otherlv_11= ',' ( (lv_startY_12_0= ruleNumber ) )
             	    {
             	    otherlv_8=(Token)match(input,30,FOLLOW_12); 
 
@@ -2834,11 +2834,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_9, grammarAccess.getElkSingleEdgeSectionAccess().getColonKeyword_1_0_2_1());
             	    									
-            	    // InternalElkGraph.g:1151:10: ( (lv_startX_10_0= ruleNumber ) )
-            	    // InternalElkGraph.g:1152:11: (lv_startX_10_0= ruleNumber )
+                    // InternalElkGraph.g:1158:10: ( (lv_startX_10_0= ruleNumber ) )
+                    // InternalElkGraph.g:1159:11: (lv_startX_10_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:1152:11: (lv_startX_10_0= ruleNumber )
-            	    // InternalElkGraph.g:1153:12: lv_startX_10_0= ruleNumber
+                    // InternalElkGraph.g:1159:11: (lv_startX_10_0= ruleNumber )
+                    // InternalElkGraph.g:1160:12: lv_startX_10_0= ruleNumber
             	    {
 
             	    												newCompositeNode(grammarAccess.getElkSingleEdgeSectionAccess().getStartXNumberParserRuleCall_1_0_2_2_0());
@@ -2869,11 +2869,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_11, grammarAccess.getElkSingleEdgeSectionAccess().getCommaKeyword_1_0_2_3());
             	    									
-            	    // InternalElkGraph.g:1174:10: ( (lv_startY_12_0= ruleNumber ) )
-            	    // InternalElkGraph.g:1175:11: (lv_startY_12_0= ruleNumber )
+                    // InternalElkGraph.g:1181:10: ( (lv_startY_12_0= ruleNumber ) )
+                    // InternalElkGraph.g:1182:11: (lv_startY_12_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:1175:11: (lv_startY_12_0= ruleNumber )
-            	    // InternalElkGraph.g:1176:12: lv_startY_12_0= ruleNumber
+                    // InternalElkGraph.g:1182:11: (lv_startY_12_0= ruleNumber )
+                    // InternalElkGraph.g:1183:12: lv_startY_12_0= ruleNumber
             	    {
 
             	    												newCompositeNode(grammarAccess.getElkSingleEdgeSectionAccess().getStartYNumberParserRuleCall_1_0_2_4_0());
@@ -2919,28 +2919,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 4 :
-            	    // InternalElkGraph.g:1199:5: ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:1206:5: ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:1199:5: ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) )
-            	    // InternalElkGraph.g:1200:6: {...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:1206:5: ({...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:1207:6: {...}? => ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 3) ) {
             	        throw new FailedPredicateException(input, "ruleElkSingleEdgeSection", "getUnorderedGroupHelper().canSelect(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 3)");
             	    }
-            	    // InternalElkGraph.g:1200:120: ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) )
-            	    // InternalElkGraph.g:1201:7: ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:1207:120: ( ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:1208:7: ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) )
             	    {
 
             	    							getUnorderedGroupHelper().select(grammarAccess.getElkSingleEdgeSectionAccess().getUnorderedGroup_1_0(), 3);
             	    						
-            	    // InternalElkGraph.g:1204:10: ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) )
-            	    // InternalElkGraph.g:1204:11: {...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:1211:10: ({...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:1211:11: {...}? => (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleElkSingleEdgeSection", "true");
             	    }
-            	    // InternalElkGraph.g:1204:20: (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) )
-            	    // InternalElkGraph.g:1204:21: otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) )
+                    // InternalElkGraph.g:1211:20: (otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:1211:21: otherlv_13= 'end' otherlv_14= ':' ( (lv_endX_15_0= ruleNumber ) ) otherlv_16= ',' ( (lv_endY_17_0= ruleNumber ) )
             	    {
             	    otherlv_13=(Token)match(input,31,FOLLOW_12); 
 
@@ -2950,11 +2950,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_14, grammarAccess.getElkSingleEdgeSectionAccess().getColonKeyword_1_0_3_1());
             	    									
-            	    // InternalElkGraph.g:1212:10: ( (lv_endX_15_0= ruleNumber ) )
-            	    // InternalElkGraph.g:1213:11: (lv_endX_15_0= ruleNumber )
+                    // InternalElkGraph.g:1219:10: ( (lv_endX_15_0= ruleNumber ) )
+                    // InternalElkGraph.g:1220:11: (lv_endX_15_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:1213:11: (lv_endX_15_0= ruleNumber )
-            	    // InternalElkGraph.g:1214:12: lv_endX_15_0= ruleNumber
+                    // InternalElkGraph.g:1220:11: (lv_endX_15_0= ruleNumber )
+                    // InternalElkGraph.g:1221:12: lv_endX_15_0= ruleNumber
             	    {
 
             	    												newCompositeNode(grammarAccess.getElkSingleEdgeSectionAccess().getEndXNumberParserRuleCall_1_0_3_2_0());
@@ -2985,11 +2985,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_16, grammarAccess.getElkSingleEdgeSectionAccess().getCommaKeyword_1_0_3_3());
             	    									
-            	    // InternalElkGraph.g:1235:10: ( (lv_endY_17_0= ruleNumber ) )
-            	    // InternalElkGraph.g:1236:11: (lv_endY_17_0= ruleNumber )
+                    // InternalElkGraph.g:1242:10: ( (lv_endY_17_0= ruleNumber ) )
+                    // InternalElkGraph.g:1243:11: (lv_endY_17_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:1236:11: (lv_endY_17_0= ruleNumber )
-            	    // InternalElkGraph.g:1237:12: lv_endY_17_0= ruleNumber
+                    // InternalElkGraph.g:1243:11: (lv_endY_17_0= ruleNumber )
+                    // InternalElkGraph.g:1244:12: lv_endY_17_0= ruleNumber
             	    {
 
             	    												newCompositeNode(grammarAccess.getElkSingleEdgeSectionAccess().getEndYNumberParserRuleCall_1_0_3_4_0());
@@ -3052,7 +3052,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:1267:4: (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )?
+            // InternalElkGraph.g:1274:4: (otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )* )?
             int alt30=2;
             int LA30_0 = input.LA(1);
 
@@ -3061,7 +3061,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt30) {
                 case 1 :
-                    // InternalElkGraph.g:1268:5: otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )*
+                    // InternalElkGraph.g:1275:5: otherlv_18= 'bends' otherlv_19= ':' ( (lv_bendPoints_20_0= ruleElkBendPoint ) ) (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )*
                     {
                     otherlv_18=(Token)match(input,32,FOLLOW_12); 
 
@@ -3071,11 +3071,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                     					newLeafNode(otherlv_19, grammarAccess.getElkSingleEdgeSectionAccess().getColonKeyword_1_1_1());
                     				
-                    // InternalElkGraph.g:1276:5: ( (lv_bendPoints_20_0= ruleElkBendPoint ) )
-                    // InternalElkGraph.g:1277:6: (lv_bendPoints_20_0= ruleElkBendPoint )
+                    // InternalElkGraph.g:1283:5: ( (lv_bendPoints_20_0= ruleElkBendPoint ) )
+                    // InternalElkGraph.g:1284:6: (lv_bendPoints_20_0= ruleElkBendPoint )
                     {
-                    // InternalElkGraph.g:1277:6: (lv_bendPoints_20_0= ruleElkBendPoint )
-                    // InternalElkGraph.g:1278:7: lv_bendPoints_20_0= ruleElkBendPoint
+                    // InternalElkGraph.g:1284:6: (lv_bendPoints_20_0= ruleElkBendPoint )
+                    // InternalElkGraph.g:1285:7: lv_bendPoints_20_0= ruleElkBendPoint
                     {
 
                     							newCompositeNode(grammarAccess.getElkSingleEdgeSectionAccess().getBendPointsElkBendPointParserRuleCall_1_1_2_0());
@@ -3102,7 +3102,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraph.g:1295:5: (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )*
+                    // InternalElkGraph.g:1302:5: (otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) ) )*
                     loop29:
                     do {
                         int alt29=2;
@@ -3115,17 +3115,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt29) {
                     	case 1 :
-                    	    // InternalElkGraph.g:1296:6: otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) )
+                            // InternalElkGraph.g:1303:6: otherlv_21= '|' ( (lv_bendPoints_22_0= ruleElkBendPoint ) )
                     	    {
                     	    otherlv_21=(Token)match(input,33,FOLLOW_19); 
 
                     	    						newLeafNode(otherlv_21, grammarAccess.getElkSingleEdgeSectionAccess().getVerticalLineKeyword_1_1_3_0());
                     	    					
-                    	    // InternalElkGraph.g:1300:6: ( (lv_bendPoints_22_0= ruleElkBendPoint ) )
-                    	    // InternalElkGraph.g:1301:7: (lv_bendPoints_22_0= ruleElkBendPoint )
+                            // InternalElkGraph.g:1307:6: ( (lv_bendPoints_22_0= ruleElkBendPoint ) )
+                            // InternalElkGraph.g:1308:7: (lv_bendPoints_22_0= ruleElkBendPoint )
                     	    {
-                    	    // InternalElkGraph.g:1301:7: (lv_bendPoints_22_0= ruleElkBendPoint )
-                    	    // InternalElkGraph.g:1302:8: lv_bendPoints_22_0= ruleElkBendPoint
+                            // InternalElkGraph.g:1308:7: (lv_bendPoints_22_0= ruleElkBendPoint )
+                            // InternalElkGraph.g:1309:8: lv_bendPoints_22_0= ruleElkBendPoint
                     	    {
 
                     	    								newCompositeNode(grammarAccess.getElkSingleEdgeSectionAccess().getBendPointsElkBendPointParserRuleCall_1_1_3_1_0());
@@ -3167,7 +3167,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:1321:4: ( (lv_properties_23_0= ruleProperty ) )*
+            // InternalElkGraph.g:1328:4: ( (lv_properties_23_0= ruleProperty ) )*
             loop31:
             do {
                 int alt31=2;
@@ -3180,10 +3180,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt31) {
             	case 1 :
-            	    // InternalElkGraph.g:1322:5: (lv_properties_23_0= ruleProperty )
+                    // InternalElkGraph.g:1329:5: (lv_properties_23_0= ruleProperty )
             	    {
-            	    // InternalElkGraph.g:1322:5: (lv_properties_23_0= ruleProperty )
-            	    // InternalElkGraph.g:1323:6: lv_properties_23_0= ruleProperty
+                    // InternalElkGraph.g:1329:5: (lv_properties_23_0= ruleProperty )
+                    // InternalElkGraph.g:1330:6: lv_properties_23_0= ruleProperty
             	    {
 
             	    						newCompositeNode(grammarAccess.getElkSingleEdgeSectionAccess().getPropertiesPropertyParserRuleCall_1_2_0());
@@ -3242,7 +3242,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkEdgeSection"
-    // InternalElkGraph.g:1345:1: entryRuleElkEdgeSection returns [EObject current=null] : iv_ruleElkEdgeSection= ruleElkEdgeSection EOF ;
+    // InternalElkGraph.g:1352:1: entryRuleElkEdgeSection returns [EObject current=null] : iv_ruleElkEdgeSection= ruleElkEdgeSection EOF ;
     public final EObject entryRuleElkEdgeSection() throws RecognitionException {
         EObject current = null;
 
@@ -3250,8 +3250,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:1345:55: (iv_ruleElkEdgeSection= ruleElkEdgeSection EOF )
-            // InternalElkGraph.g:1346:2: iv_ruleElkEdgeSection= ruleElkEdgeSection EOF
+            // InternalElkGraph.g:1352:55: (iv_ruleElkEdgeSection= ruleElkEdgeSection EOF )
+            // InternalElkGraph.g:1353:2: iv_ruleElkEdgeSection= ruleElkEdgeSection EOF
             {
              newCompositeNode(grammarAccess.getElkEdgeSectionRule()); 
             pushFollow(FOLLOW_1);
@@ -3278,7 +3278,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkEdgeSection"
-    // InternalElkGraph.g:1352:1: ruleElkEdgeSection returns [EObject current=null] : (otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']' ) ;
+    // InternalElkGraph.g:1359:1: ruleElkEdgeSection returns [EObject current=null] : (otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']' ) ;
     public final EObject ruleElkEdgeSection() throws RecognitionException {
         EObject current = null;
 
@@ -3322,21 +3322,21 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:1358:2: ( (otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']' ) )
-            // InternalElkGraph.g:1359:2: (otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']' )
+            // InternalElkGraph.g:1365:2: ( (otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']' ) )
+            // InternalElkGraph.g:1366:2: (otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']' )
             {
-            // InternalElkGraph.g:1359:2: (otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']' )
-            // InternalElkGraph.g:1360:3: otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']'
+            // InternalElkGraph.g:1366:2: (otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']' )
+            // InternalElkGraph.g:1367:3: otherlv_0= 'section' ( (lv_identifier_1_0= RULE_ID ) ) (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )? otherlv_6= '[' ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* ) otherlv_30= ']'
             {
             otherlv_0=(Token)match(input,34,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkEdgeSectionAccess().getSectionKeyword_0());
             		
-            // InternalElkGraph.g:1364:3: ( (lv_identifier_1_0= RULE_ID ) )
-            // InternalElkGraph.g:1365:4: (lv_identifier_1_0= RULE_ID )
+            // InternalElkGraph.g:1371:3: ( (lv_identifier_1_0= RULE_ID ) )
+            // InternalElkGraph.g:1372:4: (lv_identifier_1_0= RULE_ID )
             {
-            // InternalElkGraph.g:1365:4: (lv_identifier_1_0= RULE_ID )
-            // InternalElkGraph.g:1366:5: lv_identifier_1_0= RULE_ID
+            // InternalElkGraph.g:1372:4: (lv_identifier_1_0= RULE_ID )
+            // InternalElkGraph.g:1373:5: lv_identifier_1_0= RULE_ID
             {
             lv_identifier_1_0=(Token)match(input,RULE_ID,FOLLOW_28); 
 
@@ -3358,7 +3358,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:1382:3: (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )?
+            // InternalElkGraph.g:1389:3: (otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )* )?
             int alt33=2;
             int LA33_0 = input.LA(1);
 
@@ -3367,17 +3367,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt33) {
                 case 1 :
-                    // InternalElkGraph.g:1383:4: otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )*
+                    // InternalElkGraph.g:1390:4: otherlv_2= '->' ( (otherlv_3= RULE_ID ) ) (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )*
                     {
                     otherlv_2=(Token)match(input,27,FOLLOW_3); 
 
                     				newLeafNode(otherlv_2, grammarAccess.getElkEdgeSectionAccess().getHyphenMinusGreaterThanSignKeyword_2_0());
                     			
-                    // InternalElkGraph.g:1387:4: ( (otherlv_3= RULE_ID ) )
-                    // InternalElkGraph.g:1388:5: (otherlv_3= RULE_ID )
+                    // InternalElkGraph.g:1394:4: ( (otherlv_3= RULE_ID ) )
+                    // InternalElkGraph.g:1395:5: (otherlv_3= RULE_ID )
                     {
-                    // InternalElkGraph.g:1388:5: (otherlv_3= RULE_ID )
-                    // InternalElkGraph.g:1389:6: otherlv_3= RULE_ID
+                    // InternalElkGraph.g:1395:5: (otherlv_3= RULE_ID )
+                    // InternalElkGraph.g:1396:6: otherlv_3= RULE_ID
                     {
 
                     						if (current==null) {
@@ -3394,7 +3394,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraph.g:1400:4: (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )*
+                    // InternalElkGraph.g:1407:4: (otherlv_4= ',' ( (otherlv_5= RULE_ID ) ) )*
                     loop32:
                     do {
                         int alt32=2;
@@ -3407,17 +3407,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt32) {
                     	case 1 :
-                    	    // InternalElkGraph.g:1401:5: otherlv_4= ',' ( (otherlv_5= RULE_ID ) )
+                            // InternalElkGraph.g:1408:5: otherlv_4= ',' ( (otherlv_5= RULE_ID ) )
                     	    {
                     	    otherlv_4=(Token)match(input,23,FOLLOW_3); 
 
                     	    					newLeafNode(otherlv_4, grammarAccess.getElkEdgeSectionAccess().getCommaKeyword_2_2_0());
                     	    				
-                    	    // InternalElkGraph.g:1405:5: ( (otherlv_5= RULE_ID ) )
-                    	    // InternalElkGraph.g:1406:6: (otherlv_5= RULE_ID )
+                            // InternalElkGraph.g:1412:5: ( (otherlv_5= RULE_ID ) )
+                            // InternalElkGraph.g:1413:6: (otherlv_5= RULE_ID )
                     	    {
-                    	    // InternalElkGraph.g:1406:6: (otherlv_5= RULE_ID )
-                    	    // InternalElkGraph.g:1407:7: otherlv_5= RULE_ID
+                            // InternalElkGraph.g:1413:6: (otherlv_5= RULE_ID )
+                            // InternalElkGraph.g:1414:7: otherlv_5= RULE_ID
                     	    {
 
                     	    							if (current==null) {
@@ -3453,22 +3453,22 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_6, grammarAccess.getElkEdgeSectionAccess().getLeftSquareBracketKeyword_3());
             		
-            // InternalElkGraph.g:1424:3: ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* )
-            // InternalElkGraph.g:1425:4: ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )*
+            // InternalElkGraph.g:1431:3: ( ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )* )
+            // InternalElkGraph.g:1432:4: ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) ) (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )? ( (lv_properties_29_0= ruleProperty ) )*
             {
-            // InternalElkGraph.g:1425:4: ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) )
-            // InternalElkGraph.g:1426:5: ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) )
+            // InternalElkGraph.g:1432:4: ( ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) ) )
+            // InternalElkGraph.g:1433:5: ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) )
             {
-            // InternalElkGraph.g:1426:5: ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) )
-            // InternalElkGraph.g:1427:6: ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* )
+            // InternalElkGraph.g:1433:5: ( ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* ) )
+            // InternalElkGraph.g:1434:6: ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* )
             {
              
             					  getUnorderedGroupHelper().enter(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0());
             					
-            // InternalElkGraph.g:1430:6: ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* )
-            // InternalElkGraph.g:1431:7: ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )*
+            // InternalElkGraph.g:1437:6: ( ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )* )
+            // InternalElkGraph.g:1438:7: ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )*
             {
-            // InternalElkGraph.g:1431:7: ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )*
+            // InternalElkGraph.g:1438:7: ( ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) ) )*
             loop34:
             do {
                 int alt34=5;
@@ -3490,28 +3490,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt34) {
             	case 1 :
-            	    // InternalElkGraph.g:1432:5: ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) )
+                    // InternalElkGraph.g:1439:5: ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:1432:5: ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) )
-            	    // InternalElkGraph.g:1433:6: {...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) )
+                    // InternalElkGraph.g:1439:5: ({...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) ) )
+                    // InternalElkGraph.g:1440:6: {...}? => ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 0) ) {
             	        throw new FailedPredicateException(input, "ruleElkEdgeSection", "getUnorderedGroupHelper().canSelect(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 0)");
             	    }
-            	    // InternalElkGraph.g:1433:114: ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) )
-            	    // InternalElkGraph.g:1434:7: ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) )
+                    // InternalElkGraph.g:1440:114: ( ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) ) )
+                    // InternalElkGraph.g:1441:7: ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) )
             	    {
 
             	    							getUnorderedGroupHelper().select(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 0);
             	    						
-            	    // InternalElkGraph.g:1437:10: ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) )
-            	    // InternalElkGraph.g:1437:11: {...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) )
+                    // InternalElkGraph.g:1444:10: ({...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) ) )
+                    // InternalElkGraph.g:1444:11: {...}? => (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleElkEdgeSection", "true");
             	    }
-            	    // InternalElkGraph.g:1437:20: (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) )
-            	    // InternalElkGraph.g:1437:21: otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:1444:20: (otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) ) )
+                    // InternalElkGraph.g:1444:21: otherlv_8= 'incoming' otherlv_9= ':' ( ( ruleQualifiedId ) )
             	    {
             	    otherlv_8=(Token)match(input,28,FOLLOW_12); 
 
@@ -3521,11 +3521,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_9, grammarAccess.getElkEdgeSectionAccess().getColonKeyword_4_0_0_1());
             	    									
-            	    // InternalElkGraph.g:1445:10: ( ( ruleQualifiedId ) )
-            	    // InternalElkGraph.g:1446:11: ( ruleQualifiedId )
+                    // InternalElkGraph.g:1452:10: ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:1453:11: ( ruleQualifiedId )
             	    {
-            	    // InternalElkGraph.g:1446:11: ( ruleQualifiedId )
-            	    // InternalElkGraph.g:1447:12: ruleQualifiedId
+                    // InternalElkGraph.g:1453:11: ( ruleQualifiedId )
+                    // InternalElkGraph.g:1454:12: ruleQualifiedId
             	    {
 
             	    												if (current==null) {
@@ -3568,28 +3568,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 2 :
-            	    // InternalElkGraph.g:1467:5: ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) )
+                    // InternalElkGraph.g:1474:5: ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:1467:5: ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) )
-            	    // InternalElkGraph.g:1468:6: {...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) )
+                    // InternalElkGraph.g:1474:5: ({...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) ) )
+                    // InternalElkGraph.g:1475:6: {...}? => ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 1) ) {
             	        throw new FailedPredicateException(input, "ruleElkEdgeSection", "getUnorderedGroupHelper().canSelect(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 1)");
             	    }
-            	    // InternalElkGraph.g:1468:114: ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) )
-            	    // InternalElkGraph.g:1469:7: ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) )
+                    // InternalElkGraph.g:1475:114: ( ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) ) )
+                    // InternalElkGraph.g:1476:7: ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) )
             	    {
 
             	    							getUnorderedGroupHelper().select(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 1);
             	    						
-            	    // InternalElkGraph.g:1472:10: ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) )
-            	    // InternalElkGraph.g:1472:11: {...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) )
+                    // InternalElkGraph.g:1479:10: ({...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) ) )
+                    // InternalElkGraph.g:1479:11: {...}? => (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleElkEdgeSection", "true");
             	    }
-            	    // InternalElkGraph.g:1472:20: (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) )
-            	    // InternalElkGraph.g:1472:21: otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:1479:20: (otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) ) )
+                    // InternalElkGraph.g:1479:21: otherlv_11= 'outgoing' otherlv_12= ':' ( ( ruleQualifiedId ) )
             	    {
             	    otherlv_11=(Token)match(input,29,FOLLOW_12); 
 
@@ -3599,11 +3599,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_12, grammarAccess.getElkEdgeSectionAccess().getColonKeyword_4_0_1_1());
             	    									
-            	    // InternalElkGraph.g:1480:10: ( ( ruleQualifiedId ) )
-            	    // InternalElkGraph.g:1481:11: ( ruleQualifiedId )
+                    // InternalElkGraph.g:1487:10: ( ( ruleQualifiedId ) )
+                    // InternalElkGraph.g:1488:11: ( ruleQualifiedId )
             	    {
-            	    // InternalElkGraph.g:1481:11: ( ruleQualifiedId )
-            	    // InternalElkGraph.g:1482:12: ruleQualifiedId
+                    // InternalElkGraph.g:1488:11: ( ruleQualifiedId )
+                    // InternalElkGraph.g:1489:12: ruleQualifiedId
             	    {
 
             	    												if (current==null) {
@@ -3646,28 +3646,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 3 :
-            	    // InternalElkGraph.g:1502:5: ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:1509:5: ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:1502:5: ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) )
-            	    // InternalElkGraph.g:1503:6: {...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:1509:5: ({...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:1510:6: {...}? => ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 2) ) {
             	        throw new FailedPredicateException(input, "ruleElkEdgeSection", "getUnorderedGroupHelper().canSelect(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 2)");
             	    }
-            	    // InternalElkGraph.g:1503:114: ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) )
-            	    // InternalElkGraph.g:1504:7: ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:1510:114: ( ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:1511:7: ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) )
             	    {
 
             	    							getUnorderedGroupHelper().select(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 2);
             	    						
-            	    // InternalElkGraph.g:1507:10: ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) )
-            	    // InternalElkGraph.g:1507:11: {...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:1514:10: ({...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:1514:11: {...}? => (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleElkEdgeSection", "true");
             	    }
-            	    // InternalElkGraph.g:1507:20: (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) )
-            	    // InternalElkGraph.g:1507:21: otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) )
+                    // InternalElkGraph.g:1514:20: (otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:1514:21: otherlv_14= 'start' otherlv_15= ':' ( (lv_startX_16_0= ruleNumber ) ) otherlv_17= ',' ( (lv_startY_18_0= ruleNumber ) )
             	    {
             	    otherlv_14=(Token)match(input,30,FOLLOW_12); 
 
@@ -3677,11 +3677,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_15, grammarAccess.getElkEdgeSectionAccess().getColonKeyword_4_0_2_1());
             	    									
-            	    // InternalElkGraph.g:1515:10: ( (lv_startX_16_0= ruleNumber ) )
-            	    // InternalElkGraph.g:1516:11: (lv_startX_16_0= ruleNumber )
+                    // InternalElkGraph.g:1522:10: ( (lv_startX_16_0= ruleNumber ) )
+                    // InternalElkGraph.g:1523:11: (lv_startX_16_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:1516:11: (lv_startX_16_0= ruleNumber )
-            	    // InternalElkGraph.g:1517:12: lv_startX_16_0= ruleNumber
+                    // InternalElkGraph.g:1523:11: (lv_startX_16_0= ruleNumber )
+                    // InternalElkGraph.g:1524:12: lv_startX_16_0= ruleNumber
             	    {
 
             	    												newCompositeNode(grammarAccess.getElkEdgeSectionAccess().getStartXNumberParserRuleCall_4_0_2_2_0());
@@ -3712,11 +3712,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_17, grammarAccess.getElkEdgeSectionAccess().getCommaKeyword_4_0_2_3());
             	    									
-            	    // InternalElkGraph.g:1538:10: ( (lv_startY_18_0= ruleNumber ) )
-            	    // InternalElkGraph.g:1539:11: (lv_startY_18_0= ruleNumber )
+                    // InternalElkGraph.g:1545:10: ( (lv_startY_18_0= ruleNumber ) )
+                    // InternalElkGraph.g:1546:11: (lv_startY_18_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:1539:11: (lv_startY_18_0= ruleNumber )
-            	    // InternalElkGraph.g:1540:12: lv_startY_18_0= ruleNumber
+                    // InternalElkGraph.g:1546:11: (lv_startY_18_0= ruleNumber )
+                    // InternalElkGraph.g:1547:12: lv_startY_18_0= ruleNumber
             	    {
 
             	    												newCompositeNode(grammarAccess.getElkEdgeSectionAccess().getStartYNumberParserRuleCall_4_0_2_4_0());
@@ -3762,28 +3762,28 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 4 :
-            	    // InternalElkGraph.g:1563:5: ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:1570:5: ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) )
             	    {
-            	    // InternalElkGraph.g:1563:5: ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) )
-            	    // InternalElkGraph.g:1564:6: {...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:1570:5: ({...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) ) )
+                    // InternalElkGraph.g:1571:6: {...}? => ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 3) ) {
             	        throw new FailedPredicateException(input, "ruleElkEdgeSection", "getUnorderedGroupHelper().canSelect(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 3)");
             	    }
-            	    // InternalElkGraph.g:1564:114: ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) )
-            	    // InternalElkGraph.g:1565:7: ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:1571:114: ( ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) ) )
+                    // InternalElkGraph.g:1572:7: ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) )
             	    {
 
             	    							getUnorderedGroupHelper().select(grammarAccess.getElkEdgeSectionAccess().getUnorderedGroup_4_0(), 3);
             	    						
-            	    // InternalElkGraph.g:1568:10: ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) )
-            	    // InternalElkGraph.g:1568:11: {...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:1575:10: ({...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) ) )
+                    // InternalElkGraph.g:1575:11: {...}? => (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleElkEdgeSection", "true");
             	    }
-            	    // InternalElkGraph.g:1568:20: (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) )
-            	    // InternalElkGraph.g:1568:21: otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) )
+                    // InternalElkGraph.g:1575:20: (otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) ) )
+                    // InternalElkGraph.g:1575:21: otherlv_19= 'end' otherlv_20= ':' ( (lv_endX_21_0= ruleNumber ) ) otherlv_22= ',' ( (lv_endY_23_0= ruleNumber ) )
             	    {
             	    otherlv_19=(Token)match(input,31,FOLLOW_12); 
 
@@ -3793,11 +3793,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_20, grammarAccess.getElkEdgeSectionAccess().getColonKeyword_4_0_3_1());
             	    									
-            	    // InternalElkGraph.g:1576:10: ( (lv_endX_21_0= ruleNumber ) )
-            	    // InternalElkGraph.g:1577:11: (lv_endX_21_0= ruleNumber )
+                    // InternalElkGraph.g:1583:10: ( (lv_endX_21_0= ruleNumber ) )
+                    // InternalElkGraph.g:1584:11: (lv_endX_21_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:1577:11: (lv_endX_21_0= ruleNumber )
-            	    // InternalElkGraph.g:1578:12: lv_endX_21_0= ruleNumber
+                    // InternalElkGraph.g:1584:11: (lv_endX_21_0= ruleNumber )
+                    // InternalElkGraph.g:1585:12: lv_endX_21_0= ruleNumber
             	    {
 
             	    												newCompositeNode(grammarAccess.getElkEdgeSectionAccess().getEndXNumberParserRuleCall_4_0_3_2_0());
@@ -3828,11 +3828,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             	    										newLeafNode(otherlv_22, grammarAccess.getElkEdgeSectionAccess().getCommaKeyword_4_0_3_3());
             	    									
-            	    // InternalElkGraph.g:1599:10: ( (lv_endY_23_0= ruleNumber ) )
-            	    // InternalElkGraph.g:1600:11: (lv_endY_23_0= ruleNumber )
+                    // InternalElkGraph.g:1606:10: ( (lv_endY_23_0= ruleNumber ) )
+                    // InternalElkGraph.g:1607:11: (lv_endY_23_0= ruleNumber )
             	    {
-            	    // InternalElkGraph.g:1600:11: (lv_endY_23_0= ruleNumber )
-            	    // InternalElkGraph.g:1601:12: lv_endY_23_0= ruleNumber
+                    // InternalElkGraph.g:1607:11: (lv_endY_23_0= ruleNumber )
+                    // InternalElkGraph.g:1608:12: lv_endY_23_0= ruleNumber
             	    {
 
             	    												newCompositeNode(grammarAccess.getElkEdgeSectionAccess().getEndYNumberParserRuleCall_4_0_3_4_0());
@@ -3895,7 +3895,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:1631:4: (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )?
+            // InternalElkGraph.g:1638:4: (otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )* )?
             int alt36=2;
             int LA36_0 = input.LA(1);
 
@@ -3904,7 +3904,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt36) {
                 case 1 :
-                    // InternalElkGraph.g:1632:5: otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )*
+                    // InternalElkGraph.g:1639:5: otherlv_24= 'bends' otherlv_25= ':' ( (lv_bendPoints_26_0= ruleElkBendPoint ) ) (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )*
                     {
                     otherlv_24=(Token)match(input,32,FOLLOW_12); 
 
@@ -3914,11 +3914,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                     					newLeafNode(otherlv_25, grammarAccess.getElkEdgeSectionAccess().getColonKeyword_4_1_1());
                     				
-                    // InternalElkGraph.g:1640:5: ( (lv_bendPoints_26_0= ruleElkBendPoint ) )
-                    // InternalElkGraph.g:1641:6: (lv_bendPoints_26_0= ruleElkBendPoint )
+                    // InternalElkGraph.g:1647:5: ( (lv_bendPoints_26_0= ruleElkBendPoint ) )
+                    // InternalElkGraph.g:1648:6: (lv_bendPoints_26_0= ruleElkBendPoint )
                     {
-                    // InternalElkGraph.g:1641:6: (lv_bendPoints_26_0= ruleElkBendPoint )
-                    // InternalElkGraph.g:1642:7: lv_bendPoints_26_0= ruleElkBendPoint
+                    // InternalElkGraph.g:1648:6: (lv_bendPoints_26_0= ruleElkBendPoint )
+                    // InternalElkGraph.g:1649:7: lv_bendPoints_26_0= ruleElkBendPoint
                     {
 
                     							newCompositeNode(grammarAccess.getElkEdgeSectionAccess().getBendPointsElkBendPointParserRuleCall_4_1_2_0());
@@ -3945,7 +3945,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraph.g:1659:5: (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )*
+                    // InternalElkGraph.g:1666:5: (otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) ) )*
                     loop35:
                     do {
                         int alt35=2;
@@ -3958,17 +3958,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                         switch (alt35) {
                     	case 1 :
-                    	    // InternalElkGraph.g:1660:6: otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) )
+                            // InternalElkGraph.g:1667:6: otherlv_27= '|' ( (lv_bendPoints_28_0= ruleElkBendPoint ) )
                     	    {
                     	    otherlv_27=(Token)match(input,33,FOLLOW_19); 
 
                     	    						newLeafNode(otherlv_27, grammarAccess.getElkEdgeSectionAccess().getVerticalLineKeyword_4_1_3_0());
                     	    					
-                    	    // InternalElkGraph.g:1664:6: ( (lv_bendPoints_28_0= ruleElkBendPoint ) )
-                    	    // InternalElkGraph.g:1665:7: (lv_bendPoints_28_0= ruleElkBendPoint )
+                            // InternalElkGraph.g:1671:6: ( (lv_bendPoints_28_0= ruleElkBendPoint ) )
+                            // InternalElkGraph.g:1672:7: (lv_bendPoints_28_0= ruleElkBendPoint )
                     	    {
-                    	    // InternalElkGraph.g:1665:7: (lv_bendPoints_28_0= ruleElkBendPoint )
-                    	    // InternalElkGraph.g:1666:8: lv_bendPoints_28_0= ruleElkBendPoint
+                            // InternalElkGraph.g:1672:7: (lv_bendPoints_28_0= ruleElkBendPoint )
+                            // InternalElkGraph.g:1673:8: lv_bendPoints_28_0= ruleElkBendPoint
                     	    {
 
                     	    								newCompositeNode(grammarAccess.getElkEdgeSectionAccess().getBendPointsElkBendPointParserRuleCall_4_1_3_1_0());
@@ -4010,7 +4010,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraph.g:1685:4: ( (lv_properties_29_0= ruleProperty ) )*
+            // InternalElkGraph.g:1692:4: ( (lv_properties_29_0= ruleProperty ) )*
             loop37:
             do {
                 int alt37=2;
@@ -4023,10 +4023,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt37) {
             	case 1 :
-            	    // InternalElkGraph.g:1686:5: (lv_properties_29_0= ruleProperty )
+                    // InternalElkGraph.g:1693:5: (lv_properties_29_0= ruleProperty )
             	    {
-            	    // InternalElkGraph.g:1686:5: (lv_properties_29_0= ruleProperty )
-            	    // InternalElkGraph.g:1687:6: lv_properties_29_0= ruleProperty
+                    // InternalElkGraph.g:1693:5: (lv_properties_29_0= ruleProperty )
+                    // InternalElkGraph.g:1694:6: lv_properties_29_0= ruleProperty
             	    {
 
             	    						newCompositeNode(grammarAccess.getElkEdgeSectionAccess().getPropertiesPropertyParserRuleCall_4_2_0());
@@ -4089,7 +4089,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkBendPoint"
-    // InternalElkGraph.g:1713:1: entryRuleElkBendPoint returns [EObject current=null] : iv_ruleElkBendPoint= ruleElkBendPoint EOF ;
+    // InternalElkGraph.g:1720:1: entryRuleElkBendPoint returns [EObject current=null] : iv_ruleElkBendPoint= ruleElkBendPoint EOF ;
     public final EObject entryRuleElkBendPoint() throws RecognitionException {
         EObject current = null;
 
@@ -4097,8 +4097,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:1713:53: (iv_ruleElkBendPoint= ruleElkBendPoint EOF )
-            // InternalElkGraph.g:1714:2: iv_ruleElkBendPoint= ruleElkBendPoint EOF
+            // InternalElkGraph.g:1720:53: (iv_ruleElkBendPoint= ruleElkBendPoint EOF )
+            // InternalElkGraph.g:1721:2: iv_ruleElkBendPoint= ruleElkBendPoint EOF
             {
              newCompositeNode(grammarAccess.getElkBendPointRule()); 
             pushFollow(FOLLOW_1);
@@ -4125,7 +4125,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkBendPoint"
-    // InternalElkGraph.g:1720:1: ruleElkBendPoint returns [EObject current=null] : ( ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) ) ) ;
+    // InternalElkGraph.g:1727:1: ruleElkBendPoint returns [EObject current=null] : ( ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) ) ) ;
     public final EObject ruleElkBendPoint() throws RecognitionException {
         EObject current = null;
 
@@ -4139,17 +4139,17 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:1726:2: ( ( ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) ) ) )
-            // InternalElkGraph.g:1727:2: ( ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) ) )
+            // InternalElkGraph.g:1733:2: ( ( ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) ) ) )
+            // InternalElkGraph.g:1734:2: ( ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) ) )
             {
-            // InternalElkGraph.g:1727:2: ( ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) ) )
-            // InternalElkGraph.g:1728:3: ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) )
+            // InternalElkGraph.g:1734:2: ( ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) ) )
+            // InternalElkGraph.g:1735:3: ( (lv_x_0_0= ruleNumber ) ) otherlv_1= ',' ( (lv_y_2_0= ruleNumber ) )
             {
-            // InternalElkGraph.g:1728:3: ( (lv_x_0_0= ruleNumber ) )
-            // InternalElkGraph.g:1729:4: (lv_x_0_0= ruleNumber )
+            // InternalElkGraph.g:1735:3: ( (lv_x_0_0= ruleNumber ) )
+            // InternalElkGraph.g:1736:4: (lv_x_0_0= ruleNumber )
             {
-            // InternalElkGraph.g:1729:4: (lv_x_0_0= ruleNumber )
-            // InternalElkGraph.g:1730:5: lv_x_0_0= ruleNumber
+            // InternalElkGraph.g:1736:4: (lv_x_0_0= ruleNumber )
+            // InternalElkGraph.g:1737:5: lv_x_0_0= ruleNumber
             {
 
             					newCompositeNode(grammarAccess.getElkBendPointAccess().getXNumberParserRuleCall_0_0());
@@ -4180,11 +4180,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getElkBendPointAccess().getCommaKeyword_1());
             		
-            // InternalElkGraph.g:1751:3: ( (lv_y_2_0= ruleNumber ) )
-            // InternalElkGraph.g:1752:4: (lv_y_2_0= ruleNumber )
+            // InternalElkGraph.g:1758:3: ( (lv_y_2_0= ruleNumber ) )
+            // InternalElkGraph.g:1759:4: (lv_y_2_0= ruleNumber )
             {
-            // InternalElkGraph.g:1752:4: (lv_y_2_0= ruleNumber )
-            // InternalElkGraph.g:1753:5: lv_y_2_0= ruleNumber
+            // InternalElkGraph.g:1759:4: (lv_y_2_0= ruleNumber )
+            // InternalElkGraph.g:1760:5: lv_y_2_0= ruleNumber
             {
 
             					newCompositeNode(grammarAccess.getElkBendPointAccess().getYNumberParserRuleCall_2_0());
@@ -4234,7 +4234,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleQualifiedId"
-    // InternalElkGraph.g:1774:1: entryRuleQualifiedId returns [String current=null] : iv_ruleQualifiedId= ruleQualifiedId EOF ;
+    // InternalElkGraph.g:1781:1: entryRuleQualifiedId returns [String current=null] : iv_ruleQualifiedId= ruleQualifiedId EOF ;
     public final String entryRuleQualifiedId() throws RecognitionException {
         String current = null;
 
@@ -4242,8 +4242,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:1774:51: (iv_ruleQualifiedId= ruleQualifiedId EOF )
-            // InternalElkGraph.g:1775:2: iv_ruleQualifiedId= ruleQualifiedId EOF
+            // InternalElkGraph.g:1781:51: (iv_ruleQualifiedId= ruleQualifiedId EOF )
+            // InternalElkGraph.g:1782:2: iv_ruleQualifiedId= ruleQualifiedId EOF
             {
              newCompositeNode(grammarAccess.getQualifiedIdRule()); 
             pushFollow(FOLLOW_1);
@@ -4270,7 +4270,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleQualifiedId"
-    // InternalElkGraph.g:1781:1: ruleQualifiedId returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* ) ;
+    // InternalElkGraph.g:1788:1: ruleQualifiedId returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* ) ;
     public final AntlrDatatypeRuleToken ruleQualifiedId() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4282,11 +4282,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:1787:2: ( (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* ) )
-            // InternalElkGraph.g:1788:2: (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* )
+            // InternalElkGraph.g:1794:2: ( (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* ) )
+            // InternalElkGraph.g:1795:2: (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* )
             {
-            // InternalElkGraph.g:1788:2: (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* )
-            // InternalElkGraph.g:1789:3: this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )*
+            // InternalElkGraph.g:1795:2: (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* )
+            // InternalElkGraph.g:1796:3: this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )*
             {
             this_ID_0=(Token)match(input,RULE_ID,FOLLOW_33); 
 
@@ -4295,7 +4295,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(this_ID_0, grammarAccess.getQualifiedIdAccess().getIDTerminalRuleCall_0());
             		
-            // InternalElkGraph.g:1796:3: (kw= '.' this_ID_2= RULE_ID )*
+            // InternalElkGraph.g:1803:3: (kw= '.' this_ID_2= RULE_ID )*
             loop38:
             do {
                 int alt38=2;
@@ -4308,7 +4308,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt38) {
             	case 1 :
-            	    // InternalElkGraph.g:1797:4: kw= '.' this_ID_2= RULE_ID
+                    // InternalElkGraph.g:1804:4: kw= '.' this_ID_2= RULE_ID
             	    {
             	    kw=(Token)match(input,35,FOLLOW_3); 
 
@@ -4354,7 +4354,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleNumber"
-    // InternalElkGraph.g:1814:1: entryRuleNumber returns [String current=null] : iv_ruleNumber= ruleNumber EOF ;
+    // InternalElkGraph.g:1821:1: entryRuleNumber returns [String current=null] : iv_ruleNumber= ruleNumber EOF ;
     public final String entryRuleNumber() throws RecognitionException {
         String current = null;
 
@@ -4362,8 +4362,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:1814:46: (iv_ruleNumber= ruleNumber EOF )
-            // InternalElkGraph.g:1815:2: iv_ruleNumber= ruleNumber EOF
+            // InternalElkGraph.g:1821:46: (iv_ruleNumber= ruleNumber EOF )
+            // InternalElkGraph.g:1822:2: iv_ruleNumber= ruleNumber EOF
             {
              newCompositeNode(grammarAccess.getNumberRule()); 
             pushFollow(FOLLOW_1);
@@ -4390,7 +4390,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleNumber"
-    // InternalElkGraph.g:1821:1: ruleNumber returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) ;
+    // InternalElkGraph.g:1828:1: ruleNumber returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) ;
     public final AntlrDatatypeRuleToken ruleNumber() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4401,10 +4401,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:1827:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) )
-            // InternalElkGraph.g:1828:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
+            // InternalElkGraph.g:1834:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) )
+            // InternalElkGraph.g:1835:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
             {
-            // InternalElkGraph.g:1828:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
+            // InternalElkGraph.g:1835:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
             int alt39=2;
             int LA39_0 = input.LA(1);
 
@@ -4422,7 +4422,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt39) {
                 case 1 :
-                    // InternalElkGraph.g:1829:3: this_SIGNED_INT_0= RULE_SIGNED_INT
+                    // InternalElkGraph.g:1836:3: this_SIGNED_INT_0= RULE_SIGNED_INT
                     {
                     this_SIGNED_INT_0=(Token)match(input,RULE_SIGNED_INT,FOLLOW_2); 
 
@@ -4435,7 +4435,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraph.g:1837:3: this_FLOAT_1= RULE_FLOAT
+                    // InternalElkGraph.g:1844:3: this_FLOAT_1= RULE_FLOAT
                     {
                     this_FLOAT_1=(Token)match(input,RULE_FLOAT,FOLLOW_2); 
 
@@ -4470,7 +4470,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleProperty"
-    // InternalElkGraph.g:1848:1: entryRuleProperty returns [EObject current=null] : iv_ruleProperty= ruleProperty EOF ;
+    // InternalElkGraph.g:1855:1: entryRuleProperty returns [EObject current=null] : iv_ruleProperty= ruleProperty EOF ;
     public final EObject entryRuleProperty() throws RecognitionException {
         EObject current = null;
 
@@ -4478,8 +4478,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:1848:49: (iv_ruleProperty= ruleProperty EOF )
-            // InternalElkGraph.g:1849:2: iv_ruleProperty= ruleProperty EOF
+            // InternalElkGraph.g:1855:49: (iv_ruleProperty= ruleProperty EOF )
+            // InternalElkGraph.g:1856:2: iv_ruleProperty= ruleProperty EOF
             {
              newCompositeNode(grammarAccess.getPropertyRule()); 
             pushFollow(FOLLOW_1);
@@ -4506,12 +4506,12 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleProperty"
-    // InternalElkGraph.g:1855:1: ruleProperty returns [EObject current=null] : ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | otherlv_6= 'null' ) ) ;
+    // InternalElkGraph.g:1862:1: ruleProperty returns [EObject current=null] : ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | ( (lv_value_6_0= ruleListValue ) ) | otherlv_7= 'null' ) ) ;
     public final EObject ruleProperty() throws RecognitionException {
         EObject current = null;
 
         Token otherlv_1=null;
-        Token otherlv_6=null;
+        Token otherlv_7=null;
         AntlrDatatypeRuleToken lv_key_0_0 = null;
 
         AntlrDatatypeRuleToken lv_value_2_0 = null;
@@ -4522,22 +4522,24 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
         AntlrDatatypeRuleToken lv_value_5_0 = null;
 
+        AntlrDatatypeRuleToken lv_value_6_0 = null;
+
 
 
         	enterRule();
 
         try {
-            // InternalElkGraph.g:1861:2: ( ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | otherlv_6= 'null' ) ) )
-            // InternalElkGraph.g:1862:2: ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | otherlv_6= 'null' ) )
+            // InternalElkGraph.g:1868:2: ( ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | ( (lv_value_6_0= ruleListValue ) ) | otherlv_7= 'null' ) ) )
+            // InternalElkGraph.g:1869:2: ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | ( (lv_value_6_0= ruleListValue ) ) | otherlv_7= 'null' ) )
             {
-            // InternalElkGraph.g:1862:2: ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | otherlv_6= 'null' ) )
-            // InternalElkGraph.g:1863:3: ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | otherlv_6= 'null' )
+            // InternalElkGraph.g:1869:2: ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | ( (lv_value_6_0= ruleListValue ) ) | otherlv_7= 'null' ) )
+            // InternalElkGraph.g:1870:3: ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | ( (lv_value_6_0= ruleListValue ) ) | otherlv_7= 'null' )
             {
-            // InternalElkGraph.g:1863:3: ( (lv_key_0_0= rulePropertyKey ) )
-            // InternalElkGraph.g:1864:4: (lv_key_0_0= rulePropertyKey )
+            // InternalElkGraph.g:1870:3: ( (lv_key_0_0= rulePropertyKey ) )
+            // InternalElkGraph.g:1871:4: (lv_key_0_0= rulePropertyKey )
             {
-            // InternalElkGraph.g:1864:4: (lv_key_0_0= rulePropertyKey )
-            // InternalElkGraph.g:1865:5: lv_key_0_0= rulePropertyKey
+            // InternalElkGraph.g:1871:4: (lv_key_0_0= rulePropertyKey )
+            // InternalElkGraph.g:1872:5: lv_key_0_0= rulePropertyKey
             {
 
             					newCompositeNode(grammarAccess.getPropertyAccess().getKeyPropertyKeyParserRuleCall_0_0());
@@ -4568,8 +4570,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getPropertyAccess().getColonKeyword_1());
             		
-            // InternalElkGraph.g:1886:3: ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | otherlv_6= 'null' )
-            int alt40=5;
+            // InternalElkGraph.g:1893:3: ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleQualifiedIdValue ) ) | ( (lv_value_4_0= ruleNumberValue ) ) | ( (lv_value_5_0= ruleBooleanValue ) ) | ( (lv_value_6_0= ruleListValue ) ) | otherlv_7= 'null' )
+            int alt40=6;
             switch ( input.LA(1) ) {
             case RULE_STRING:
                 {
@@ -4593,9 +4595,14 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                 alt40=4;
                 }
                 break;
-            case 36:
+            case 21:
                 {
                 alt40=5;
+                }
+                break;
+            case 36:
+                {
+                alt40=6;
                 }
                 break;
             default:
@@ -4607,13 +4614,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             switch (alt40) {
                 case 1 :
-                    // InternalElkGraph.g:1887:4: ( (lv_value_2_0= ruleStringValue ) )
+                    // InternalElkGraph.g:1894:4: ( (lv_value_2_0= ruleStringValue ) )
                     {
-                    // InternalElkGraph.g:1887:4: ( (lv_value_2_0= ruleStringValue ) )
-                    // InternalElkGraph.g:1888:5: (lv_value_2_0= ruleStringValue )
+                    // InternalElkGraph.g:1894:4: ( (lv_value_2_0= ruleStringValue ) )
+                    // InternalElkGraph.g:1895:5: (lv_value_2_0= ruleStringValue )
                     {
-                    // InternalElkGraph.g:1888:5: (lv_value_2_0= ruleStringValue )
-                    // InternalElkGraph.g:1889:6: lv_value_2_0= ruleStringValue
+                    // InternalElkGraph.g:1895:5: (lv_value_2_0= ruleStringValue )
+                    // InternalElkGraph.g:1896:6: lv_value_2_0= ruleStringValue
                     {
 
                     						newCompositeNode(grammarAccess.getPropertyAccess().getValueStringValueParserRuleCall_2_0_0());
@@ -4644,13 +4651,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraph.g:1907:4: ( (lv_value_3_0= ruleQualifiedIdValue ) )
+                    // InternalElkGraph.g:1914:4: ( (lv_value_3_0= ruleQualifiedIdValue ) )
                     {
-                    // InternalElkGraph.g:1907:4: ( (lv_value_3_0= ruleQualifiedIdValue ) )
-                    // InternalElkGraph.g:1908:5: (lv_value_3_0= ruleQualifiedIdValue )
+                    // InternalElkGraph.g:1914:4: ( (lv_value_3_0= ruleQualifiedIdValue ) )
+                    // InternalElkGraph.g:1915:5: (lv_value_3_0= ruleQualifiedIdValue )
                     {
-                    // InternalElkGraph.g:1908:5: (lv_value_3_0= ruleQualifiedIdValue )
-                    // InternalElkGraph.g:1909:6: lv_value_3_0= ruleQualifiedIdValue
+                    // InternalElkGraph.g:1915:5: (lv_value_3_0= ruleQualifiedIdValue )
+                    // InternalElkGraph.g:1916:6: lv_value_3_0= ruleQualifiedIdValue
                     {
 
                     						newCompositeNode(grammarAccess.getPropertyAccess().getValueQualifiedIdValueParserRuleCall_2_1_0());
@@ -4681,13 +4688,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraph.g:1927:4: ( (lv_value_4_0= ruleNumberValue ) )
+                    // InternalElkGraph.g:1934:4: ( (lv_value_4_0= ruleNumberValue ) )
                     {
-                    // InternalElkGraph.g:1927:4: ( (lv_value_4_0= ruleNumberValue ) )
-                    // InternalElkGraph.g:1928:5: (lv_value_4_0= ruleNumberValue )
+                    // InternalElkGraph.g:1934:4: ( (lv_value_4_0= ruleNumberValue ) )
+                    // InternalElkGraph.g:1935:5: (lv_value_4_0= ruleNumberValue )
                     {
-                    // InternalElkGraph.g:1928:5: (lv_value_4_0= ruleNumberValue )
-                    // InternalElkGraph.g:1929:6: lv_value_4_0= ruleNumberValue
+                    // InternalElkGraph.g:1935:5: (lv_value_4_0= ruleNumberValue )
+                    // InternalElkGraph.g:1936:6: lv_value_4_0= ruleNumberValue
                     {
 
                     						newCompositeNode(grammarAccess.getPropertyAccess().getValueNumberValueParserRuleCall_2_2_0());
@@ -4718,13 +4725,13 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalElkGraph.g:1947:4: ( (lv_value_5_0= ruleBooleanValue ) )
+                    // InternalElkGraph.g:1954:4: ( (lv_value_5_0= ruleBooleanValue ) )
                     {
-                    // InternalElkGraph.g:1947:4: ( (lv_value_5_0= ruleBooleanValue ) )
-                    // InternalElkGraph.g:1948:5: (lv_value_5_0= ruleBooleanValue )
+                    // InternalElkGraph.g:1954:4: ( (lv_value_5_0= ruleBooleanValue ) )
+                    // InternalElkGraph.g:1955:5: (lv_value_5_0= ruleBooleanValue )
                     {
-                    // InternalElkGraph.g:1948:5: (lv_value_5_0= ruleBooleanValue )
-                    // InternalElkGraph.g:1949:6: lv_value_5_0= ruleBooleanValue
+                    // InternalElkGraph.g:1955:5: (lv_value_5_0= ruleBooleanValue )
+                    // InternalElkGraph.g:1956:6: lv_value_5_0= ruleBooleanValue
                     {
 
                     						newCompositeNode(grammarAccess.getPropertyAccess().getValueBooleanValueParserRuleCall_2_3_0());
@@ -4755,11 +4762,48 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalElkGraph.g:1967:4: otherlv_6= 'null'
+                    // InternalElkGraph.g:1974:4: ( (lv_value_6_0= ruleListValue ) )
                     {
-                    otherlv_6=(Token)match(input,36,FOLLOW_2); 
+                    // InternalElkGraph.g:1974:4: ( (lv_value_6_0= ruleListValue ) )
+                    // InternalElkGraph.g:1975:5: (lv_value_6_0= ruleListValue )
+                    {
+                    // InternalElkGraph.g:1975:5: (lv_value_6_0= ruleListValue )
+                    // InternalElkGraph.g:1976:6: lv_value_6_0= ruleListValue
+                    {
 
-                    				newLeafNode(otherlv_6, grammarAccess.getPropertyAccess().getNullKeyword_2_4());
+                                            newCompositeNode(grammarAccess.getPropertyAccess().getValueListValueParserRuleCall_2_4_0());
+
+                    pushFollow(FOLLOW_2);
+                    lv_value_6_0=ruleListValue();
+
+                    state._fsp--;
+
+
+                                            if (current==null) {
+                                                current = createModelElementForParent(grammarAccess.getPropertyRule());
+                                            }
+                                            set(
+                                                current,
+                                                "value",
+                                                lv_value_6_0,
+                                                "org.eclipse.elk.graph.text.ElkGraph.ListValue");
+                                            afterParserOrEnumRuleCall();
+
+
+                    }
+
+
+                    }
+
+
+                    }
+                    break;
+                case 6 :
+                    // InternalElkGraph.g:1994:4: otherlv_7= 'null'
+                    {
+                    otherlv_7=(Token)match(input,36,FOLLOW_2);
+
+                                    newLeafNode(otherlv_7, grammarAccess.getPropertyAccess().getNullKeyword_2_5());
                     			
 
                     }
@@ -4790,7 +4834,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRulePropertyKey"
-    // InternalElkGraph.g:1976:1: entryRulePropertyKey returns [String current=null] : iv_rulePropertyKey= rulePropertyKey EOF ;
+    // InternalElkGraph.g:2003:1: entryRulePropertyKey returns [String current=null] : iv_rulePropertyKey= rulePropertyKey EOF ;
     public final String entryRulePropertyKey() throws RecognitionException {
         String current = null;
 
@@ -4801,8 +4845,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	HiddenTokens myHiddenTokenState = ((XtextTokenStream)input).setHiddenTokens();
 
         try {
-            // InternalElkGraph.g:1978:2: (iv_rulePropertyKey= rulePropertyKey EOF )
-            // InternalElkGraph.g:1979:2: iv_rulePropertyKey= rulePropertyKey EOF
+            // InternalElkGraph.g:2005:2: (iv_rulePropertyKey= rulePropertyKey EOF )
+            // InternalElkGraph.g:2006:2: iv_rulePropertyKey= rulePropertyKey EOF
             {
              newCompositeNode(grammarAccess.getPropertyKeyRule()); 
             pushFollow(FOLLOW_1);
@@ -4832,7 +4876,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "rulePropertyKey"
-    // InternalElkGraph.g:1988:1: rulePropertyKey returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* ) ;
+    // InternalElkGraph.g:2015:1: rulePropertyKey returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* ) ;
     public final AntlrDatatypeRuleToken rulePropertyKey() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4845,11 +4889,11 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	HiddenTokens myHiddenTokenState = ((XtextTokenStream)input).setHiddenTokens();
 
         try {
-            // InternalElkGraph.g:1995:2: ( (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* ) )
-            // InternalElkGraph.g:1996:2: (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* )
+            // InternalElkGraph.g:2022:2: ( (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* ) )
+            // InternalElkGraph.g:2023:2: (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* )
             {
-            // InternalElkGraph.g:1996:2: (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* )
-            // InternalElkGraph.g:1997:3: this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )*
+            // InternalElkGraph.g:2023:2: (this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )* )
+            // InternalElkGraph.g:2024:3: this_ID_0= RULE_ID (kw= '.' this_ID_2= RULE_ID )*
             {
             this_ID_0=(Token)match(input,RULE_ID,FOLLOW_33); 
 
@@ -4858,7 +4902,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(this_ID_0, grammarAccess.getPropertyKeyAccess().getIDTerminalRuleCall_0());
             		
-            // InternalElkGraph.g:2004:3: (kw= '.' this_ID_2= RULE_ID )*
+            // InternalElkGraph.g:2031:3: (kw= '.' this_ID_2= RULE_ID )*
             loop41:
             do {
                 int alt41=2;
@@ -4871,7 +4915,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
                 switch (alt41) {
             	case 1 :
-            	    // InternalElkGraph.g:2005:4: kw= '.' this_ID_2= RULE_ID
+                    // InternalElkGraph.g:2032:4: kw= '.' this_ID_2= RULE_ID
             	    {
             	    kw=(Token)match(input,35,FOLLOW_3); 
 
@@ -4920,7 +4964,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleStringValue"
-    // InternalElkGraph.g:2025:1: entryRuleStringValue returns [String current=null] : iv_ruleStringValue= ruleStringValue EOF ;
+    // InternalElkGraph.g:2052:1: entryRuleStringValue returns [String current=null] : iv_ruleStringValue= ruleStringValue EOF ;
     public final String entryRuleStringValue() throws RecognitionException {
         String current = null;
 
@@ -4928,8 +4972,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:2025:51: (iv_ruleStringValue= ruleStringValue EOF )
-            // InternalElkGraph.g:2026:2: iv_ruleStringValue= ruleStringValue EOF
+            // InternalElkGraph.g:2052:51: (iv_ruleStringValue= ruleStringValue EOF )
+            // InternalElkGraph.g:2053:2: iv_ruleStringValue= ruleStringValue EOF
             {
              newCompositeNode(grammarAccess.getStringValueRule()); 
             pushFollow(FOLLOW_1);
@@ -4956,7 +5000,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleStringValue"
-    // InternalElkGraph.g:2032:1: ruleStringValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : this_STRING_0= RULE_STRING ;
+    // InternalElkGraph.g:2059:1: ruleStringValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : this_STRING_0= RULE_STRING ;
     public final AntlrDatatypeRuleToken ruleStringValue() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4966,8 +5010,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:2038:2: (this_STRING_0= RULE_STRING )
-            // InternalElkGraph.g:2039:2: this_STRING_0= RULE_STRING
+            // InternalElkGraph.g:2065:2: (this_STRING_0= RULE_STRING )
+            // InternalElkGraph.g:2066:2: this_STRING_0= RULE_STRING
             {
             this_STRING_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -4996,7 +5040,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleQualifiedIdValue"
-    // InternalElkGraph.g:2049:1: entryRuleQualifiedIdValue returns [String current=null] : iv_ruleQualifiedIdValue= ruleQualifiedIdValue EOF ;
+    // InternalElkGraph.g:2076:1: entryRuleQualifiedIdValue returns [String current=null] : iv_ruleQualifiedIdValue= ruleQualifiedIdValue EOF ;
     public final String entryRuleQualifiedIdValue() throws RecognitionException {
         String current = null;
 
@@ -5004,8 +5048,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:2049:56: (iv_ruleQualifiedIdValue= ruleQualifiedIdValue EOF )
-            // InternalElkGraph.g:2050:2: iv_ruleQualifiedIdValue= ruleQualifiedIdValue EOF
+            // InternalElkGraph.g:2076:56: (iv_ruleQualifiedIdValue= ruleQualifiedIdValue EOF )
+            // InternalElkGraph.g:2077:2: iv_ruleQualifiedIdValue= ruleQualifiedIdValue EOF
             {
              newCompositeNode(grammarAccess.getQualifiedIdValueRule()); 
             pushFollow(FOLLOW_1);
@@ -5032,7 +5076,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleQualifiedIdValue"
-    // InternalElkGraph.g:2056:1: ruleQualifiedIdValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : this_QualifiedId_0= ruleQualifiedId ;
+    // InternalElkGraph.g:2083:1: ruleQualifiedIdValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : this_QualifiedId_0= ruleQualifiedId ;
     public final AntlrDatatypeRuleToken ruleQualifiedIdValue() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5043,8 +5087,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:2062:2: (this_QualifiedId_0= ruleQualifiedId )
-            // InternalElkGraph.g:2063:2: this_QualifiedId_0= ruleQualifiedId
+            // InternalElkGraph.g:2089:2: (this_QualifiedId_0= ruleQualifiedId )
+            // InternalElkGraph.g:2090:2: this_QualifiedId_0= ruleQualifiedId
             {
 
             		newCompositeNode(grammarAccess.getQualifiedIdValueAccess().getQualifiedIdParserRuleCall());
@@ -5080,7 +5124,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleNumberValue"
-    // InternalElkGraph.g:2076:1: entryRuleNumberValue returns [String current=null] : iv_ruleNumberValue= ruleNumberValue EOF ;
+    // InternalElkGraph.g:2103:1: entryRuleNumberValue returns [String current=null] : iv_ruleNumberValue= ruleNumberValue EOF ;
     public final String entryRuleNumberValue() throws RecognitionException {
         String current = null;
 
@@ -5088,8 +5132,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:2076:51: (iv_ruleNumberValue= ruleNumberValue EOF )
-            // InternalElkGraph.g:2077:2: iv_ruleNumberValue= ruleNumberValue EOF
+            // InternalElkGraph.g:2103:51: (iv_ruleNumberValue= ruleNumberValue EOF )
+            // InternalElkGraph.g:2104:2: iv_ruleNumberValue= ruleNumberValue EOF
             {
              newCompositeNode(grammarAccess.getNumberValueRule()); 
             pushFollow(FOLLOW_1);
@@ -5116,7 +5160,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleNumberValue"
-    // InternalElkGraph.g:2083:1: ruleNumberValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) ;
+    // InternalElkGraph.g:2110:1: ruleNumberValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) ;
     public final AntlrDatatypeRuleToken ruleNumberValue() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5127,10 +5171,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:2089:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) )
-            // InternalElkGraph.g:2090:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
+            // InternalElkGraph.g:2116:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) )
+            // InternalElkGraph.g:2117:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
             {
-            // InternalElkGraph.g:2090:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
+            // InternalElkGraph.g:2117:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
             int alt42=2;
             int LA42_0 = input.LA(1);
 
@@ -5148,7 +5192,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt42) {
                 case 1 :
-                    // InternalElkGraph.g:2091:3: this_SIGNED_INT_0= RULE_SIGNED_INT
+                    // InternalElkGraph.g:2118:3: this_SIGNED_INT_0= RULE_SIGNED_INT
                     {
                     this_SIGNED_INT_0=(Token)match(input,RULE_SIGNED_INT,FOLLOW_2); 
 
@@ -5161,7 +5205,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraph.g:2099:3: this_FLOAT_1= RULE_FLOAT
+                    // InternalElkGraph.g:2126:3: this_FLOAT_1= RULE_FLOAT
                     {
                     this_FLOAT_1=(Token)match(input,RULE_FLOAT,FOLLOW_2); 
 
@@ -5196,7 +5240,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleBooleanValue"
-    // InternalElkGraph.g:2110:1: entryRuleBooleanValue returns [String current=null] : iv_ruleBooleanValue= ruleBooleanValue EOF ;
+    // InternalElkGraph.g:2137:1: entryRuleBooleanValue returns [String current=null] : iv_ruleBooleanValue= ruleBooleanValue EOF ;
     public final String entryRuleBooleanValue() throws RecognitionException {
         String current = null;
 
@@ -5204,8 +5248,8 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraph.g:2110:52: (iv_ruleBooleanValue= ruleBooleanValue EOF )
-            // InternalElkGraph.g:2111:2: iv_ruleBooleanValue= ruleBooleanValue EOF
+            // InternalElkGraph.g:2137:52: (iv_ruleBooleanValue= ruleBooleanValue EOF )
+            // InternalElkGraph.g:2138:2: iv_ruleBooleanValue= ruleBooleanValue EOF
             {
              newCompositeNode(grammarAccess.getBooleanValueRule()); 
             pushFollow(FOLLOW_1);
@@ -5232,7 +5276,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleBooleanValue"
-    // InternalElkGraph.g:2117:1: ruleBooleanValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= 'true' | kw= 'false' ) ;
+    // InternalElkGraph.g:2144:1: ruleBooleanValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= 'true' | kw= 'false' ) ;
     public final AntlrDatatypeRuleToken ruleBooleanValue() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5242,10 +5286,10 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraph.g:2123:2: ( (kw= 'true' | kw= 'false' ) )
-            // InternalElkGraph.g:2124:2: (kw= 'true' | kw= 'false' )
+            // InternalElkGraph.g:2150:2: ( (kw= 'true' | kw= 'false' ) )
+            // InternalElkGraph.g:2151:2: (kw= 'true' | kw= 'false' )
             {
-            // InternalElkGraph.g:2124:2: (kw= 'true' | kw= 'false' )
+            // InternalElkGraph.g:2151:2: (kw= 'true' | kw= 'false' )
             int alt43=2;
             int LA43_0 = input.LA(1);
 
@@ -5263,7 +5307,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
             }
             switch (alt43) {
                 case 1 :
-                    // InternalElkGraph.g:2125:3: kw= 'true'
+                    // InternalElkGraph.g:2152:3: kw= 'true'
                     {
                     kw=(Token)match(input,37,FOLLOW_2); 
 
@@ -5274,7 +5318,7 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraph.g:2131:3: kw= 'false'
+                    // InternalElkGraph.g:2158:3: kw= 'false'
                     {
                     kw=(Token)match(input,38,FOLLOW_2); 
 
@@ -5304,6 +5348,384 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
         return current;
     }
     // $ANTLR end "ruleBooleanValue"
+
+
+    // $ANTLR start "entryRuleListValue"
+    // InternalElkGraph.g:2167:1: entryRuleListValue returns [String current=null] : iv_ruleListValue= ruleListValue EOF ;
+    public final String entryRuleListValue() throws RecognitionException {
+        String current = null;
+
+        AntlrDatatypeRuleToken iv_ruleListValue = null;
+
+
+        try {
+            // InternalElkGraph.g:2167:49: (iv_ruleListValue= ruleListValue EOF )
+            // InternalElkGraph.g:2168:2: iv_ruleListValue= ruleListValue EOF
+            {
+             newCompositeNode(grammarAccess.getListValueRule());
+            pushFollow(FOLLOW_1);
+            iv_ruleListValue=ruleListValue();
+
+            state._fsp--;
+
+             current =iv_ruleListValue.getText();
+            match(input,EOF,FOLLOW_2);
+
+            }
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "entryRuleListValue"
+
+
+    // $ANTLR start "ruleListValue"
+    // InternalElkGraph.g:2174:1: ruleListValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']' ) ;
+    public final AntlrDatatypeRuleToken ruleListValue() throws RecognitionException {
+        AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
+
+        Token kw=null;
+        AntlrDatatypeRuleToken this_ListElement_1 = null;
+
+        AntlrDatatypeRuleToken this_ListElement_3 = null;
+
+
+
+            enterRule();
+
+        try {
+            // InternalElkGraph.g:2180:2: ( (kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']' ) )
+            // InternalElkGraph.g:2181:2: (kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']' )
+            {
+            // InternalElkGraph.g:2181:2: (kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']' )
+            // InternalElkGraph.g:2182:3: kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']'
+            {
+            kw=(Token)match(input,21,FOLLOW_35);
+
+                        current.merge(kw);
+                        newLeafNode(kw, grammarAccess.getListValueAccess().getLeftSquareBracketKeyword_0());
+
+            // InternalElkGraph.g:2187:3: (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )?
+            int alt45=2;
+            int LA45_0 = input.LA(1);
+
+            if ( ((LA45_0>=RULE_ID && LA45_0<=RULE_FLOAT)||(LA45_0>=36 && LA45_0<=38)) ) {
+                alt45=1;
+            }
+            switch (alt45) {
+                case 1 :
+                    // InternalElkGraph.g:2188:4: this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )*
+                    {
+
+                                    newCompositeNode(grammarAccess.getListValueAccess().getListElementParserRuleCall_1_0());
+
+                    pushFollow(FOLLOW_36);
+                    this_ListElement_1=ruleListElement();
+
+                    state._fsp--;
+
+
+                                    current.merge(this_ListElement_1);
+
+
+                                    afterParserOrEnumRuleCall();
+
+                    // InternalElkGraph.g:2198:4: (kw= ',' this_ListElement_3= ruleListElement )*
+                    loop44:
+                    do {
+                        int alt44=2;
+                        int LA44_0 = input.LA(1);
+
+                        if ( (LA44_0==23) ) {
+                            alt44=1;
+                        }
+
+
+                        switch (alt44) {
+                        case 1 :
+                            // InternalElkGraph.g:2199:5: kw= ',' this_ListElement_3= ruleListElement
+                            {
+                            kw=(Token)match(input,23,FOLLOW_37);
+
+                                                current.merge(kw);
+                                                newLeafNode(kw, grammarAccess.getListValueAccess().getCommaKeyword_1_1_0());
+
+
+                                                newCompositeNode(grammarAccess.getListValueAccess().getListElementParserRuleCall_1_1_1());
+
+                            pushFollow(FOLLOW_36);
+                            this_ListElement_3=ruleListElement();
+
+                            state._fsp--;
+
+
+                                                current.merge(this_ListElement_3);
+
+
+                                                afterParserOrEnumRuleCall();
+
+
+                            }
+                            break;
+
+                        default :
+                            break loop44;
+                        }
+                    } while (true);
+
+
+                    }
+                    break;
+
+            }
+
+            kw=(Token)match(input,25,FOLLOW_2);
+
+                        current.merge(kw);
+                        newLeafNode(kw, grammarAccess.getListValueAccess().getRightSquareBracketKeyword_2());
+
+
+            }
+
+
+            }
+
+
+                leaveRule();
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "ruleListValue"
+
+
+    // $ANTLR start "entryRuleListElement"
+    // InternalElkGraph.g:2225:1: entryRuleListElement returns [String current=null] : iv_ruleListElement= ruleListElement EOF ;
+    public final String entryRuleListElement() throws RecognitionException {
+        String current = null;
+
+        AntlrDatatypeRuleToken iv_ruleListElement = null;
+
+
+        try {
+            // InternalElkGraph.g:2225:51: (iv_ruleListElement= ruleListElement EOF )
+            // InternalElkGraph.g:2226:2: iv_ruleListElement= ruleListElement EOF
+            {
+             newCompositeNode(grammarAccess.getListElementRule());
+            pushFollow(FOLLOW_1);
+            iv_ruleListElement=ruleListElement();
+
+            state._fsp--;
+
+             current =iv_ruleListElement.getText();
+            match(input,EOF,FOLLOW_2);
+
+            }
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "entryRuleListElement"
+
+
+    // $ANTLR start "ruleListElement"
+    // InternalElkGraph.g:2232:1: ruleListElement returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT | this_STRING_2= RULE_STRING | kw= 'true' | kw= 'false' | kw= 'null' | this_QualifiedId_6= ruleQualifiedId ) ;
+    public final AntlrDatatypeRuleToken ruleListElement() throws RecognitionException {
+        AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
+
+        Token this_SIGNED_INT_0=null;
+        Token this_FLOAT_1=null;
+        Token this_STRING_2=null;
+        Token kw=null;
+        AntlrDatatypeRuleToken this_QualifiedId_6 = null;
+
+
+
+            enterRule();
+
+        try {
+            // InternalElkGraph.g:2238:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT | this_STRING_2= RULE_STRING | kw= 'true' | kw= 'false' | kw= 'null' | this_QualifiedId_6= ruleQualifiedId ) )
+            // InternalElkGraph.g:2239:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT | this_STRING_2= RULE_STRING | kw= 'true' | kw= 'false' | kw= 'null' | this_QualifiedId_6= ruleQualifiedId )
+            {
+            // InternalElkGraph.g:2239:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT | this_STRING_2= RULE_STRING | kw= 'true' | kw= 'false' | kw= 'null' | this_QualifiedId_6= ruleQualifiedId )
+            int alt46=7;
+            switch ( input.LA(1) ) {
+            case RULE_SIGNED_INT:
+                {
+                alt46=1;
+                }
+                break;
+            case RULE_FLOAT:
+                {
+                alt46=2;
+                }
+                break;
+            case RULE_STRING:
+                {
+                alt46=3;
+                }
+                break;
+            case 37:
+                {
+                alt46=4;
+                }
+                break;
+            case 38:
+                {
+                alt46=5;
+                }
+                break;
+            case 36:
+                {
+                alt46=6;
+                }
+                break;
+            case RULE_ID:
+                {
+                alt46=7;
+                }
+                break;
+            default:
+                NoViableAltException nvae =
+                    new NoViableAltException("", 46, 0, input);
+
+                throw nvae;
+            }
+
+            switch (alt46) {
+                case 1 :
+                    // InternalElkGraph.g:2240:3: this_SIGNED_INT_0= RULE_SIGNED_INT
+                    {
+                    this_SIGNED_INT_0=(Token)match(input,RULE_SIGNED_INT,FOLLOW_2);
+
+                                current.merge(this_SIGNED_INT_0);
+
+
+                                newLeafNode(this_SIGNED_INT_0, grammarAccess.getListElementAccess().getSIGNED_INTTerminalRuleCall_0());
+
+
+                    }
+                    break;
+                case 2 :
+                    // InternalElkGraph.g:2248:3: this_FLOAT_1= RULE_FLOAT
+                    {
+                    this_FLOAT_1=(Token)match(input,RULE_FLOAT,FOLLOW_2);
+
+                                current.merge(this_FLOAT_1);
+
+
+                                newLeafNode(this_FLOAT_1, grammarAccess.getListElementAccess().getFLOATTerminalRuleCall_1());
+
+
+                    }
+                    break;
+                case 3 :
+                    // InternalElkGraph.g:2256:3: this_STRING_2= RULE_STRING
+                    {
+                    this_STRING_2=(Token)match(input,RULE_STRING,FOLLOW_2);
+
+                                current.merge(this_STRING_2);
+
+
+                                newLeafNode(this_STRING_2, grammarAccess.getListElementAccess().getSTRINGTerminalRuleCall_2());
+
+
+                    }
+                    break;
+                case 4 :
+                    // InternalElkGraph.g:2264:3: kw= 'true'
+                    {
+                    kw=(Token)match(input,37,FOLLOW_2);
+
+                                current.merge(kw);
+                                newLeafNode(kw, grammarAccess.getListElementAccess().getTrueKeyword_3());
+
+
+                    }
+                    break;
+                case 5 :
+                    // InternalElkGraph.g:2270:3: kw= 'false'
+                    {
+                    kw=(Token)match(input,38,FOLLOW_2);
+
+                                current.merge(kw);
+                                newLeafNode(kw, grammarAccess.getListElementAccess().getFalseKeyword_4());
+
+
+                    }
+                    break;
+                case 6 :
+                    // InternalElkGraph.g:2276:3: kw= 'null'
+                    {
+                    kw=(Token)match(input,36,FOLLOW_2);
+
+                                current.merge(kw);
+                                newLeafNode(kw, grammarAccess.getListElementAccess().getNullKeyword_5());
+
+
+                    }
+                    break;
+                case 7 :
+                    // InternalElkGraph.g:2282:3: this_QualifiedId_6= ruleQualifiedId
+                    {
+
+                                newCompositeNode(grammarAccess.getListElementAccess().getQualifiedIdParserRuleCall_6());
+
+                    pushFollow(FOLLOW_2);
+                    this_QualifiedId_6=ruleQualifiedId();
+
+                    state._fsp--;
+
+
+                                current.merge(this_QualifiedId_6);
+
+
+                                afterParserOrEnumRuleCall();
+
+
+                    }
+                    break;
+
+            }
+
+
+            }
+
+
+                leaveRule();
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "ruleListElement"
 
     // Delegated rules
 
@@ -5343,6 +5765,9 @@ public class InternalElkGraphParser extends AbstractInternalAntlrParser {
     public static final BitSet FOLLOW_31 = new BitSet(new long[]{0x0000000202000010L});
     public static final BitSet FOLLOW_32 = new BitSet(new long[]{0x0000000002000010L});
     public static final BitSet FOLLOW_33 = new BitSet(new long[]{0x0000000800000002L});
-    public static final BitSet FOLLOW_34 = new BitSet(new long[]{0x00000070000000F0L});
+    public static final BitSet FOLLOW_34 = new BitSet(new long[]{0x00000070002000F0L});
+    public static final BitSet FOLLOW_35 = new BitSet(new long[]{0x00000070020000F0L});
+    public static final BitSet FOLLOW_36 = new BitSet(new long[]{0x0000000002800000L});
+    public static final BitSet FOLLOW_37 = new BitSet(new long[]{0x00000070000000F0L});
 
 }

@@ -116,6 +116,9 @@ class ElkGraphJsonFormatter extends AbstractFormatter2 {
 
     def dispatch void format(ElkPropertyToValueMapEntryImpl entry, extension IFormattableDocument document) {
         entry.regionFor.keyword(propertyAccess.colonKeyword_1).prepend(no_space).append(one_space)
+        entry.regionFor.keyword(listValueAccess.leftSquareBracketKeyword_0).append(no_space)
+        entry.regionFor.keywords(listValueAccess.commaKeyword_1_1_0).forEach[prepend(no_space).append(one_space)]
+        entry.regionFor.keyword(listValueAccess.rightSquareBracketKeyword_2).prepend(no_space)
     }
 
     private def void formatWithCommonGraphElementStyle(ElkGraphElement element, List<Keyword> commaKeywords,

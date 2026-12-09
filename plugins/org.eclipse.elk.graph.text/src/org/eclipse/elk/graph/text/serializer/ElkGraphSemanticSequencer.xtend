@@ -15,7 +15,9 @@
 package org.eclipse.elk.graph.text.serializer
 
 import com.google.inject.Inject
+import java.util.List
 import java.util.Map
+import org.eclipse.elk.core.util.internal.LayoutOptionProxy
 import org.eclipse.elk.graph.impl.ElkPropertyToValueMapEntryImpl
 import org.eclipse.elk.graph.properties.IPropertyValueProxy
 import org.eclipse.elk.graph.text.services.ElkGraphGrammarAccess
@@ -50,6 +52,8 @@ class ElkGraphSemanticSequencer extends AbstractElkGraphSemanticSequencer {
                 feeder.accept(grammarAccess.propertyAccess.valueBooleanValueParserRuleCall_2_3_0, value)
             } else if (value instanceof Number) {
                 feeder.accept(grammarAccess.propertyAccess.valueNumberValueParserRuleCall_2_2_0, value)
+            } else if (value instanceof List<?> || (value instanceof LayoutOptionProxy && (value as LayoutOptionProxy).isList)) {
+                feeder.accept(grammarAccess.propertyAccess.valueListValueParserRuleCall_2_4_0, value)
             } else if (value !== null) {
                 val string = value.toString
                 if (string.isQuotingNecessary)

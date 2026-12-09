@@ -20,9 +20,11 @@ import com.google.common.collect.HashBiMap
 import com.google.common.collect.Maps
 import java.util.Collections
 import java.util.Iterator
+import java.util.List
 import java.util.Map
 import java.util.Random
 import org.eclipse.elk.core.data.LayoutMetaDataService
+import org.eclipse.elk.core.data.LayoutOptionData.Type
 import org.eclipse.elk.core.options.CoreOptions
 import org.eclipse.elk.graph.ElkEdge
 import org.eclipse.elk.graph.ElkEdgeSection
@@ -315,12 +317,7 @@ final class JsonExporter {
         holder.getAllProperties.entrySet
             .filter[ key !== null ]
             .filter[ key != CoreOptions.SPACING_INDIVIDUAL ]
-            .forEach [ p |
-                if (!omitUnknownLayoutOptions || p.key.isKnown) {
-                    var key = if (shortLayoutOptionKeys) p.key.id.shortOptionKey else p.key.id
-                    jsonProps.addProperty(key, p.value.toString)                
-                }
-            ]
+            .forEach [ p | jsonProps.transformOption(p.key, p.value) ]
     }
     
     private def void transformIndividualSpacings(IPropertyHolder holder, Object parentA) {
@@ -336,12 +333,28 @@ final class JsonExporter {
         val jsonProps = newJsonObject
         val parent = parentA.toJsonObject
         parent.addJsonObj("individualSpacings", jsonProps)
-        individualSpacings.allProperties.entrySet.filter[it.key !== null].forEach [ p |
-            if (!omitUnknownLayoutOptions || p.key.isKnown) {
-                var key = if (shortLayoutOptionKeys) p.key.id.shortOptionKey else p.key.id
-                jsonProps.addProperty(key, p.value.toString)                
+        individualSpacings.allProperties.entrySet
+            .filter[ key !== null ]
+            .forEach [ p | jsonProps.transformOption(p.key, p.value) ]
+    }
+
+    private def void transformOption(Object jsonPropsA, IProperty<?> property, Object value) {
+        val option = LayoutMetaDataService.instance.getOptionDataBySuffix(property.id)
+        if (omitUnknownLayoutOptions && option === null) {
+            return
+        }
+
+        val jsonProps = jsonPropsA.toJsonObject
+        val key = if (shortLayoutOptionKeys) property.id.shortOptionKey else property.id
+        if (option?.type === Type.LIST && option.canParseValue && value instanceof List<?>) {
+            val array = newJsonArray
+            for (element : value as List<?>) {
+                array.addJsonArr(element)
             }
-        ]
+            jsonProps.addJsonObj(key, array)
+        } else {
+            jsonProps.addJsonObj(key, value.toString)
+        }
     }
 
     private def transferShapeLayout(ElkShape shape, Object jsonObjA) {
@@ -481,10 +494,6 @@ final class JsonExporter {
             iterator
         }
     } 
-    
-    private def isKnown(IProperty<?> property) {
-        return LayoutMetaDataService.instance.getOptionDataBySuffix(property.id) !== null
-    }
     
     val RANDOM = new Random()
     private def String sixDigitRandomNumber() {

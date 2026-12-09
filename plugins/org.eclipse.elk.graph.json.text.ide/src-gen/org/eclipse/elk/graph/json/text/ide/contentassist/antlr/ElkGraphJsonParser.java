@@ -67,6 +67,7 @@ public class ElkGraphJsonParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getKeySourcesAccess().getAlternatives(), "rule__KeySources__Alternatives");
 			builder.put(grammarAccess.getKeyTargetsAccess().getAlternatives(), "rule__KeyTargets__Alternatives");
 			builder.put(grammarAccess.getKeyTextAccess().getAlternatives(), "rule__KeyText__Alternatives");
+			builder.put(grammarAccess.getListElementAccess().getAlternatives(), "rule__ListElement__Alternatives");
 			builder.put(grammarAccess.getElkNodeAccess().getGroup(), "rule__ElkNode__Group__0");
 			builder.put(grammarAccess.getElkNodeAccess().getGroup_2(), "rule__ElkNode__Group_2__0");
 			builder.put(grammarAccess.getElkNodeAccess().getGroup_2_1(), "rule__ElkNode__Group_2_1__0");
@@ -124,6 +125,9 @@ public class ElkGraphJsonParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getJsonArrayAccess().getGroup_1(), "rule__JsonArray__Group_1__0");
 			builder.put(grammarAccess.getJsonArrayAccess().getGroup_1_1(), "rule__JsonArray__Group_1_1__0");
 			builder.put(grammarAccess.getJsonMemberAccess().getGroup(), "rule__JsonMember__Group__0");
+			builder.put(grammarAccess.getListValueAccess().getGroup(), "rule__ListValue__Group__0");
+			builder.put(grammarAccess.getListValueAccess().getGroup_1(), "rule__ListValue__Group_1__0");
+			builder.put(grammarAccess.getListValueAccess().getGroup_1_1(), "rule__ListValue__Group_1_1__0");
 			builder.put(grammarAccess.getLabelElementAccess().getTextAssignment_2_2(), "rule__LabelElement__TextAssignment_2_2");
 			builder.put(grammarAccess.getElkEdgeSourcesAccess().getSourcesAssignment_1_0(), "rule__ElkEdgeSources__SourcesAssignment_1_0");
 			builder.put(grammarAccess.getElkEdgeSourcesAccess().getSourcesAssignment_1_1_1(), "rule__ElkEdgeSources__SourcesAssignment_1_1_1");
@@ -148,6 +152,7 @@ public class ElkGraphJsonParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getPropertyAccess().getValueAssignment_2_0(), "rule__Property__ValueAssignment_2_0");
 			builder.put(grammarAccess.getPropertyAccess().getValueAssignment_2_1(), "rule__Property__ValueAssignment_2_1");
 			builder.put(grammarAccess.getPropertyAccess().getValueAssignment_2_2(), "rule__Property__ValueAssignment_2_2");
+			builder.put(grammarAccess.getPropertyAccess().getValueAssignment_2_3(), "rule__Property__ValueAssignment_2_3");
 		}
 	}
 	

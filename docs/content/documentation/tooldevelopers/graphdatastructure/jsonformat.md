@@ -32,6 +32,18 @@ assign layout option values to the element.
 }
 ```
 
+Supply a layout option declared as `List<Integer>` as a JSON array of integers.
+Use `[]` for an explicit empty list.
+
+```json
+{
+  "id": "root",
+  "layoutOptions": {
+    "org.eclipse.elk.layered.wrapping.cutting.cuts": [1, 3, 5]
+  }
+}
+```
+
 ## Nodes, Ports, and Labels
 
 Nodes, ports, and labels have a two-dimensional location and size. Each of these elements

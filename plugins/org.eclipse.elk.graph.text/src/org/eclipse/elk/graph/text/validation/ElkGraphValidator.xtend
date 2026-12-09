@@ -21,6 +21,7 @@ import org.eclipse.elk.core.validation.LayoutOptionValidator
 import org.eclipse.elk.core.data.LayoutMetaDataService
 import org.eclipse.elk.core.data.LayoutOptionData
 import org.eclipse.elk.core.options.CoreOptions
+import org.eclipse.elk.core.util.internal.LayoutOptionProxy
 import org.eclipse.elk.graph.EMapPropertyHolder
 import org.eclipse.elk.graph.ElkEdge
 import org.eclipse.elk.graph.ElkEdgeSection
@@ -79,6 +80,11 @@ class ElkGraphValidator extends AbstractElkGraphValidator {
                     checkAlgorithmSupport(option, container)
 	        }
     	    var value = entry.value
+    	    if (value instanceof LayoutOptionProxy && (value as LayoutOptionProxy).isList
+    	        && option.type != LayoutOptionData.Type.LIST) {
+    	        error("The layout option '" + option.id + "' does not accept a list.", ELK_PROPERTY_TO_VALUE_MAP_ENTRY__VALUE)
+    	        return
+    	    }
     	    if (value instanceof IPropertyValueProxy) {
     	        value = value.resolveValue(option)
     	        if (value === null) {
@@ -93,6 +99,9 @@ class ElkGraphValidator extends AbstractElkGraphValidator {
                             expectPropertyType(Double)
         	            case ENUMSET:
                             expectPropertyType(EnumSet)
+                        case LIST:
+                            error("Expected a list of " + (option.listElementClass?.simpleName ?: "supported") + " values.",
+                                ELK_PROPERTY_TO_VALUE_MAP_ENTRY__VALUE)
         	            default:
         	                if (option.optionClass !== null)
         	                    expectPropertyType(option.optionClass)

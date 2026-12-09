@@ -231,6 +231,9 @@ class MetaDataJvmModelInferrer extends AbstractModelInferrer {
                 «ENDIF»
                 .type(«LayoutOptionData».Type.«option.optionType»)
                 .optionClass(«option.optionTypeClass».class)
+                «IF option.listElementType !== null»
+                    .listElementClass(«option.listElementType».class)
+                «ENDIF»
                 «IF !option.targets.empty»
                     .targets(«EnumSet».of(«FOR t : option.targets SEPARATOR ', '»«LayoutOptionData».Target.«t.toString.toUpperCase»«ENDFOR»))
                 «ENDIF»
@@ -530,6 +533,7 @@ class MetaDataJvmModelInferrer extends AbstractModelInferrer {
                 case Float.canonicalName:    return "DOUBLE"
                 case String.canonicalName:    return "STRING"
                 case EnumSet.canonicalName:   return "ENUMSET"
+                case List.canonicalName:      return "LIST"
 //                case jvmType.hasSupertype(IDataObject): return "OBJECT"
                 default:                      return "OBJECT"
             }
@@ -540,6 +544,22 @@ class MetaDataJvmModelInferrer extends AbstractModelInferrer {
         return "UNDEFINED";
     }  
     
+    private def JvmTypeReference getListElementType(MdOption option) {
+        val reference = option.type
+        if (reference instanceof JvmParameterizedTypeReference) {
+            if (reference.type?.identifier == List.canonicalName) {
+                val element = reference.arguments.head
+                if (element instanceof JvmParameterizedTypeReference) {
+                    val type = element.type
+                    if (element.arguments.empty && type instanceof JvmDeclaredType && !type.eIsProxy) {
+                        return element.cloneWithProxies
+                    }
+                }
+            }
+        }
+        return null
+    }
+
     private def JvmTypeReference getOptionTypeClass(MdOption property) {
         if (property.type !== null) {
             // There are a few cases we need to catch

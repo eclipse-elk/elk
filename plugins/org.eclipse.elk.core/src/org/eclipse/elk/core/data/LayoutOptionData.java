@@ -14,6 +14,7 @@
  *******************************************************************************/
 package org.eclipse.elk.core.data;
 
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -51,7 +52,9 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
         /** enumeration set type. */
         ENUMSET,
         /** {@link IDataObject} type. */
-        OBJECT;
+        OBJECT,
+        /** ordered list type. */
+        LIST;
     }
 
     /** Enumeration of target elements for layout options. */
@@ -88,6 +91,8 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
     private final Object defaultValue;
     /** the class that represents this option type. */
     private final Class<?> clazz;
+    /** element class for a list option with a concrete element type. */
+    private final Class<?> listElementClass;
     /** type of the layout option. */
     private final Type type;
     /** user friendly name of the layout option. */
@@ -120,6 +125,7 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
         this.upperBound = builder.upperBound;
         this.type = builder.type;
         this.clazz = builder.clazz;
+        this.listElementClass = builder.listElementClass;
         if (builder.targets == null) {
             this.targets = EnumSet.noneOf(Target.class);
         } else {
@@ -190,16 +196,15 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
     }
      
      /**
-      * Checks whether or not the {@link #parseValue(String)} will be conceivably able to parse Strings into
-      * on option value conforming to this option data's data type. This is the case if {@link #getType()}
-      * returns something other than {@link Type#OBJECT} and {@link Type#UNDEFINED} or if {@link #getType()}
-      * returns {@link Type#OBJECT} and {@link #getClass()} returns something which implements {@link IDataObject}.
+      * Checks whether this option type supports parsing a serialized value with {@link #parseValue(String)}.
       * 
       * @return {@code true} if String-represented values of this option can be parsed.
       */
      public boolean canParseValue() {
          if (type == Type.UNDEFINED) {
              return false;
+         } else if (type == Type.LIST) {
+             return listElementClass == Integer.class;
          } else if (type == Type.OBJECT) {
              return clazz != null 
                      // elkjs-exclude-start
@@ -260,6 +265,8 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
         case ENUMSET:
             checkEnumClass();
             return enumSetForStringArray((Class<? extends Enum>) clazz, valueString);
+        case LIST:
+            return parseListValue(valueString);
         case OBJECT:
             try {
                 IDataObject value = createDataInstance();
@@ -273,6 +280,32 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
         }
     }
     
+    /**
+     * Parses the bracketed representation used by text resources and XMI.
+     */
+    private List<Integer> parseListValue(final String valueString) {
+        if (listElementClass != Integer.class) {
+            return null;
+        }
+        String list = valueString.trim();
+        if (list.length() < 2 || list.charAt(0) != '[' || list.charAt(list.length() - 1) != ']') {
+            return null;
+        }
+
+        String elements = list.substring(1, list.length() - 1).trim();
+        List<Integer> result = new ArrayList<>();
+        if (!elements.isEmpty()) {
+            for (String element : elements.split(",", -1)) {
+                try {
+                    result.add(Integer.valueOf(element.trim()));
+                } catch (NumberFormatException exception) {
+                    return null;
+                }
+            }
+        }
+        return result;
+    }
+
     /**
      * Tries to turn the given string representation into a set over the enumeration of
      * the type given by the class type parameter. The parameter is supposed to be the
@@ -350,7 +383,7 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
     /**
      * Creates a default-default value for this layout option which is used if no default value was
      * specified for a layout option. In contrast to {@link #getDefault()}, this never returns
-     * {@code null} for options with type other than 'object'.
+     * {@code null} for options with types other than object and list.
      * 
      * @return a default-default value, depending on the option type
      */
@@ -372,6 +405,7 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
         case ENUMSET:
             checkEnumClass();
             return EnumSet.noneOf(((Class<Enum>) clazz));
+        case LIST:
         case OBJECT:
             return null;
         default:
@@ -583,6 +617,15 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
     }
 
     /**
+     * Returns the element class of a list option, or {@code null} if there is no concrete element class.
+     *
+     * @return the list element class
+     */
+    public Class<?> getListElementClass() {
+        return listElementClass;
+    }
+
+    /**
      * Returns the visibility of this option in the UI.
      * 
      * @return the visibility setting
@@ -608,6 +651,7 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
         private String[] legacyIds;
         private Object defaultValue;
         private Class<?> clazz;
+        private Class<?> listElementClass;
         private Type type;
         private String name;
         private String description;
@@ -663,6 +707,14 @@ public final class LayoutOptionData implements ILayoutMetaData, IProperty<Object
             return this;
         }
         
+        /**
+         * Configure the {@link LayoutOptionData#getListElementClass() list element class}.
+         */
+        public Builder listElementClass(final Class<?> elementClass) {
+            this.listElementClass = elementClass;
+            return this;
+        }
+
         /**
          * Configure the {@link LayoutOptionData#getType() type}.
          */

@@ -26,8 +26,13 @@ import org.eclipse.elk.graph.properties.Property;
  */
 public final class LayoutOptionProxy implements IPropertyValueProxy {
     
+    private enum Form {
+        STORED, SCALAR, LIST
+    }
+
     /** the serialized layout option value. */
-    private String value;
+    private final String value;
+    private final Form form;
     
     /**
      * Create a layout option proxy for the given value.
@@ -35,7 +40,27 @@ public final class LayoutOptionProxy implements IPropertyValueProxy {
      * @param value the serialized layout option value
      */
     public LayoutOptionProxy(final String value) {
+        this(value, Form.STORED);
+    }
+
+    private LayoutOptionProxy(final String value, final Form form) {
         this.value = value;
+        this.form = form;
+    }
+
+    /** Creates a proxy for a scalar literal from a graph language. */
+    public static LayoutOptionProxy forScalar(final String value) {
+        return new LayoutOptionProxy(value, Form.SCALAR);
+    }
+
+    /** Creates a proxy for a bracketed list literal from a graph language. */
+    public static LayoutOptionProxy forList(final String value) {
+        return new LayoutOptionProxy(value, Form.LIST);
+    }
+
+    /** Returns whether the original literal was a list. */
+    public boolean isList() {
+        return form == Form.LIST;
     }
     
     /**
@@ -65,7 +90,10 @@ public final class LayoutOptionProxy implements IPropertyValueProxy {
             }
             
             if (optionData != null) {
-                return (T) optionData.parseValue(value);
+                boolean listOption = optionData.getType() == LayoutOptionData.Type.LIST;
+                if (form == Form.STORED || isList() == listOption) {
+                    return (T) optionData.parseValue(value);
+                }
             }
         }
         
@@ -81,7 +109,7 @@ public final class LayoutOptionProxy implements IPropertyValueProxy {
     public boolean equals(final Object object) {
         if (object instanceof LayoutOptionProxy) {
             LayoutOptionProxy other = (LayoutOptionProxy) object;
-            return this.value == null ? other.value == null : this.value.equals(other.value);
+            return form == other.form && (value == null ? other.value == null : value.equals(other.value));
         }
         return false;
     }
