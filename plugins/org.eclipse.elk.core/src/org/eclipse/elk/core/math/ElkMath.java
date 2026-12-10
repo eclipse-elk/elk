@@ -1248,6 +1248,8 @@ public final class ElkMath {
      *    
      * In the first case the result is the axis aligned distance between the closest sides
      * and in the other cases it's the euclidean distance between the closest corners.
+     * Rectangles that touch on one axis belong to the first case: their distance is the gap on the other axis,
+     * or 0 if they touch at their corners.
      * @param r1
      * @param r2
      * @return shortest distance between r1 and r2
@@ -1265,6 +1267,10 @@ public final class ElkMath {
         }
         if (DoubleMath.fuzzyCompare(horzDist, 0, DOUBLE_EQ_EPSILON) > 0) { // case 2
             return Math.sqrt(vertDist * vertDist + horzDist * horzDist);
+        }
+        if (DoubleMath.fuzzyCompare(vertDist, 0, DOUBLE_EQ_EPSILON) >= 0) {
+            // touching in x and apart (or touching) in y: case 1 with a horizontal distance of 0
+            return Math.max(vertDist, horzDist);
         }
         // case 3
         return -Math.sqrt(vertDist * vertDist + horzDist * horzDist);
