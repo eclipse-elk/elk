@@ -28,6 +28,20 @@ layoutOption2: "ENUM_VALUE_1 ENUM_VALUE_2"
 layoutOption3: 10.0
 ```
 
+For a list-valued layout option, use a comma-separated list in square brackets.
+The list preserves order and repeated values. Use `[]` to explicitly set an empty list.
+
+```elkt
+org.eclipse.elk.layered.wrapping.cutting.cuts: [1, 3, 5]
+```
+
+Numbers and booleans can be written as literals. Quote strings and values such as padding and enum sets
+that have a textual representation. For an option declared as `List<ElkPadding>`, a value can look like this:
+
+```elkt
+example.paddingList: ["[top=1,left=2,bottom=3,right=4]", "[top=5,left=5,bottom=5,right=5]"]
+```
+
 A special case is [_padding_]({{< relref "reference/options/org-eclipse-elk-padding.html" >}}).
 
 ```elkt

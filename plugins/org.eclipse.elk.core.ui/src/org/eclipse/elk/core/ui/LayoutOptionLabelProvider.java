@@ -49,6 +49,7 @@ public class LayoutOptionLabelProvider extends LabelProvider {
     public Image getImage(final Object element) {
         ImageRegistry registry = ElkUiPlugin.getInstance().getImageRegistry();
         switch (optionData.getType()) {
+        case LIST:
         case OBJECT:
         case STRING:
             return registry.get(ElkUiPlugin.IMG_TEXT);

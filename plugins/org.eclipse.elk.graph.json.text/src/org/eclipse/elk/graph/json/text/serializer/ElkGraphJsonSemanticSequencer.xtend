@@ -14,5 +14,29 @@
  *******************************************************************************/
 package org.eclipse.elk.graph.json.text.serializer
 
+import com.google.inject.Inject
+import java.util.Map
+import org.eclipse.elk.core.util.internal.LayoutOptionProxy
+import org.eclipse.elk.graph.impl.ElkPropertyToValueMapEntryImpl
+import org.eclipse.elk.graph.json.text.services.ElkGraphJsonGrammarAccess
+import org.eclipse.xtext.serializer.ISerializationContext
+
 class ElkGraphJsonSemanticSequencer extends AbstractElkGraphJsonSemanticSequencer {
+
+    @Inject ElkGraphJsonGrammarAccess grammarAccess
+
+    override protected sequence_Property(ISerializationContext context, Map.Entry semanticObject) {
+        if (semanticObject instanceof ElkPropertyToValueMapEntryImpl) {
+            val value = semanticObject.value
+            val listLiteral = LayoutOptionProxy.listLiteral(semanticObject.key, value)
+            if (listLiteral !== null) {
+                val feeder = createSequencerFeeder(context, semanticObject)
+                feeder.accept(grammarAccess.propertyAccess.keyPropertyKeyParserRuleCall_0_0, semanticObject.key)
+                feeder.accept(grammarAccess.propertyAccess.valueListValueParserRuleCall_2_3_0, listLiteral)
+                feeder.finish()
+                return
+            }
+        }
+        super.sequence_Property(context, semanticObject)
+    }
 }

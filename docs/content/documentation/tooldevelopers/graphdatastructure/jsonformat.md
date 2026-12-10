@@ -32,6 +32,20 @@ assign layout option values to the element.
 }
 ```
 
+Supply list-valued layout options as JSON arrays.
+Use JSON numbers and booleans for those element types, and strings for text, enum names, enum sets, and
+objects with a scalar text representation such as `ElkPadding`. Quote each padding value individually.
+Use `[]` for an explicit empty list.
+
+```json
+{
+  "id": "root",
+  "layoutOptions": {
+    "org.eclipse.elk.layered.wrapping.cutting.cuts": [1, 3, 5]
+  }
+}
+```
+
 ## Nodes, Ports, and Labels
 
 Nodes, ports, and labels have a two-dimensional location and size. Each of these elements

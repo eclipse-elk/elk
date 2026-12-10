@@ -14,6 +14,7 @@
  */
 package org.eclipse.elk.graph.json
 
+import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
@@ -28,6 +29,8 @@ import com.google.gson.JsonPrimitive
  * elkjs's corresponding JsonAdapter must be update accordingly!
  */
 final class JsonAdapter {
+
+    static val GSON = new Gson
 
     // - - - - - - - - - - - - - - - - - - -
     // Getting the id of an element
@@ -89,6 +92,24 @@ final class JsonAdapter {
         e.asString
     }
     
+    def JsonArray optLayoutOptionArray(JsonElement value) {
+        if (value !== null && value.isJsonArray) {
+            return value.asJsonArray
+        }
+        return null
+    }
+
+    def String layoutOptionLiteral(JsonElement value) {
+        if (value !== null && value.isJsonPrimitive) {
+            return value.toString
+        }
+        return null
+    }
+
+    def JsonArray parseLayoutOptionArray(String literal) {
+        GSON.fromJson(literal, JsonArray)
+    }
+
     def String optString(JsonObject o, String element) {
         o.get(element)?.stringVal
     }

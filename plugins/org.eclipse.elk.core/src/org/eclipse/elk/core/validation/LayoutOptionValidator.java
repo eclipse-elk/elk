@@ -65,9 +65,14 @@ public class LayoutOptionValidator implements IValidatingGraphElementVisitor {
             optionName = optionData.getName();
             if (value != null) {
                 if (!isValidType(optionData, value)) {
+                    String typeName = optionData.getOptionClass().getSimpleName();
+                    if (optionData.getType() == LayoutOptionData.Type.LIST
+                            && optionData.getListElementClass() != null) {
+                        typeName += "<" + optionData.getListElementClass().getSimpleName() + ">";
+                    }
                     String message = "The assigned value " + value.toString()
                             + " of the option '" + optionName
-                            + "' does not match the type " + optionData.getOptionClass().getSimpleName() + ".";
+                            + "' does not match the type " + typeName + ".";
                     return Collections.singletonList(new GraphIssue(element, message, GraphIssue.Severity.ERROR));
                 }
             }
@@ -109,6 +114,19 @@ public class LayoutOptionValidator implements IValidatingGraphElementVisitor {
                 return value instanceof Double;
             case ENUMSET:
                 return value instanceof EnumSet<?>;
+            case LIST:
+                if (!(value instanceof List<?>)) {
+                    return false;
+                }
+                Class<?> elementClass = optionData.getListElementClass();
+                if (elementClass == null) {
+                    return true;
+                }
+                if (optionData.getListElementType() == LayoutOptionData.Type.ENUMSET) {
+                    return ((List<?>) value).stream().allMatch(element -> element instanceof EnumSet<?>
+                            && ((EnumSet<?>) element).stream().allMatch(elementClass::isInstance));
+                }
+                return ((List<?>) value).stream().allMatch(elementClass::isInstance);
             default:
                 return optionData.getOptionClass().isInstance(value);
         }

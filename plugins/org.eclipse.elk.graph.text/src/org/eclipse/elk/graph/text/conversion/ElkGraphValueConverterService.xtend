@@ -61,4 +61,9 @@ class ElkGraphValueConverterService extends DefaultTerminalConverters {
         propertyValueValueConverter
     }
 
+    @ValueConverter(rule="ListValue")
+    def IValueConverter<Object> ListValue() {
+        propertyValueValueConverter
+    }
+
 }
