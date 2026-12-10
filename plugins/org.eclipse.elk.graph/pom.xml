@@ -31,7 +31,7 @@
     <dependency>
       <groupId>com.google.guava</groupId>
       <artifactId>guava</artifactId>
-      <version>[15.0,)</version>
+      <version>33.8.0-jre</version>
     </dependency>
     <dependency>
       <groupId>org.eclipse.emf</groupId>

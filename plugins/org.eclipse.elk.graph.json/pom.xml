@@ -31,7 +31,7 @@
     <dependency>
       <groupId>com.google.guava</groupId>
       <artifactId>guava</artifactId>
-      <version>[15.0,)</version>
+      <version>33.8.0-jre</version>
     </dependency>
     <dependency>
       <groupId>com.google.code.gson</groupId>
@@ -49,7 +49,7 @@
       <version>${xtext-version}</version>
     </dependency>
     <dependency>
-      <groupId>org.eclipse.xtend</groupId>
+      <groupId>org.eclipse.xtext</groupId>
       <artifactId>org.eclipse.xtend.lib</artifactId>
       <version>${xtext-version}</version>
     </dependency>
@@ -59,7 +59,7 @@
     <sourceDirectory>src</sourceDirectory>
     <plugins>
       <plugin>
-        <groupId>org.eclipse.xtend</groupId>
+        <groupId>org.eclipse.xtext</groupId>
         <artifactId>xtend-maven-plugin</artifactId>
       </plugin>
     </plugins>
