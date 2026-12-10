@@ -194,8 +194,9 @@ public class SingleEdgeGraphWrapper implements ILayoutProcessor<LGraph> {
             assert current <= validCuts.get(iIdx + 1);
 
             int select = 0;
-            int distLower = current - validCuts.get(iIdx);
-            int distHigher = validCuts.get(iIdx + 1) - current;
+            // long, so that the distances to the -inf and +inf sentinels do not overflow
+            long distLower = (long) current - validCuts.get(iIdx);
+            long distHigher = (long) validCuts.get(iIdx + 1) - current;
             if (distLower > distHigher) {
                 select++;
             }
