@@ -15,12 +15,12 @@
 package org.eclipse.elk.alg.common.overlaps;
 
 import java.util.List;
-import java.util.SortedSet;
+import java.util.PriorityQueue;
+import java.util.Queue;
 
 import org.eclipse.elk.core.math.ElkRectangle;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Sets;
 
 /**
  * Main class for removing overlaps between rectangles that have a fixed position along one of the two dimsions. Yes,
@@ -261,7 +261,8 @@ public final class RectangleStripOverlapRemover {
      * that do not intersect the scanline anymore and then adds overlaps between all currently intersecting rectangles.
      */
     private void computeOverlaps() {
-        SortedSet<RectangleNode> intersectingNodes = Sets.newTreeSet(
+        // Keep all rectangles that share a right border so each can contribute overlaps.
+        Queue<RectangleNode> intersectingNodes = new PriorityQueue<>(
                 RectangleStripOverlapRemover::compareRightRectangleBorders);
         double scanlinePos = Double.NEGATIVE_INFINITY;
         
@@ -270,15 +271,14 @@ public final class RectangleStripOverlapRemover {
             // Move the scanline to the new node's left border
             scanlinePos = currNode.rectangle.x;
             
-            // Remove intersecting node which do not intersect the scanline anymore
+            // Remove rectangles that no longer intersect the scanline
             while (!intersectingNodes.isEmpty()) {
-                RectangleNode intersectingRectangle = intersectingNodes.first();
+                RectangleNode intersectingRectangle = intersectingNodes.peek();
                 
                 if (intersectingRectangle.rectangle.x + intersectingRectangle.rectangle.width < scanlinePos) {
-                    intersectingNodes.remove(intersectingRectangle);
+                    intersectingNodes.poll();
                 } else {
-                    // Since we iterate over intersecting nodes by the coordinate of their right border, once we have
-                    // found a node the scanline has not moved past, we can stop looking
+                    // All remaining rectangles end at or after this one.
                     break;
                 }
             }
