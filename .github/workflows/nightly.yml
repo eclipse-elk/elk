@@ -15,10 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # We check LTS versions and the latest release
-        # 11 - LTS
-        # 17 - LTS
-        java-version: [ 17 ]
+        # Eclipse 2026-12 requires Java 25.
+        java-version: [ 25 ]
 
     steps:
     # Checkout the reposity of both elk and elk-models (the latter is required for the tests)

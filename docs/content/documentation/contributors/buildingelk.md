@@ -12,6 +12,8 @@ ELK is built using [Apache Maven](https://maven.apache.org/) in conjunction with
 
 ## Building ELK
 
+Run Maven with JDK 25 for the Eclipse 2026-12 target platform.
+
 Execute Maven using the following command line (note that the command line is split in order to improve readability):
 
 ```bash
@@ -28,10 +30,6 @@ A few notes:
 
 
 ## Running Unit Tests
-
-{{% note title="A Quick Warning" mode="warning" %}}
-Due to some tycho/surefire issue the unit tests cannot be executed with Java 9 and 10.
-{{% /note %}}
 
 The unit tests require our [models repository](https://github.com/eclipse-elk/elk-models) to be checked out as well. If it is, the following command line will run the tests (note that the command line is split in order to improve readability):
 
