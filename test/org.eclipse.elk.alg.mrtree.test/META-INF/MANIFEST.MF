@@ -6,7 +6,8 @@ Bundle-Version: 0.13.0.qualifier
 Automatic-Module-Name: org.eclipse.elk.alg.mrtree.test
 Bundle-RequiredExecutionEnvironment: JavaSE-17
 Bundle-Vendor: Eclipse Modeling Project
-Require-Bundle: com.google.guava,
+Require-Bundle: org.eclipse.emf.common,
+ com.google.guava,
  org.eclipse.elk.core,
  org.eclipse.elk.graph,
  org.eclipse.elk.alg.common,
