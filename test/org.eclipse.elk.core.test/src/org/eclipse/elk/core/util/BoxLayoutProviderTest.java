@@ -16,11 +16,13 @@ package org.eclipse.elk.core.util;
 
 import static org.junit.Assert.assertEquals;
 
+import org.eclipse.elk.core.data.LayoutMetaDataService;
 import org.eclipse.elk.core.math.KVector;
 import org.eclipse.elk.core.options.BoxLayouterOptions;
 import org.eclipse.elk.core.util.BoxLayoutProvider.PackingMode;
 import org.eclipse.elk.graph.ElkNode;
 import org.eclipse.elk.graph.util.ElkGraphUtil;
+import org.junit.BeforeClass;
 import org.junit.Test;
 
 /**
@@ -35,6 +37,12 @@ public class BoxLayoutProviderTest {
     private static final double PADDING = 15;
     private static final double NODE_WIDTH = 60;
     private static final double NODE_HEIGHT = 40;
+
+    @BeforeClass
+    public static void initMetaDataService() {
+        // registers the option types with ElkReflect, so that default values such as the padding can be cloned
+        LayoutMetaDataService.getInstance();
+    }
 
     /**
      * The tallest box of a row already has the row's height.
