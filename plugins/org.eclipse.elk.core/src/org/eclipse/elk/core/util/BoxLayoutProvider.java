@@ -735,7 +735,7 @@ public class BoxLayoutProvider extends AbstractLayoutProvider {
          * {@link #right} collection as to fit their parent group's width.
          */
         public void setWidth(final double w) {
-            assert w > getWidth();
+            assert w >= getWidth();
             if (node != null) {
                 node.setWidth(w);
             } else {
@@ -751,7 +751,7 @@ public class BoxLayoutProvider extends AbstractLayoutProvider {
          * Sets (increases) the height of this group. See {@link #setWidth(float)} for further details.
          */
         public void setHeight(final double h) {
-            assert h > getHeight();
+            assert h >= getHeight();
             if (node != null) {
                 node.setHeight(h);
             } else {
