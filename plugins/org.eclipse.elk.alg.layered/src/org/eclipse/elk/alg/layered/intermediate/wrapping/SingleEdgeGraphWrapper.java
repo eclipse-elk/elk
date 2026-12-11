@@ -190,15 +190,18 @@ public class SingleEdgeGraphWrapper implements ILayoutProcessor<LGraph> {
                 iIdx++;
             }
 
-            assert validCuts.get(iIdx) <= current;
             assert current <= validCuts.get(iIdx + 1);
 
+            // if the target lies below validCuts.get(iIdx), that is the first cut not used yet (the offset of an
+            // earlier cut moved the target there), and it is the closest cut that may still be selected
             int select = 0;
-            // long, so that the distances to the -inf and +inf sentinels do not overflow
-            long distLower = (long) current - validCuts.get(iIdx);
-            long distHigher = (long) validCuts.get(iIdx + 1) - current;
-            if (distLower > distHigher) {
-                select++;
+            if (validCuts.get(iIdx) <= current) {
+                // long, so that the distances to the -inf and +inf sentinels do not overflow
+                long distLower = (long) current - validCuts.get(iIdx);
+                long distHigher = (long) validCuts.get(iIdx + 1) - current;
+                if (distLower > distHigher) {
+                    select++;
+                }
             }
 
             finalCuts.add(validCuts.get(iIdx + select));
