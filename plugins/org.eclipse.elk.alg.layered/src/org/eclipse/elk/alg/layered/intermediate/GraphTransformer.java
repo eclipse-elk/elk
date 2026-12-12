@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2018 Kiel University and others.
+ * Copyright (c) 2011, 2026 Kiel University and others.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -312,7 +312,9 @@ public final class GraphTransformer implements ILayoutProcessor<LGraph> {
             return;
         }
 
-        Set<NodeLabelPlacement> oldPlacement = shape.getProperty(LayeredOptions.NODE_LABELS_PLACEMENT);
+        // Imported option values may still be shared with the input graph or other labels.
+        EnumSet<NodeLabelPlacement> oldPlacement =
+                EnumSet.copyOf(shape.getProperty(LayeredOptions.NODE_LABELS_PLACEMENT));
         if (oldPlacement.contains(NodeLabelPlacement.H_LEFT)) {
             oldPlacement.remove(NodeLabelPlacement.H_LEFT);
             oldPlacement.add(NodeLabelPlacement.H_RIGHT);
@@ -320,6 +322,7 @@ public final class GraphTransformer implements ILayoutProcessor<LGraph> {
             oldPlacement.remove(NodeLabelPlacement.H_RIGHT);
             oldPlacement.add(NodeLabelPlacement.H_LEFT);
         }
+        shape.setProperty(LayeredOptions.NODE_LABELS_PLACEMENT, oldPlacement);
     }
     
     /**
@@ -511,7 +514,9 @@ public final class GraphTransformer implements ILayoutProcessor<LGraph> {
             return;
         }
         
-        Set<NodeLabelPlacement> oldPlacement = shape.getProperty(LayeredOptions.NODE_LABELS_PLACEMENT);
+        // Imported option values may still be shared with the input graph or other labels.
+        EnumSet<NodeLabelPlacement> oldPlacement =
+                EnumSet.copyOf(shape.getProperty(LayeredOptions.NODE_LABELS_PLACEMENT));
         if (oldPlacement.contains(NodeLabelPlacement.V_TOP)) {
             oldPlacement.remove(NodeLabelPlacement.V_TOP);
             oldPlacement.add(NodeLabelPlacement.V_BOTTOM);
@@ -519,6 +524,7 @@ public final class GraphTransformer implements ILayoutProcessor<LGraph> {
             oldPlacement.remove(NodeLabelPlacement.V_BOTTOM);
             oldPlacement.add(NodeLabelPlacement.V_TOP);
         }
+        shape.setProperty(LayeredOptions.NODE_LABELS_PLACEMENT, oldPlacement);
     }
     
     /**
