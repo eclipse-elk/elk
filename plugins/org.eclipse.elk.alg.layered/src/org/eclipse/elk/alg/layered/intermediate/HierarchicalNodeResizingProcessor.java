@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2016 Kiel University and others.
+ * Copyright (c) 2016, 2026 Kiel University and others.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -142,7 +142,7 @@ public class HierarchicalNodeResizingProcessor implements ILayoutProcessor<LGrap
 
         // calculate the new size
         if (sizeConstraint.contains(SizeConstraint.MINIMUM_SIZE)) {
-            KVector minSize = lgraph.getProperty(LayeredOptions.NODE_SIZE_MINIMUM);
+            KVector minSize = new KVector(lgraph.getProperty(LayeredOptions.NODE_SIZE_MINIMUM));
 
             // if minimum width or height are not set, maybe default to default values
             if (sizeOptions.contains(SizeOptions.DEFAULT_MINIMUM_SIZE)) {
@@ -153,6 +153,12 @@ public class HierarchicalNodeResizingProcessor implements ILayoutProcessor<LGrap
                 if (minSize.y <= 0) {
                     minSize.y = ElkUtil.DEFAULT_MIN_HEIGHT;
                 }
+            }
+
+            // This processor runs before GraphTransformer restores the input direction. The graph's
+            // minimum size is still in input coordinates, while calculatedSize uses internal LTR axes.
+            if (lgraph.getProperty(LayeredOptions.DIRECTION).isVertical()) {
+                minSize = new KVector(minSize.y, minSize.x);
             }
 
             // apply new size including border spacing
