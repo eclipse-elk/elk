@@ -15,6 +15,7 @@
 package org.eclipse.elk.alg.layered.intermediate.wrapping;
 
 import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -27,6 +28,7 @@ import org.eclipse.elk.alg.layered.graph.LNode.NodeType;
 import org.eclipse.elk.alg.layered.graph.LPort;
 import org.eclipse.elk.alg.layered.graph.Layer;
 import org.eclipse.elk.alg.layered.options.CuttingStrategy;
+import org.eclipse.elk.alg.layered.options.LayerConstraint;
 import org.eclipse.elk.alg.layered.options.LayeredOptions;
 import org.eclipse.elk.alg.layered.options.ValidifyStrategy;
 import org.eclipse.elk.alg.layered.options.WrappingStrategy;
@@ -35,6 +37,7 @@ import org.eclipse.elk.core.RecursiveGraphLayoutEngine;
 import org.eclipse.elk.core.options.CoreOptions;
 import org.eclipse.elk.core.util.BasicProgressMonitor;
 import org.eclipse.elk.graph.ElkEdge;
+import org.eclipse.elk.graph.ElkEdgeSection;
 import org.eclipse.elk.graph.ElkLabel;
 import org.eclipse.elk.graph.ElkNode;
 import org.eclipse.elk.graph.util.ElkGraphUtil;
@@ -49,6 +52,8 @@ import com.google.common.collect.Lists;
  * forbidden.
  */
 public class GraphStatsTest {
+
+    private static final double TOLERANCE = 1e-9;
 
     @BeforeClass
     public static void init() {
@@ -248,6 +253,123 @@ public class GraphStatsTest {
         assertFalse(stats.isCutAllowedForMultiEdge(2));
         assertFalse(stats.isCutAllowedForMultiEdge(3));
         assertTrue(stats.isCutAllowedForMultiEdge(4));
+    }
+
+    /** A cut at the start of, inside, or at the end of a long edge would leave a dummy that cannot be joined. */
+    @Test
+    public void testSingleEdgeCutsAvoidLongEdgeDummies() {
+        LGraph graph = pathGraph();
+        graph.getLayers().get(2).getNodes().get(0).setType(NodeType.LONG_EDGE);
+        graph.getLayers().get(3).getNodes().get(0).setType(NodeType.LONG_EDGE);
+        GraphStats stats = new GraphStats(graph);
+
+        assertArrayEquals(new boolean[] { false, true, false, false, false }, stats.getCutsAllowed());
+        assertTrue("multi-edge wrapping splits long edges itself", stats.isCutAllowedForMultiEdge(3));
+    }
+
+    /**
+     * The long edge {@code n2 -> x} is the only edge into the last layer, as {@code x} is alone in there.
+     *
+     * <pre>
+     * elk.layered.wrapping.strategy: SINGLE_EDGE
+     * node n2
+     * node n3
+     * node n4 { layout [ size: 53, 25 ] }
+     * node n5
+     * node n6
+     * node x { elk.layered.layering.layerConstraint: LAST_SEPARATE }
+     * edge n2 -> x
+     * edge n3 -> n2
+     * edge n3 -> n6
+     * edge n5 -> n4
+     * edge n6 -> n5
+     * </pre>
+     */
+    @Test
+    public void testLongEdgeIntoLastSeparateNode() {
+        ElkNode graph = singleEdgeGraph();
+        ElkNode n2 = ElkGraphUtil.createNode(graph);
+        ElkNode n3 = ElkGraphUtil.createNode(graph);
+        ElkNode n4 = ElkGraphUtil.createNode(graph);
+        n4.setDimensions(53, 25);
+        ElkNode n5 = ElkGraphUtil.createNode(graph);
+        ElkNode n6 = ElkGraphUtil.createNode(graph);
+        ElkNode x = ElkGraphUtil.createNode(graph);
+        x.setProperty(LayeredOptions.LAYERING_LAYER_CONSTRAINT, LayerConstraint.LAST_SEPARATE);
+        ElkEdge longEdge = ElkGraphUtil.createSimpleEdge(n2, x);
+        ElkGraphUtil.createSimpleEdge(n3, n2);
+        ElkGraphUtil.createSimpleEdge(n3, n6);
+        ElkGraphUtil.createSimpleEdge(n5, n4);
+        ElkGraphUtil.createSimpleEdge(n6, n5);
+
+        new RecursiveGraphLayoutEngine().layout(graph, new BasicProgressMonitor());
+
+        assertTrue("x is in the last layer", x.getX() > n4.getX() + n4.getWidth());
+        assertConnects(longEdge, n2, x);
+    }
+
+    /** The graph of https://github.com/eclipse-elk/elk/issues/874. */
+    @Test
+    public void testCycleBeforeLastSeparateNode() {
+        ElkNode graph = singleEdgeGraph();
+        graph.setProperty(LayeredOptions.WRAPPING_CORRECTION_FACTOR, 0.0001);
+        ElkNode[] n = new ElkNode[5];
+        for (int i = 0; i < n.length; i++) {
+            n[i] = ElkGraphUtil.createNode(graph);
+        }
+        n[4].setProperty(LayeredOptions.LAYERING_LAYER_CONSTRAINT, LayerConstraint.LAST_SEPARATE);
+        ElkGraphUtil.createSimpleEdge(n[0], n[1]);
+        ElkGraphUtil.createSimpleEdge(n[1], n[2]);
+        ElkGraphUtil.createSimpleEdge(n[2], n[3]);
+        ElkGraphUtil.createSimpleEdge(n[3], n[1]);
+        ElkEdge longEdge = ElkGraphUtil.createSimpleEdge(n[2], n[4]);
+
+        new RecursiveGraphLayoutEngine().layout(graph, new BasicProgressMonitor());
+
+        assertTrue("the last node is in the last layer", n[4].getX() > n[3].getX());
+        assertConnects(longEdge, n[2], n[4]);
+    }
+
+    /**
+     * The partitions put {@code b} into the layer between {@code a} and {@code c}, which the edge {@code a -> c}
+     * crosses. The cut before {@code b} lies at the start of that long edge. {@code b} has no edge, so the long edge
+     * is the only one at the cut. Cutting there lost the edge without an exception.
+     */
+    @Test
+    public void testCutAtStartOfLongEdge() {
+        ElkNode graph = singleEdgeGraph();
+        graph.setProperty(CoreOptions.SEPARATE_CONNECTED_COMPONENTS, false);
+        graph.setProperty(LayeredOptions.PARTITIONING_ACTIVATE, true);
+        graph.setProperty(LayeredOptions.WRAPPING_CUTTING_STRATEGY, CuttingStrategy.MANUAL);
+        graph.setProperty(LayeredOptions.WRAPPING_CUTTING_CUTS, Lists.newArrayList(1));
+        ElkNode[] n = new ElkNode[3];
+        for (int i = 0; i < n.length; i++) {
+            n[i] = ElkGraphUtil.createNode(graph);
+            n[i].setDimensions(30, 30);
+            n[i].setProperty(LayeredOptions.PARTITIONING_PARTITION, i);
+        }
+        ElkEdge longEdge = ElkGraphUtil.createSimpleEdge(n[0], n[2]);
+
+        new RecursiveGraphLayoutEngine().layout(graph, new BasicProgressMonitor());
+
+        assertConnects(longEdge, n[0], n[2]);
+    }
+
+    private static ElkNode singleEdgeGraph() {
+        ElkNode graph = ElkGraphUtil.createGraph();
+        graph.setProperty(CoreOptions.ALGORITHM, LayeredOptions.ALGORITHM_ID);
+        graph.setProperty(LayeredOptions.WRAPPING_STRATEGY, WrappingStrategy.SINGLE_EDGE);
+        return graph;
+    }
+
+    /** Asserts that the edge runs from the right side of the source to the left side of the target. */
+    private static void assertConnects(final ElkEdge edge, final ElkNode source, final ElkNode target) {
+        assertEquals("number of edge sections", 1, edge.getSections().size());
+        ElkEdgeSection section = edge.getSections().get(0);
+        assertEquals("start x", source.getX() + source.getWidth(), section.getStartX(), TOLERANCE);
+        assertEquals("start y", source.getY() + source.getHeight() / 2, section.getStartY(), source.getHeight() / 2);
+        assertEquals("end x", target.getX(), section.getEndX(), TOLERANCE);
+        assertEquals("end y", target.getY() + target.getHeight() / 2, section.getEndY(), target.getHeight() / 2);
     }
 
     @Test

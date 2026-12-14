@@ -352,7 +352,9 @@ public class GraphStats {
 
         // we only allow to cut between a pair of layers
         // if there is only one pair
-        // of nodes that is connected by 1 or more edges
+        // of nodes that is connected by 1 or more edges,
+        // neither of which is a long edge dummy: the cut reverses the edges between the two,
+        // and a dummy needs an incoming and an outgoing edge to be joined
         boolean cutAllowed = true;
         LNode n1 = null, n2 = null;
         check:
@@ -371,6 +373,10 @@ public class GraphStats {
                     break check;
                 }
                 n2 = src;
+                if (src.getType() == NodeType.LONG_EDGE || tgt.getType() == NodeType.LONG_EDGE) {
+                    cutAllowed = false;
+                    break check;
+                }
             }
         }
         return cutAllowed;
