@@ -10,6 +10,7 @@
 package org.eclipse.elk.alg.mrtree.test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -22,6 +23,8 @@ import org.eclipse.elk.alg.mrtree.options.MrTreeOptions;
 import org.eclipse.elk.alg.mrtree.options.OrderWeighting;
 import org.eclipse.elk.core.RecursiveGraphLayoutEngine;
 import org.eclipse.elk.core.data.LayoutMetaDataService;
+import org.eclipse.elk.core.math.ElkMath;
+import org.eclipse.elk.core.math.ElkRectangle;
 import org.eclipse.elk.core.math.KVector;
 import org.eclipse.elk.core.options.CoreOptions;
 import org.eclipse.elk.core.options.Direction;
@@ -69,7 +72,8 @@ public class MrTreeEdgeEndRoutingTest {
     public void edgeEndsFollowLayoutDirection() {
         ElkNode graph = createTree(60, 20, EdgeRoutingMode.AVOID_OVERLAP, true);
         layout(graph);
-        for (ElkEdge edge : graph.getContainedEdges()) {
+        List<ElkEdge> edges = graph.getContainedEdges();
+        for (ElkEdge edge : edges) {
             List<KVector> route = points(edge);
             assertSegment(route.get(0), route.get(1), 20);
             assertSegment(route.get(route.size() - 2), route.get(route.size() - 1), 20);
@@ -83,9 +87,11 @@ public class MrTreeEdgeEndRoutingTest {
         layout(control);
         layout(graph);
         assertPlacementEquals(control, graph);
-        for (int i = 0; i < graph.getContainedEdges().size(); i++) {
-            List<KVector> before = points(control.getContainedEdges().get(i));
-            List<KVector> after = points(graph.getContainedEdges().get(i));
+        List<ElkEdge> controlEdges = control.getContainedEdges();
+        List<ElkEdge> edges = graph.getContainedEdges();
+        for (int i = 0; i < edges.size(); i++) {
+            List<KVector> before = points(controlEdges.get(i));
+            List<KVector> after = points(edges.get(i));
             assertPointEquals(before.get(0), after.get(0));
             assertPointEquals(before.get(before.size() - 1), after.get(after.size() - 1));
         }
@@ -98,7 +104,8 @@ public class MrTreeEdgeEndRoutingTest {
         layout(graph);
         layout(control);
         assertPlacementEquals(control, graph);
-        for (ElkEdge edge : graph.getContainedEdges()) {
+        List<ElkEdge> edges = graph.getContainedEdges();
+        for (ElkEdge edge : edges) {
             List<KVector> route = points(edge);
             assertSegment(route.get(0), route.get(1), 20);
             assertSegment(route.get(route.size() - 2), route.get(route.size() - 1), 10);
@@ -127,8 +134,67 @@ public class MrTreeEdgeEndRoutingTest {
         assertRoutesEqual(control, graph);
     }
 
+    @Test
+    public void approachPreservesTargetLevelClearance() {
+        ElkNode graph = createTargetLevelClearanceTree(20);
+        ElkNode control = createTargetLevelClearanceTree(0);
+        layout(graph);
+        layout(control);
+        assertPlacementEquals(control, graph);
+        List<ElkEdge> edges = graph.getContainedEdges();
+        List<KVector> route = points(edges.get(0));
+        assertSegment(route.get(route.size() - 2), route.get(route.size() - 1), 20);
+        List<ElkNode> nodes = graph.getChildren();
+        // Node 1 is inset from the front of its level; the diagonal must clear node 2.
+        assertRouteAvoidsNode(route, nodes.get(2));
+    }
+
+    private ElkNode createTargetLevelClearanceTree(final double endLength) {
+        int[][] sizes = {
+            {196, 76}, {78, 41}, {177, 164}, {81, 198}, {32, 91}, {154, 73},
+            {111, 148}, {88, 17}, {46, 128}, {47, 51}, {44, 94}, {83, 153}
+        };
+        int[] parents = {-1, 0, 0, 2, 3, 0, 3, 4, 7, 5, 6, 0};
+        ElkNode graph = createGraph(41, endLength, EdgeRoutingMode.AVOID_OVERLAP);
+        List<ElkNode> nodes = new ArrayList<>();
+        for (int[] size : sizes) {
+            ElkNode node = ElkGraphUtil.createNode(graph);
+            // Transpose sizes so the horizontal cases exercise the same geometry.
+            node.setDimensions(direction.isHorizontal() ? size[1] : size[0],
+                    direction.isHorizontal() ? size[0] : size[1]);
+            nodes.add(node);
+        }
+        for (int i = 1; i < parents.length; i++) {
+            ElkGraphUtil.createSimpleEdge(nodes.get(parents[i]), nodes.get(i));
+        }
+        return graph;
+    }
+
+    private static void assertRouteAvoidsNode(final List<KVector> route, final ElkNode node) {
+        ElkRectangle interior = new ElkRectangle(node.getX() + EPSILON, node.getY() + EPSILON,
+                node.getWidth() - 2 * EPSILON, node.getHeight() - 2 * EPSILON);
+        for (int i = 1; i < route.size(); i++) {
+            KVector start = route.get(i - 1);
+            KVector end = route.get(i);
+            assertFalse("Edge segment " + start + " -> " + end + " crosses an unrelated node",
+                    ElkMath.intersects(interior, start, end) || ElkMath.contains(interior, start, end));
+        }
+    }
+
     private ElkNode createTree(final double nodeGap, final double endLength,
             final EdgeRoutingMode mode, final boolean mixedSizes) {
+        ElkNode graph = createGraph(nodeGap, endLength, mode);
+        ElkNode root = ElkGraphUtil.createNode(graph);
+        root.setDimensions(150, 70);
+        for (int index = 0; index < 4; index++) {
+            ElkNode child = ElkGraphUtil.createNode(graph);
+            child.setDimensions(mixedSizes && index == 0 ? 37 : 150, mixedSizes && index == 0 ? 57 : 70);
+            ElkGraphUtil.createSimpleEdge(root, child);
+        }
+        return graph;
+    }
+
+    private ElkNode createGraph(final double nodeGap, final double endLength, final EdgeRoutingMode mode) {
         ElkNode graph = ElkGraphUtil.createGraph();
         graph.setProperty(CoreOptions.ALGORITHM, MrTreeOptions.ALGORITHM_ID);
         graph.setProperty(CoreOptions.DIRECTION, direction);
@@ -137,13 +203,6 @@ public class MrTreeEdgeEndRoutingTest {
         graph.setProperty(MrTreeOptions.EDGE_END_TEXTURE_LENGTH, endLength);
         graph.setProperty(MrTreeOptions.EDGE_ROUTING_MODE, mode);
         graph.setProperty(MrTreeOptions.WEIGHTING, OrderWeighting.MODEL_ORDER);
-        ElkNode root = ElkGraphUtil.createNode(graph);
-        root.setDimensions(150, 70);
-        for (int index = 0; index < 4; index++) {
-            ElkNode child = ElkGraphUtil.createNode(graph);
-            child.setDimensions(mixedSizes && index == 0 ? 37 : 150, mixedSizes && index == 0 ? 57 : 70);
-            ElkGraphUtil.createSimpleEdge(root, child);
-        }
         return graph;
     }
 
@@ -159,10 +218,12 @@ public class MrTreeEdgeEndRoutingTest {
     private static void assertPlacementEquals(final ElkNode expected, final ElkNode actual) {
         assertEquals(expected.getWidth(), actual.getWidth(), EPSILON);
         assertEquals(expected.getHeight(), actual.getHeight(), EPSILON);
-        assertEquals(expected.getChildren().size(), actual.getChildren().size());
-        for (int i = 0; i < expected.getChildren().size(); i++) {
-            ElkNode before = expected.getChildren().get(i);
-            ElkNode after = actual.getChildren().get(i);
+        List<ElkNode> expectedChildren = expected.getChildren();
+        List<ElkNode> actualChildren = actual.getChildren();
+        assertEquals(expectedChildren.size(), actualChildren.size());
+        for (int i = 0; i < expectedChildren.size(); i++) {
+            ElkNode before = expectedChildren.get(i);
+            ElkNode after = actualChildren.get(i);
             assertEquals(before.getX(), after.getX(), EPSILON);
             assertEquals(before.getY(), after.getY(), EPSILON);
             assertEquals(before.getWidth(), after.getWidth(), EPSILON);
@@ -171,10 +232,12 @@ public class MrTreeEdgeEndRoutingTest {
     }
 
     private static void assertRoutesEqual(final ElkNode expected, final ElkNode actual) {
-        assertEquals(expected.getContainedEdges().size(), actual.getContainedEdges().size());
-        for (int i = 0; i < expected.getContainedEdges().size(); i++) {
-            List<KVector> before = points(expected.getContainedEdges().get(i));
-            List<KVector> after = points(actual.getContainedEdges().get(i));
+        List<ElkEdge> expectedEdges = expected.getContainedEdges();
+        List<ElkEdge> actualEdges = actual.getContainedEdges();
+        assertEquals(expectedEdges.size(), actualEdges.size());
+        for (int i = 0; i < expectedEdges.size(); i++) {
+            List<KVector> before = points(expectedEdges.get(i));
+            List<KVector> after = points(actualEdges.get(i));
             assertEquals(before.size(), after.size());
             for (int j = 0; j < before.size(); j++) {
                 assertPointEquals(before.get(j), after.get(j));
@@ -188,10 +251,12 @@ public class MrTreeEdgeEndRoutingTest {
     }
 
     private static List<KVector> points(final ElkEdge edge) {
-        ElkEdgeSection section = edge.getSections().get(0);
+        List<ElkEdgeSection> sections = edge.getSections();
+        ElkEdgeSection section = sections.get(0);
         List<KVector> result = new ArrayList<>();
         result.add(new KVector(section.getStartX(), section.getStartY()));
-        for (ElkBendPoint bend : section.getBendPoints()) {
+        List<ElkBendPoint> bends = section.getBendPoints();
+        for (ElkBendPoint bend : bends) {
             result.add(new KVector(bend.getX(), bend.getY()));
         }
         result.add(new KVector(section.getEndX(), section.getEndY()));

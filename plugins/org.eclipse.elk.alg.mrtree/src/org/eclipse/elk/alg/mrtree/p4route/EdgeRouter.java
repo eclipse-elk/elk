@@ -475,7 +475,8 @@ public class EdgeRouter implements ILayoutPhase<TreeLayoutPhases, TGraph> {
             int num = ins.size();
             for (int i = 0; i < num; i++) {
                 double interpolation = num == 1 ? oneHalf : (1 + i) / (double) (num + 1);
-                if (!routeEdgeBetweenAdjacentLevels(ins.get(i), n, d, interpolation, edgeEndTexturePadding)) {
+                if (!routeEdgeBetweenAdjacentLevels(ins.get(i), n, d, interpolation,
+                        edgeEndTexturePadding, nodeBendpointPadding)) {
                     if (d == Direction.LEFT) {
                         double levelStartCoord = n.getProperty(InternalProperties.LEVELMAX);
                         // Only add level bendPoint if the distance is great enough
@@ -605,7 +606,8 @@ public class EdgeRouter implements ILayoutPhase<TreeLayoutPhases, TGraph> {
      * @return whether the edge end was routed
      */
     private boolean routeEdgeBetweenAdjacentLevels(final TEdge edge, final TNode target,
-            final Direction direction, final double interpolation, final double requestedLength) {
+            final Direction direction, final double interpolation, final double requestedLength,
+            final double nodeBendpointPadding) {
         KVectorChain bends = edge.getBendPoints();
         int sourceLevel = edge.getSource().getProperty(MrTreeOptions.TREE_LEVEL);
         int targetLevel = target.getProperty(MrTreeOptions.TREE_LEVEL);
@@ -648,6 +650,19 @@ public class EdgeRouter implements ILayoutPhase<TreeLayoutPhases, TGraph> {
         double approachLength = Math.min(requestedLength, availableDistance);
         double approachX = targetPoint.x - flow.x * approachLength;
         double approachY = targetPoint.y - flow.y * approachLength;
+        double levelStart = target.getProperty(direction == Direction.DOWN || direction == Direction.RIGHT
+                ? InternalProperties.LEVELMIN : InternalProperties.LEVELMAX);
+        double targetInset = direction.isHorizontal() ? (targetPoint.x - levelStart) * flow.x
+                : (targetPoint.y - levelStart) * flow.y;
+        if (targetInset > requestedLength) {
+            // Cross the inter-level gap before approaching a target inset behind other nodes in its level.
+            KVector levelBend = new KVector(targetPoint.x - flow.x * (targetInset + nodeBendpointPadding),
+                    targetPoint.y - flow.y * (targetInset + nodeBendpointPadding));
+            if (!previousBend.equals(levelBend)) {
+                bends.add(levelBend);
+                previousBend = levelBend;
+            }
+        }
         if (previousBend.x != approachX || previousBend.y != approachY) {
             bends.add(approachX, approachY);
         }
