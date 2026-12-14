@@ -100,7 +100,8 @@
     <requirement
         name="org.eclipse.pde.feature.group"/>
     <requirement
-        name="org.eclipse.xtext.sdk.feature.group"/>
+        name="org.eclipse.xtext.sdk.feature.group"
+        versionRange="[2.45.0,2.46.0)"/>
     <requirement
         name="org.eclipse.oomph.setup.sdk.feature.group"/>
     <requirement
@@ -323,7 +324,7 @@
             name="org.eclipse.sdk.feature.group"/>
         <requirement
             name="com.google.guava"
-            versionRange="[33.8.0.jre,33.8.0.jre]"/>
+            versionRange="33.8.0.jre"/>
         <requirement
             name="com.ibm.icu"
             versionRange="[79.1.0,79.1.0]"/>
@@ -338,7 +339,8 @@
         <requirement
             name="org.eclipse.emf.sdk.feature.group"/>
         <requirement
-            name="org.eclipse.xtext.sdk.feature.group"/>
+            name="org.eclipse.xtext.sdk.feature.group"
+            versionRange="[2.45.0,2.46.0)"/>
         <requirement
             name="org.eclipse.lsp4j.sdk.feature.group"/>
         <requirement

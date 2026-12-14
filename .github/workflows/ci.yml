@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # Eclipse 2026-12 requires Java 25.
+        # Eclipse 2026-12 requires Java 25. Java 29 is the next planned LTS (September 2027).
         java-version: [ 25 ]
 
     steps:
