@@ -30,6 +30,8 @@ import org.eclipse.elk.alg.mrtree.options.InternalProperties;
 import org.eclipse.elk.alg.mrtree.options.MrTreeOptions;
 import org.eclipse.elk.core.alg.ILayoutPhase;
 import org.eclipse.elk.core.alg.LayoutProcessorConfiguration;
+import org.eclipse.elk.core.math.ElkMath;
+import org.eclipse.elk.core.math.ElkRectangle;
 import org.eclipse.elk.core.math.KVector;
 import org.eclipse.elk.core.math.KVectorChain;
 import org.eclipse.elk.core.options.Direction;
@@ -475,7 +477,7 @@ public class EdgeRouter implements ILayoutPhase<TreeLayoutPhases, TGraph> {
             int num = ins.size();
             for (int i = 0; i < num; i++) {
                 double interpolation = num == 1 ? oneHalf : (1 + i) / (double) (num + 1);
-                if (!routeEdgeBetweenAdjacentLevels(ins.get(i), n, d, interpolation,
+                if (!routeEdgeBetweenAdjacentLevels(tGraph, ins.get(i), n, d, interpolation,
                         edgeEndTexturePadding, nodeBendpointPadding)) {
                     if (d == Direction.LEFT) {
                         double levelStartCoord = n.getProperty(InternalProperties.LEVELMAX);
@@ -605,7 +607,7 @@ public class EdgeRouter implements ILayoutPhase<TreeLayoutPhases, TGraph> {
      *
      * @return whether the edge end was routed
      */
-    private boolean routeEdgeBetweenAdjacentLevels(final TEdge edge, final TNode target,
+    private boolean routeEdgeBetweenAdjacentLevels(final TGraph graph, final TEdge edge, final TNode target,
             final Direction direction, final double interpolation, final double requestedLength,
             final double nodeBendpointPadding) {
         KVectorChain bends = edge.getBendPoints();
@@ -654,10 +656,12 @@ public class EdgeRouter implements ILayoutPhase<TreeLayoutPhases, TGraph> {
                 ? InternalProperties.LEVELMIN : InternalProperties.LEVELMAX);
         double targetInset = direction.isHorizontal() ? (targetPoint.x - levelStart) * flow.x
                 : (targetPoint.y - levelStart) * flow.y;
-        if (targetInset > requestedLength) {
-            // Cross the inter-level gap before approaching a target inset behind other nodes in its level.
-            KVector levelBend = new KVector(targetPoint.x - flow.x * (targetInset + nodeBendpointPadding),
-                    targetPoint.y - flow.y * (targetInset + nodeBendpointPadding));
+        double clearanceLength = Math.min(availableDistance, targetInset + nodeBendpointPadding);
+        if (clearanceLength > approachLength && approachCrossesNode(graph, edge,
+                previousBend, new KVector(approachX, approachY), nodeBendpointPadding)) {
+            // Keep the level clearance only when a direct approach would enter another node's margin.
+            KVector levelBend = new KVector(targetPoint.x - flow.x * clearanceLength,
+                    targetPoint.y - flow.y * clearanceLength);
             if (!previousBend.equals(levelBend)) {
                 bends.add(levelBend);
                 previousBend = levelBend;
@@ -668,6 +672,24 @@ public class EdgeRouter implements ILayoutPhase<TreeLayoutPhases, TGraph> {
         }
         bends.add(targetPoint);
         return true;
+    }
+
+    /** Check whether the direct approach would enter the clearance around another node. */
+    private boolean approachCrossesNode(final TGraph graph, final TEdge edge, final KVector start,
+            final KVector end, final double padding) {
+        for (TNode node : graph.getNodes()) {
+            if (node == edge.getSource() || node == edge.getTarget() || node.getLabel().equals("SUPER_ROOT")) {
+                continue;
+            }
+            ElkRectangle obstacle = new ElkRectangle(node.getPosition().x - padding,
+                    node.getPosition().y - padding, node.getSize().x + 2 * padding,
+                    node.getSize().y + 2 * padding);
+            if (ElkMath.intersects(obstacle, start, end)
+                    || ElkMath.contains(obstacle, start) || ElkMath.contains(obstacle, end)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

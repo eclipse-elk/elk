@@ -11,6 +11,7 @@ package org.eclipse.elk.alg.mrtree.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,6 +31,7 @@ import org.eclipse.elk.core.options.CoreOptions;
 import org.eclipse.elk.core.options.Direction;
 import org.eclipse.elk.core.util.BasicProgressMonitor;
 import org.eclipse.elk.graph.ElkBendPoint;
+import org.eclipse.elk.graph.ElkConnectableShape;
 import org.eclipse.elk.graph.ElkEdge;
 import org.eclipse.elk.graph.ElkEdgeSection;
 import org.eclipse.elk.graph.ElkNode;
@@ -147,6 +149,86 @@ public class MrTreeEdgeEndRoutingTest {
         List<ElkNode> nodes = graph.getChildren();
         // Node 1 is inset from the front of its level; the diagonal must clear node 2.
         assertRouteAvoidsNode(route, nodes.get(2));
+    }
+
+    @Test
+    public void adjacentBranchesRemainSeparated() {
+        for (double endLength : new double[] {20, 10}) {
+            for (double startLength : new double[] {20, 10}) {
+                assertClearanceTreeRouting(startLength, endLength);
+            }
+        }
+    }
+
+    @Test
+    public void clearanceDetourDoesNotReverseLayoutDirection() {
+        ElkNode graph = createTargetLevelClearanceTree(20);
+        graph.setProperty(CoreOptions.SPACING_NODE_NODE, 30d);
+        layout(graph);
+        List<ElkEdge> edges = graph.getContainedEdges();
+        for (ElkEdge edge : edges) {
+            List<KVector> route = points(edge);
+            for (int i = 1; i < route.size(); i++) {
+                KVector start = route.get(i - 1);
+                KVector end = route.get(i);
+                double distance = (end.x - start.x) * flowX + (end.y - start.y) * flowY;
+                assertTrue("Clearance detour reverses the layout direction", distance >= -EPSILON);
+            }
+        }
+        assertEdgesAvoidUnrelatedNodes(graph);
+    }
+
+    private void assertClearanceTreeRouting(final double startLength, final double endLength) {
+        ElkNode graph = createTargetLevelClearanceTree(endLength);
+        ElkNode control = createTargetLevelClearanceTree(0);
+        graph.setProperty(CoreOptions.SPACING_EDGE_NODE, startLength);
+        control.setProperty(CoreOptions.SPACING_EDGE_NODE, startLength);
+        layout(graph);
+        layout(control);
+        assertPlacementEquals(control, graph);
+        List<ElkEdge> edges = graph.getContainedEdges();
+        List<ElkEdge> controlEdges = control.getContainedEdges();
+        for (int i = 0; i < edges.size(); i++) {
+            List<KVector> route = points(edges.get(i));
+            List<KVector> before = points(controlEdges.get(i));
+            assertPointEquals(before.get(0), route.get(0));
+            assertPointEquals(before.get(before.size() - 1), route.get(route.size() - 1));
+            assertSegment(route.get(route.size() - 2), route.get(route.size() - 1), endLength);
+        }
+        List<ElkNode> nodes = graph.getChildren();
+        List<ElkEdge> branches = nodes.get(0).getOutgoingEdges();
+        for (int i = 0; i < branches.size(); i++) {
+            List<KVector> route = points(branches.get(i));
+            assertSegment(route.get(0), route.get(1), startLength);
+            for (int j = i + 1; j < branches.size(); j++) {
+                assertRoutesDoNotCross(route, points(branches.get(j)));
+            }
+        }
+        assertEdgesAvoidUnrelatedNodes(graph);
+    }
+
+    private static void assertRoutesDoNotCross(final List<KVector> route, final List<KVector> other) {
+        for (int i = 1; i < route.size(); i++) {
+            for (int j = 1; j < other.size(); j++) {
+                assertFalse("Sibling branches cross", ElkMath.intersects(route.get(i - 1), route.get(i),
+                        other.get(j - 1), other.get(j)));
+            }
+        }
+    }
+
+    private static void assertEdgesAvoidUnrelatedNodes(final ElkNode graph) {
+        List<ElkNode> nodes = graph.getChildren();
+        List<ElkEdge> edges = graph.getContainedEdges();
+        for (ElkEdge edge : edges) {
+            List<ElkConnectableShape> sources = edge.getSources();
+            List<ElkConnectableShape> targets = edge.getTargets();
+            List<KVector> route = points(edge);
+            for (ElkNode node : nodes) {
+                if (!sources.contains(node) && !targets.contains(node)) {
+                    assertRouteAvoidsNode(route, node);
+                }
+            }
+        }
     }
 
     private ElkNode createTargetLevelClearanceTree(final double endLength) {
