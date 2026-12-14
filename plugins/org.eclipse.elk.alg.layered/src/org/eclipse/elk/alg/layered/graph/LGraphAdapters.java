@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2014, 2019 Kiel University and others.
+ * Copyright (c) 2014, 2026 Kiel University and others.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -23,11 +23,13 @@ import org.eclipse.elk.alg.layered.graph.LNode.NodeType;
 import org.eclipse.elk.alg.layered.intermediate.loops.SelfLoopEdge;
 import org.eclipse.elk.alg.layered.intermediate.loops.SelfLoopHolder;
 import org.eclipse.elk.alg.layered.intermediate.loops.SelfLoopPort;
+import org.eclipse.elk.alg.layered.options.DirectionCongruency;
 import org.eclipse.elk.alg.layered.options.InternalProperties;
 import org.eclipse.elk.alg.layered.options.LayeredOptions;
 import org.eclipse.elk.core.math.ElkMargin;
 import org.eclipse.elk.core.math.ElkPadding;
 import org.eclipse.elk.core.math.KVector;
+import org.eclipse.elk.core.options.Direction;
 import org.eclipse.elk.core.options.LabelSide;
 import org.eclipse.elk.core.options.PortSide;
 import org.eclipse.elk.core.util.adapters.GraphAdapters.EdgeAdapter;
@@ -356,7 +358,15 @@ public final class LGraphAdapters {
         public Iterable<LabelAdapter<?>> getLabels() {
             if (labelAdapters == null) {
                 labelAdapters = Lists.newArrayListWithCapacity(element.getLabels().size());
-                for (LLabel l : element.getLabels()) {
+                // Node label cells are stacked in internal coordinates. Compensate for the final
+                // vertical mirror so their reading order is independent of the edge direction.
+                LGraph graph = element.getGraph();
+                Direction direction = graph == null ? Direction.UNDEFINED : graph.getProperty(LayeredOptions.DIRECTION);
+                boolean reverseOrder = direction == Direction.UP
+                        || (direction == Direction.LEFT && graph
+                                .getProperty(LayeredOptions.DIRECTION_CONGRUENCY) == DirectionCongruency.ROTATION);
+                List<LLabel> labels = reverseOrder ? Lists.reverse(element.getLabels()) : element.getLabels();
+                for (LLabel l : labels) {
                     labelAdapters.add(new LLabelAdapter(l));
                 }
             }
