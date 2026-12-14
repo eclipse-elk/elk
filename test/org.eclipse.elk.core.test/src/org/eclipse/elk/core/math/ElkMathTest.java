@@ -365,5 +365,43 @@ public class ElkMathTest {
         // test if the averaged is 2
         assertEquals(2, ElkMath.averaged(5, 0, 2, 1), 0);
     }
-    
+
+    private static final double DISTANCE_TOLERANCE = 1e-9;
+
+    @Test
+    public void testShortestDistanceTouchingOnOneAxis() {
+        ElkRectangle r1 = new ElkRectangle(0, 0, 10, 10);
+
+        // touching in x (r2's left side on r1's right side), 10 apart in y
+        ElkRectangle below = new ElkRectangle(10, 20, 10, 10);
+        assertEquals(10, ElkMath.shortestDistance(r1, below), DISTANCE_TOLERANCE);
+        assertEquals(10, ElkMath.shortestDistance(below, r1), DISTANCE_TOLERANCE);
+
+        // the same within the fuzzy epsilon
+        ElkRectangle almostBelow = new ElkRectangle(10 + 1e-12, 20, 10, 10);
+        assertEquals(10, ElkMath.shortestDistance(r1, almostBelow), DISTANCE_TOLERANCE);
+
+        // touching in y, 10 apart in x
+        ElkRectangle right = new ElkRectangle(20, 10, 10, 10);
+        assertEquals(10, ElkMath.shortestDistance(r1, right), DISTANCE_TOLERANCE);
+        assertEquals(10, ElkMath.shortestDistance(right, r1), DISTANCE_TOLERANCE);
+
+        // touching corners
+        ElkRectangle corner = new ElkRectangle(10, 10, 10, 10);
+        assertEquals(0, ElkMath.shortestDistance(r1, corner), DISTANCE_TOLERANCE);
+    }
+
+    @Test
+    public void testShortestDistanceOtherCases() {
+        ElkRectangle r1 = new ElkRectangle(0, 0, 10, 10);
+
+        // apart in x only
+        assertEquals(5, ElkMath.shortestDistance(r1, new ElkRectangle(15, 5, 10, 10)), DISTANCE_TOLERANCE);
+        // apart in both axes: distance of the closest corners
+        assertEquals(5, ElkMath.shortestDistance(r1, new ElkRectangle(13, 14, 10, 10)), DISTANCE_TOLERANCE);
+        // overlapping: negative
+        assertEquals(-Math.sqrt(8), ElkMath.shortestDistance(r1, new ElkRectangle(8, 8, 10, 10)),
+                DISTANCE_TOLERANCE);
+    }
+
 }
