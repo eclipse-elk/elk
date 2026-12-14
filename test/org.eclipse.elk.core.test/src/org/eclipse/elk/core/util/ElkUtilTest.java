@@ -20,7 +20,9 @@ import java.util.EnumSet;
 import org.eclipse.elk.core.math.KVector;
 import org.eclipse.elk.core.options.ContentAlignment;
 import org.eclipse.elk.core.options.CoreOptions;
+import org.eclipse.elk.core.options.PortSide;
 import org.eclipse.elk.graph.ElkNode;
+import org.eclipse.elk.graph.ElkPort;
 import org.eclipse.elk.graph.util.ElkGraphUtil;
 import org.junit.Test;
 
@@ -28,6 +30,50 @@ import org.junit.Test;
  * Class for testing methods in ElkUtil
  */
 public class ElkUtilTest {
+
+    private static final double TOLERANCE = 1e-9;
+
+    /** A port keeps its position along its side if the node had no extent there and thus no ratio to scale it by. */
+    @Test
+    public void resizeNodeWithoutSizeTest() {
+        for (double position : new double[] { 0, 3 }) {
+            assertPortAfterResize(0, 0, PortSide.NORTH, position, 0, position, 0);
+            assertPortAfterResize(0, 0, PortSide.EAST, 0, position, 40, position);
+            assertPortAfterResize(0, 0, PortSide.SOUTH, position, 0, position, 60);
+            assertPortAfterResize(0, 0, PortSide.WEST, 0, position, 0, position);
+        }
+    }
+
+    /** Only the side without an extent loses the ratio, the other one still scales. */
+    @Test
+    public void resizeNodeWithoutHeightTest() {
+        assertPortAfterResize(20, 0, PortSide.NORTH, 5, 0, 10, 0);
+        assertPortAfterResize(20, 0, PortSide.WEST, 0, 3, 0, 3);
+    }
+
+    @Test
+    public void resizeNodeWithSizeTest() {
+        assertPortAfterResize(20, 20, PortSide.NORTH, 5, 0, 10, 0);
+        assertPortAfterResize(20, 20, PortSide.EAST, 20, 5, 40, 15);
+        assertPortAfterResize(20, 20, PortSide.SOUTH, 5, 20, 10, 60);
+        assertPortAfterResize(20, 20, PortSide.WEST, 0, 5, 0, 15);
+    }
+
+    /** Resizes a node of the given size with a single port to 40 x 60 and checks the new position of the port. */
+    private static void assertPortAfterResize(final double width, final double height, final PortSide side,
+            final double x, final double y, final double expectedX, final double expectedY) {
+
+        ElkNode node = ElkGraphUtil.createNode(ElkGraphUtil.createGraph());
+        node.setDimensions(width, height);
+        ElkPort port = ElkGraphUtil.createPort(node);
+        port.setProperty(CoreOptions.PORT_SIDE, side);
+        port.setLocation(x, y);
+
+        ElkUtil.resizeNode(node, 40, 60, true, true);
+
+        assertEquals("x of the port on side " + side, expectedX, port.getX(), TOLERANCE);
+        assertEquals("y of the port on side " + side, expectedY, port.getY(), TOLERANCE);
+    }
 
     @Test
     public void translateWithContentAlignmentTest() {
