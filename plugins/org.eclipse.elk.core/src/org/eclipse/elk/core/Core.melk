@@ -814,10 +814,10 @@ group port {
             description
                 "The side of a port relative to the effective layout direction. FORWARD follows the flow,
                 BACKWARD opposes it, and LEFT and RIGHT are from the perspective of someone facing forward.
-                For fixed port sides, a defined relative side takes precedence over Port Side. UNDEFINED
-                uses the usual absolute port side behavior. A compound node's boundary ports follow
+                For fixed port sides, a defined relative side takes precedence over Port Side. If unset,
+                the usual absolute port side behavior applies. A compound node's boundary ports follow
                 the enclosing graph's direction, including ports connected only to inside edges."
-            default = RelativePortSide.UNDEFINED
+            default = null
             targets ports
         }
     }

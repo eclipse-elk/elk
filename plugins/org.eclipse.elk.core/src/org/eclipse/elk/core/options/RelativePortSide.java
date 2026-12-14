@@ -16,8 +16,6 @@ package org.eclipse.elk.core.options;
 
 /** Port sides relative to the flow of a layout. */
 public enum RelativePortSide {
-    /** Use the absolute port side. */
-    UNDEFINED,
     /** In the direction of the flow. */
     FORWARD,
     /** Against the direction of the flow. */

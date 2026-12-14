@@ -16,6 +16,7 @@ package org.eclipse.elk.alg.layered.issues;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.eclipse.elk.alg.layered.options.DirectionCongruency;
@@ -47,6 +48,19 @@ public class RelativePortSideTest {
         PlainJavaInitialization.initializePlainJavaLayout();
     }
 
+    /**
+     * All four ports on a fixed-side source connect to one target. For a rightward layout the
+     * expected absolute sides are shown below. The test rotates the expectation through all four
+     * layout directions and checks the port side and flush position for each direction congruency.
+     *
+     * <pre>
+     *               LEFT (north)
+     *                     |
+     * BACKWARD (west) -- [source] -- FORWARD (east)       [target]
+     *                     |
+     *               RIGHT (south)
+     * </pre>
+     */
     @Test
     public void mapsEveryRelativeSideInBothCongruencies() {
         Direction[] directions = {Direction.RIGHT, Direction.LEFT, Direction.DOWN, Direction.UP};
@@ -78,13 +92,30 @@ public class RelativePortSideTest {
         }
     }
 
+    /**
+     * Reuses the same graph with two aspect ratios. The fixed FORWARD port follows the effective
+     * direction and overrides its initial WEST side. The absolute NORTH port keeps its side.
+     * On the first layout the free source port follows its outgoing edge to the east even though
+     * its relative side is set to BACKWARD.
+     *
+     * <pre>
+     * Aspect ratio 2.0                 Aspect ratio 0.5
+     *          NORTH                      [free source]
+     *            |                              |
+     * [free] --> [fixed]--FORWARD                v
+     *                                     NORTH on [fixed]
+     *                                               |
+     *                                            FORWARD
+     * </pre>
+     */
     @Test
     public void resolvesEffectiveDirectionOnEachLayout() {
         ElkNode graph = graph(Direction.UNDEFINED);
         ElkNode node = node(graph, PortConstraints.FIXED_SIDE);
         ElkPort relative = port(node, RelativePortSide.FORWARD);
         relative.setProperty(LayeredOptions.PORT_SIDE, PortSide.WEST);
-        ElkPort absolute = port(node, RelativePortSide.UNDEFINED);
+        ElkPort absolute = port(node, null);
+        assertNull(absolute.getProperty(LayeredOptions.PORT_SIDE_RELATIVE));
         absolute.setProperty(LayeredOptions.PORT_SIDE, PortSide.NORTH);
         ElkPort free = port(node(graph, PortConstraints.FREE), RelativePortSide.BACKWARD);
         ElkGraphUtil.createSimpleEdge(free, node);
@@ -102,6 +133,17 @@ public class RelativePortSideTest {
         assertEquals(RelativePortSide.FORWARD, relative.getProperty(LayeredOptions.PORT_SIDE_RELATIVE));
     }
 
+    /**
+     * In a downward layout, both LEFT ports resolve to EAST. Their explicit indices put the port
+     * created second above the port created first.
+     *
+     * <pre>
+     * Flow v       +-------+
+     *              |       +-- first  (index 0)
+     *              |       +-- second (index 1)
+     *              +-------+
+     * </pre>
+     */
     @Test
     public void preservesFixedOrderOnResolvedSide() {
         ElkNode graph = graph(Direction.DOWN);
@@ -116,6 +158,10 @@ public class RelativePortSideTest {
         assertTrue(first.getY() < second.getY());
     }
 
+    /**
+     * Lays out a parentless root with boundary ports twice. The flush port stays flush as the
+     * direction changes and the other port keeps its explicit offset.
+     */
     @Test
     public void laysOutBoundaryPortsAgainWithoutDerivingAnOffsetFromTheOldSide() {
         ElkNode graph = graph(Direction.RIGHT);
@@ -215,7 +261,9 @@ public class RelativePortSideTest {
     private static ElkPort port(final ElkNode node, final RelativePortSide side) {
         ElkPort port = ElkGraphUtil.createPort(node);
         port.setDimensions(4, 4);
-        port.setProperty(LayeredOptions.PORT_SIDE_RELATIVE, side);
+        if (side != null) {
+            port.setProperty(LayeredOptions.PORT_SIDE_RELATIVE, side);
+        }
         return port;
     }
 
@@ -226,11 +274,11 @@ public class RelativePortSideTest {
     private static void assertSide(final ElkPort port, final PortSide side, final double offset) {
         assertEquals(side, port.getProperty(LayeredOptions.PORT_SIDE));
         double actual = switch (side) {
-        case NORTH -> -port.getY() - port.getHeight();
-        case EAST -> port.getX() - port.getParent().getWidth();
-        case SOUTH -> port.getY() - port.getParent().getHeight();
-        case WEST -> -port.getX() - port.getWidth();
-        default -> throw new AssertionError(side);
+            case NORTH -> -port.getY() - port.getHeight();
+            case EAST -> port.getX() - port.getParent().getWidth();
+            case SOUTH -> port.getY() - port.getParent().getHeight();
+            case WEST -> -port.getX() - port.getWidth();
+            default -> throw new AssertionError(side);
         };
         assertEquals(side.toString(), offset, actual, EPSILON);
     }

@@ -147,6 +147,14 @@ class ElkGraphImporter {
         return topLevelGraph;
     }
     
+    /**
+     * Finds the graph whose layout direction controls the boundary ports of a compound node.
+     * Starting at the compound's parent, included Layered graphs share one direction until a
+     * separate layout or a change of algorithm starts a new layout.
+     *
+     * @param node the compound node, which must have a parent
+     * @return the enclosing graph that supplies the layout direction
+     */
     private static ElkNode enclosingLayoutGraph(final ElkNode node) {
         ElkNode graph = node.getParent();
         ElkNode ancestor = graph.getParent();
@@ -166,13 +174,17 @@ class ElkGraphImporter {
 
     private static RelativePortSide getFixedRelativeSide(final ElkPort port, final PortConstraints constraints) {
         return constraints.isSideFixed() ? port.getProperty(LayeredOptions.PORT_SIDE_RELATIVE)
-                : RelativePortSide.UNDEFINED;
+                : null;
     }
 
     private static PortSide resolvePortSide(final ElkPort port, final Direction direction,
             final PortConstraints constraints) {
+        RelativePortSide relative = getFixedRelativeSide(port, constraints);
+        if (relative == null) {
+            return port.getProperty(LayeredOptions.PORT_SIDE);
+        }
         PortSide forward = PortSide.fromDirection(direction);
-        switch (getFixedRelativeSide(port, constraints)) {
+        switch (relative) {
         case FORWARD:
             return forward;
         case BACKWARD:
@@ -181,9 +193,8 @@ class ElkGraphImporter {
             return forward.left();
         case RIGHT:
             return forward.right();
-        case UNDEFINED:
         default:
-            return port.getProperty(LayeredOptions.PORT_SIDE);
+            throw new AssertionError(relative);
         }
     }
 
@@ -836,7 +847,7 @@ class ElkGraphImporter {
         
         // For a relative side, coordinates may come from a different side on an earlier run.
         // Use the default (zero) when the caller supplied no offset.
-        if (getFixedRelativeSide(elkport, portConstraints) == RelativePortSide.UNDEFINED
+        if (getFixedRelativeSide(elkport, portConstraints) == null
                 && !elkport.getAllProperties().containsKey(LayeredOptions.PORT_BORDER_OFFSET)) {
             double portOffset;
             // if port coordinates are (0,0), we default to port offset 0 to make the common case frustration-free
@@ -902,7 +913,8 @@ class ElkGraphImporter {
             }
         }
         
-        // Use the outer graph's label spacing when the boundary belongs to a compound node.
+        // A compound's boundary ports use the enclosing graph's label spacing.
+        // A root graph can also have boundary ports. It supplies its own spacing because it has no parent.
         ElkNode spacingGraph = elkgraph.getParent() == null ? elkgraph : elkgraph.getParent();
         dummy.setProperty(LayeredOptions.SPACING_LABEL_PORT_HORIZONTAL,
                 spacingGraph.getProperty(LayeredOptions.SPACING_LABEL_PORT_HORIZONTAL));
