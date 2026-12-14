@@ -21,7 +21,6 @@ import org.eclipse.elk.core.math.ElkPadding
 import org.eclipse.elk.core.options.Direction
 import org.eclipse.elk.core.options.EdgeRouting
 import org.eclipse.elk.core.options.HierarchyHandling
-import org.eclipse.elk.core.options.PortAlignment
 import org.eclipse.elk.core.util.ExclusiveBounds
 import org.eclipse.elk.core.options.TopdownNodeTypes
 
@@ -141,7 +140,7 @@ algorithm layered(LayeredLayoutProvider) {
     supports org.eclipse.elk.portLabels.placement
     supports org.eclipse.elk.portLabels.nextToPortIfPossible
     supports org.eclipse.elk.portLabels.treatAsGroup
-    supports org.eclipse.elk.portAlignment.^default = PortAlignment.JUSTIFIED
+    supports org.eclipse.elk.portAlignment.^default
     supports org.eclipse.elk.portAlignment.north
     supports org.eclipse.elk.portAlignment.south
     supports org.eclipse.elk.portAlignment.west
