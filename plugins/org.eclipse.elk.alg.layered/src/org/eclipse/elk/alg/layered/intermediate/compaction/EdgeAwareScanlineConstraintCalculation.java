@@ -100,7 +100,10 @@ public class EdgeAwareScanlineConstraintCalculation extends ScanlineConstraintCa
                 }
                 
                 return Double.POSITIVE_INFINITY;
-            }).min().orElseGet(() -> 0.0);
+            })
+            // leave the ignored nodes out, so that a graph of only such nodes gets the spacing 0, not infinity
+            .filter(spacing -> spacing != Double.POSITIVE_INFINITY)
+            .min().orElseGet(() -> 0.0);
 
         compactor.cGraph.cNodes.stream()
             .filter(n -> n.origin instanceof LNode)
@@ -178,7 +181,10 @@ public class EdgeAwareScanlineConstraintCalculation extends ScanlineConstraintCa
                 }
                 
                 return Double.POSITIVE_INFINITY;
-            }).min().orElseGet(() -> 0.0);
+            })
+            // leave the ignored nodes out, so that a graph of only such nodes gets the spacing 0, not infinity
+            .filter(spacing -> spacing != Double.POSITIVE_INFINITY)
+            .min().orElseGet(() -> 0.0);
 
         
         compactor.cGraph.cGroups.stream()
