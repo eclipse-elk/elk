@@ -153,13 +153,14 @@ public final class OneDimensionalComponentsCompaction<N, E> {
         // in #compact() first, though
         compactor.setLockingStrategy((pair) -> pair.getFirst().cGroup.outDegree != 0);
         
+        // Track the real component hulls for spacing checks. The axis passes also add temporary hitboxes.
         List<CNode> hulls = Lists.newArrayList(compactionGraph.cNodes);
 
         // now execute compaction until no improvement is made or we hit the maximum number of iterations
         int run = 0;
         double delta;
         do {
-            delta = compact(hulls);
+            delta = compactBothAxes(hulls);
             run++;
         } while ((run < 2 || delta > EPSILON) && run < MAX_ITERATION);
 
@@ -168,7 +169,7 @@ public final class OneDimensionalComponentsCompaction<N, E> {
                     pair.getFirst().lock.get(pair.getSecond())
                 || (pair.getFirst().cGroup.outDegree != 0 
                     && pair.getFirst().lock.get(pair.getSecond())));
-        compact(hulls);
+        compactBothAxes(hulls);
         
         // finish it!
         // make sure that the external edge representations have been removed from the 
@@ -180,10 +181,11 @@ public final class OneDimensionalComponentsCompaction<N, E> {
     }
 
     /**
-     * Internal compaction method, performs 3 compactions into each direction (horizontal first,
-     * then vertical). The first compaction is unconstrained, the latter two consider the node locks.
+     * Runs one horizontal and one vertical compaction, then returns the total absolute movement. After each axis,
+     * removes its temporary hitboxes and shifts the excluded extensions and placeholders into position for the
+     * next axis. At the end, invalidates the constraints so the next iteration starts from the new geometry.
      */
-    private double compact(final List<CNode> hulls) {
+    private double compactBothAxes(final List<CNode> hulls) {
         
         double delta = 0;
         
@@ -253,9 +255,11 @@ public final class OneDimensionalComponentsCompaction<N, E> {
     }
     
     /**
-     * Tries a sequence of compaction passes along one axis. The scanline only imposes spacing
-     * constraints between hitboxes whose perpendicular projections overlap. Keep the previous
-     * positions if the proposed move puts any component hulls too close together.
+     * Compacts toward the origin, then away from it and back with locking enabled. The scanline constrains pairs
+     * whose perpendicular projections overlap. Check the real hulls afterwards to catch spacing violations between
+     * diagonally adjacent hulls as well. If a pass produces non-finite positions or the proposed result loses
+     * spacing, restore the axis's initial positions and discard its movement. Return in the original coordinate
+     * system so the caller can remove this axis's temporary hitboxes and position the next axis's hitboxes.
      */
     private void compactAxis(final Direction direction, final List<CNode> hulls) {
         // Temporary hitboxes were added before this call, so recalculate the constraints.

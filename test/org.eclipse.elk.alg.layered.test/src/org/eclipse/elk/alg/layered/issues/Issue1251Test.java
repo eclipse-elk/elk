@@ -43,26 +43,31 @@ public class Issue1251Test {
 
     @Test
     public void preservesSpacingBetweenIsolatedNodes() {
+        // [A]    [B]    [C]
         int[][] dimensions = {{10, 10}, {20, 50}, {30, 50}};
         assertComponentSpacing(layout(dimensions, 1, true), 1);
     }
 
     @Test
     public void preservesSpacingBetweenComponentsWithEdges() {
-        int[][] dimensions = {{67, 97}, {76, 34}, {56, 66}, {82, 83}};
+        // [A] --> [B]    [C] --> [D]
+        int[][] dimensions = {{70, 100}, {80, 30}, {60, 70}, {80, 80}};
         assertComponentSpacing(layout(dimensions, 2, true), 2);
     }
 
     @Test
     public void keepsCoordinatesFiniteForMultiRectangleHulls() {
-        // Inflating the constraint scanline by the spacing creates a cycle on this graph.
+        // [A] --> [B]
+        // [C] --> [D]
+        // Keep the dimensions of the reproducer. Inflating these hulls for the constraint scanline creates a cycle.
         int[][] dimensions = {{83, 1}, {84, 28}, {35, 4}, {72, 58}};
         assertComponentSpacing(layout(dimensions, 2, true), 2);
     }
 
     @Test
     public void stillCompactsWhenSpacingIsPreserved() {
-        int[][] dimensions = {{7, 41}, {35, 12}, {24, 18}, {36, 80}};
+        // [A]    [B]    [C]    [D]
+        int[][] dimensions = {{10, 40}, {40, 10}, {20, 20}, {40, 80}};
         ElkNode initial = layout(dimensions, 1, false);
         ElkNode compacted = layout(dimensions, 1, true);
         assertComponentSpacing(compacted, 1);
@@ -89,6 +94,11 @@ public class Issue1251Test {
         return root;
     }
 
+    /**
+     * Checks every pair of nodes in different components. Each component occupies a consecutive block in the child
+     * list. For example, with components {@code A -> B} and {@code C -> D}, we compare C and D with both A and B.
+     * Each pair needs a gap of at least {@link #SPACING} along either the horizontal or vertical axis.
+     */
     private void assertComponentSpacing(final ElkNode root, final int nodesPerComponent) {
         assertTrue(Double.isFinite(root.getWidth()) && Double.isFinite(root.getHeight()));
         List<ElkNode> nodes = root.getChildren();
