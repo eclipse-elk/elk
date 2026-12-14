@@ -30,6 +30,8 @@ import org.eclipse.elk.alg.mrtree.options.InternalProperties;
 import org.eclipse.elk.alg.mrtree.options.MrTreeOptions;
 import org.eclipse.elk.core.alg.ILayoutPhase;
 import org.eclipse.elk.core.alg.LayoutProcessorConfiguration;
+import org.eclipse.elk.core.math.ElkMath;
+import org.eclipse.elk.core.math.ElkRectangle;
 import org.eclipse.elk.core.math.KVector;
 import org.eclipse.elk.core.math.KVectorChain;
 import org.eclipse.elk.core.options.Direction;
@@ -475,124 +477,219 @@ public class EdgeRouter implements ILayoutPhase<TreeLayoutPhases, TGraph> {
             int num = ins.size();
             for (int i = 0; i < num; i++) {
                 double interpolation = num == 1 ? oneHalf : (1 + i) / (double) (num + 1);
-                if (d == Direction.LEFT) {
-                    double levelStartCoord = n.getProperty(InternalProperties.LEVELMAX);
-                    // Only add level bendPoint if the distance is great enough
-                    if (n.getPosition().x + n.getSize().x + edgeEndTexturePadding < levelStartCoord) {
-                        ins.get(i).getBendPoints().add(levelStartCoord + nodeBendpointPadding, 
+                if (!routeEdgeBetweenAdjacentLevels(tGraph, ins.get(i), n, d, interpolation,
+                        edgeEndTexturePadding, nodeBendpointPadding)) {
+                    if (d == Direction.LEFT) {
+                        double levelStartCoord = n.getProperty(InternalProperties.LEVELMAX);
+                        // Only add level bendPoint if the distance is great enough
+                        if (n.getPosition().x + n.getSize().x + edgeEndTexturePadding < levelStartCoord) {
+                            ins.get(i).getBendPoints().add(levelStartCoord + nodeBendpointPadding, 
+                                    n.getPosition().y + n.getSize().y * interpolation);
+                        // If the angle of the end piece is too steep, add another bendpoint
+                        } else if (ins.get(i).getBendPoints().size() > 0) {
+                            double lastX = ins.get(i).getBendPoints().getLast().x;
+                            double nextX = n.getPosition().x + n.getSize().x / 2;
+                            double lastY = ins.get(i).getBendPoints().getLast().y;
+                            double nextY = n.getPosition().y + n.getSize().y / 2;
+                            if (edgeEndTexturePadding > 0 && Math.abs(lastY - nextY) / (Math.abs(lastX - nextX) 
+                                    / steepEndEdgeSampleHeight) > steepEndEdgeTheresholdDistance) {
+                                if (nextY > lastY) { 
+                                    // Place it to the left
+                                    ins.get(i).getBendPoints().add(
+                                            n.getPosition().x + n.getSize().x + edgeEndTexturePadding / steepEndEdgeRatio, 
+                                            n.getPosition().y + n.getSize().y * interpolation - edgeEndTexturePadding / 2);
+                                } else {
+                                    // Place it to the right
+                                    ins.get(i).getBendPoints().add(
+                                            n.getPosition().x + n.getSize().x + edgeEndTexturePadding / steepEndEdgeRatio, 
+                                            n.getPosition().y + n.getSize().y * interpolation + edgeEndTexturePadding / 2);
+                                }
+                            }
+                        }
+                        ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x, 
                                 n.getPosition().y + n.getSize().y * interpolation);
-                    // If the angle of the end piece is too steep, add another bendpoint
-                    } else if (ins.get(i).getBendPoints().size() > 0) {
-                        double lastX = ins.get(i).getBendPoints().getLast().x;
-                        double nextX = n.getPosition().x + n.getSize().x / 2;
-                        double lastY = ins.get(i).getBendPoints().getLast().y;
-                        double nextY = n.getPosition().y + n.getSize().y / 2;
-                        if (edgeEndTexturePadding > 0 && Math.abs(lastY - nextY) / (Math.abs(lastX - nextX) 
-                                / steepEndEdgeSampleHeight) > steepEndEdgeTheresholdDistance) {
-                            if (nextY > lastY) { 
-                                // Place it to the left
-                                ins.get(i).getBendPoints().add(
-                                        n.getPosition().x + n.getSize().x + edgeEndTexturePadding / steepEndEdgeRatio, 
-                                        n.getPosition().y + n.getSize().y * interpolation - edgeEndTexturePadding / 2);
-                            } else {
-                                // Place it to the right
-                                ins.get(i).getBendPoints().add(
-                                        n.getPosition().x + n.getSize().x + edgeEndTexturePadding / steepEndEdgeRatio, 
-                                        n.getPosition().y + n.getSize().y * interpolation + edgeEndTexturePadding / 2);
+                    } else if (d == Direction.RIGHT) {
+                        double levelStartCoord = n.getProperty(InternalProperties.LEVELMIN);
+                        // Only add level bendPoint if the distance is great enough
+                        if (n.getPosition().x - edgeEndTexturePadding > levelStartCoord) {
+                            ins.get(i).getBendPoints().add(levelStartCoord - nodeBendpointPadding, 
+                                    n.getPosition().y + n.getSize().y * interpolation);
+                        // If the angle of the end piece is too steep, add another bendpoint
+                        } else if (ins.get(i).getBendPoints().size() > 0) {
+                            double lastX = ins.get(i).getBendPoints().getLast().x;
+                            double nextX = n.getPosition().x + n.getSize().x / 2;
+                            double lastY = ins.get(i).getBendPoints().getLast().y;
+                            double nextY = n.getPosition().y + n.getSize().y / 2;
+                            if (edgeEndTexturePadding > 0 && Math.abs(lastY - nextY) / (Math.abs(lastX - nextX) 
+                                    / steepEndEdgeSampleHeight) > steepEndEdgeTheresholdDistance) {
+                                if (nextY > lastY) {
+                                    ins.get(i).getBendPoints().add(
+                                            n.getPosition().x - edgeEndTexturePadding / steepEndEdgeRatio, 
+                                            n.getPosition().y + n.getSize().y * interpolation - edgeEndTexturePadding / 2);
+                                } else {
+                                    ins.get(i).getBendPoints().add(
+                                            n.getPosition().x - edgeEndTexturePadding / steepEndEdgeRatio, 
+                                            n.getPosition().y + n.getSize().y * interpolation + edgeEndTexturePadding / 2);
+                                }
                             }
                         }
-                    }
-                    ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x, 
-                            n.getPosition().y + n.getSize().y * interpolation);
-                } else if (d == Direction.RIGHT) {
-                    double levelStartCoord = n.getProperty(InternalProperties.LEVELMIN);
-                    // Only add level bendPoint if the distance is great enough
-                    if (n.getPosition().x - edgeEndTexturePadding > levelStartCoord) {
-                        ins.get(i).getBendPoints().add(levelStartCoord - nodeBendpointPadding, 
+                        ins.get(i).getBendPoints().add(n.getPosition().x, 
                                 n.getPosition().y + n.getSize().y * interpolation);
-                    // If the angle of the end piece is too steep, add another bendpoint
-                    } else if (ins.get(i).getBendPoints().size() > 0) {
-                        double lastX = ins.get(i).getBendPoints().getLast().x;
-                        double nextX = n.getPosition().x + n.getSize().x / 2;
-                        double lastY = ins.get(i).getBendPoints().getLast().y;
-                        double nextY = n.getPosition().y + n.getSize().y / 2;
-                        if (edgeEndTexturePadding > 0 && Math.abs(lastY - nextY) / (Math.abs(lastX - nextX) 
-                                / steepEndEdgeSampleHeight) > steepEndEdgeTheresholdDistance) {
-                            if (nextY > lastY) {
-                                ins.get(i).getBendPoints().add(
-                                        n.getPosition().x - edgeEndTexturePadding / steepEndEdgeRatio, 
-                                        n.getPosition().y + n.getSize().y * interpolation - edgeEndTexturePadding / 2);
-                            } else {
-                                ins.get(i).getBendPoints().add(
-                                        n.getPosition().x - edgeEndTexturePadding / steepEndEdgeRatio, 
-                                        n.getPosition().y + n.getSize().y * interpolation + edgeEndTexturePadding / 2);
+                    } else if (d == Direction.UP) {
+                        double levelStartCoord = n.getProperty(InternalProperties.LEVELMAX);
+                        // Only add level bendPoint if the distance is great enough
+                        if (n.getPosition().y + n.getSize().y + edgeEndTexturePadding < levelStartCoord) {
+                            ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x * interpolation, 
+                                    levelStartCoord + nodeBendpointPadding);
+                        // If the angle of the end piece is too steep, add another bendpoint
+                        } else if (ins.get(i).getBendPoints().size() > 0) {
+                            double lastX = ins.get(i).getBendPoints().getLast().x;
+                            double nextX = n.getPosition().x + n.getSize().x / 2;
+                            double lastY = ins.get(i).getBendPoints().getLast().y;
+                            double nextY = n.getPosition().y + n.getSize().y / 2;
+                            if (edgeEndTexturePadding > 0 && Math.abs(lastX - nextX) / (Math.abs(lastY - nextY) 
+                                    / steepEndEdgeSampleHeight) > steepEndEdgeTheresholdDistance) {
+                                if (nextX > lastX) {
+                                    ins.get(i).getBendPoints().add(
+                                            n.getPosition().x + n.getSize().x * interpolation - edgeEndTexturePadding / 2, 
+                                            n.getPosition().y + edgeEndTexturePadding / steepEndEdgeRatio + n.getSize().y);
+                                } else {
+                                    ins.get(i).getBendPoints().add(
+                                            n.getPosition().x + n.getSize().x * interpolation + edgeEndTexturePadding / 2, 
+                                            n.getPosition().y + edgeEndTexturePadding / steepEndEdgeRatio + n.getSize().y);
+                                }
                             }
                         }
-                    }
-                    ins.get(i).getBendPoints().add(n.getPosition().x, 
-                            n.getPosition().y + n.getSize().y * interpolation);
-                } else if (d == Direction.UP) {
-                    double levelStartCoord = n.getProperty(InternalProperties.LEVELMAX);
-                    // Only add level bendPoint if the distance is great enough
-                    if (n.getPosition().y + n.getSize().y + edgeEndTexturePadding < levelStartCoord) {
                         ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x * interpolation, 
-                                levelStartCoord + nodeBendpointPadding);
-                    // If the angle of the end piece is too steep, add another bendpoint
-                    } else if (ins.get(i).getBendPoints().size() > 0) {
-                        double lastX = ins.get(i).getBendPoints().getLast().x;
-                        double nextX = n.getPosition().x + n.getSize().x / 2;
-                        double lastY = ins.get(i).getBendPoints().getLast().y;
-                        double nextY = n.getPosition().y + n.getSize().y / 2;
-                        if (edgeEndTexturePadding > 0 && Math.abs(lastX - nextX) / (Math.abs(lastY - nextY) 
-                                / steepEndEdgeSampleHeight) > steepEndEdgeTheresholdDistance) {
-                            if (nextX > lastX) {
-                                ins.get(i).getBendPoints().add(
-                                        n.getPosition().x + n.getSize().x * interpolation - edgeEndTexturePadding / 2, 
-                                        n.getPosition().y + edgeEndTexturePadding / steepEndEdgeRatio + n.getSize().y);
-                            } else {
-                                ins.get(i).getBendPoints().add(
-                                        n.getPosition().x + n.getSize().x * interpolation + edgeEndTexturePadding / 2, 
-                                        n.getPosition().y + edgeEndTexturePadding / steepEndEdgeRatio + n.getSize().y);
+                                n.getPosition().y + n.getSize().y);
+                    } else {
+                        double levelStartCoord = n.getProperty(InternalProperties.LEVELMIN);
+                        // For cycle inducing edges add the end piece
+                        if (TreeUtil.isCycleInducing(ins.get(i), tGraph)) {
+                            ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x * interpolation, 
+                                    ins.get(i).getBendPoints().getLast().y);
+                        // Only add level bendPoint if the distance is great enough
+                        } else if (n.getPosition().y - edgeEndTexturePadding > levelStartCoord) {
+                            ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x * interpolation, 
+                                    levelStartCoord - nodeBendpointPadding);
+                        // If the angle of the end piece is too steep, add another bend point
+                        } else if (ins.get(i).getBendPoints().size() > 0) {
+                            double lastX = ins.get(i).getBendPoints().getLast().x;
+                            double nextX = n.getPosition().x + n.getSize().x / 2;
+                            double lastY = ins.get(i).getBendPoints().getLast().y;
+                            double nextY = n.getPosition().y + n.getSize().y / 2;
+                            if (edgeEndTexturePadding > 0 && Math.abs(lastX - nextX) / (Math.abs(lastY - nextY) 
+                                    / steepEndEdgeSampleHeight) > steepEndEdgeTheresholdDistance) {
+                                if (nextX > lastX) {
+                                    ins.get(i).getBendPoints().add(
+                                            n.getPosition().x + n.getSize().x * interpolation - edgeEndTexturePadding / 2, 
+                                            n.getPosition().y - edgeEndTexturePadding / steepEndEdgeRatio);
+                                } else {
+                                    ins.get(i).getBendPoints().add(
+                                            n.getPosition().x + n.getSize().x * interpolation + edgeEndTexturePadding / 2, 
+                                            n.getPosition().y - edgeEndTexturePadding / steepEndEdgeRatio);
+                                }
                             }
                         }
-                    }
-                    ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x * interpolation, 
-                            n.getPosition().y + n.getSize().y);
-                } else {
-                    double levelStartCoord = n.getProperty(InternalProperties.LEVELMIN);
-                    // For cycle inducing edges add the end piece
-                    if (TreeUtil.isCycleInducing(ins.get(i), tGraph)) {
+                        
                         ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x * interpolation, 
-                                ins.get(i).getBendPoints().getLast().y);
-                    // Only add level bendPoint if the distance is great enough
-                    } else if (n.getPosition().y - edgeEndTexturePadding > levelStartCoord) {
-                        ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x * interpolation, 
-                                levelStartCoord - nodeBendpointPadding);
-                    // If the angle of the end piece is too steep, add another bend point
-                    } else if (ins.get(i).getBendPoints().size() > 0) {
-                        double lastX = ins.get(i).getBendPoints().getLast().x;
-                        double nextX = n.getPosition().x + n.getSize().x / 2;
-                        double lastY = ins.get(i).getBendPoints().getLast().y;
-                        double nextY = n.getPosition().y + n.getSize().y / 2;
-                        if (edgeEndTexturePadding > 0 && Math.abs(lastX - nextX) / (Math.abs(lastY - nextY) 
-                                / steepEndEdgeSampleHeight) > steepEndEdgeTheresholdDistance) {
-                            if (nextX > lastX) {
-                                ins.get(i).getBendPoints().add(
-                                        n.getPosition().x + n.getSize().x * interpolation - edgeEndTexturePadding / 2, 
-                                        n.getPosition().y - edgeEndTexturePadding / steepEndEdgeRatio);
-                            } else {
-                                ins.get(i).getBendPoints().add(
-                                        n.getPosition().x + n.getSize().x * interpolation + edgeEndTexturePadding / 2, 
-                                        n.getPosition().y - edgeEndTexturePadding / steepEndEdgeRatio);
-                            }
-                        }
+                                n.getPosition().y);
                     }
-                    
-                    ins.get(i).getBendPoints().add(n.getPosition().x + n.getSize().x * interpolation, 
-                            n.getPosition().y);
                 }
             }
         }
+    }
+
+    /**
+     * Adds an approach parallel to the layout direction without changing node placement.
+     * Special edges keep their existing routing. Shorten the requested approach when there
+     * is insufficient space after the previous bend, rather than routing back into the source layer.
+     *
+     * @return whether the edge end was routed
+     */
+    private boolean routeEdgeBetweenAdjacentLevels(final TGraph graph, final TEdge edge, final TNode target,
+            final Direction direction, final double interpolation, final double requestedLength,
+            final double nodeBendpointPadding) {
+        KVectorChain bends = edge.getBendPoints();
+        int sourceLevel = edge.getSource().getProperty(MrTreeOptions.TREE_LEVEL);
+        int targetLevel = target.getProperty(MrTreeOptions.TREE_LEVEL);
+        if (requestedLength <= 0 || targetLevel != sourceLevel + 1 || bends.isEmpty()) {
+            return false;
+        }
+
+        KVector targetPoint = target.getPosition().clone();
+        KVector flow = new KVector();
+        switch (direction) {
+        case DOWN:
+            targetPoint.x += target.getSize().x * interpolation;
+            flow.y = 1;
+            break;
+        case UP:
+            targetPoint.x += target.getSize().x * interpolation;
+            targetPoint.y += target.getSize().y;
+            flow.y = -1;
+            break;
+        case RIGHT:
+            targetPoint.y += target.getSize().y * interpolation;
+            flow.x = 1;
+            break;
+        case LEFT:
+            targetPoint.x += target.getSize().x;
+            targetPoint.y += target.getSize().y * interpolation;
+            flow.x = -1;
+            break;
+        default:
+            return false;
+        }
+
+        KVector previousBend = bends.getLast();
+        double availableDistance = (targetPoint.x - previousBend.x) * flow.x
+                + (targetPoint.y - previousBend.y) * flow.y;
+        if (availableDistance <= 0) {
+            return false;
+        }
+
+        double approachLength = Math.min(requestedLength, availableDistance);
+        double approachX = targetPoint.x - flow.x * approachLength;
+        double approachY = targetPoint.y - flow.y * approachLength;
+        double levelStart = target.getProperty(direction == Direction.DOWN || direction == Direction.RIGHT
+                ? InternalProperties.LEVELMIN : InternalProperties.LEVELMAX);
+        double targetInset = direction.isHorizontal() ? (targetPoint.x - levelStart) * flow.x
+                : (targetPoint.y - levelStart) * flow.y;
+        double clearanceLength = Math.min(availableDistance, targetInset + nodeBendpointPadding);
+        if (clearanceLength > approachLength && approachCrossesNode(graph, edge,
+                previousBend, new KVector(approachX, approachY), nodeBendpointPadding)) {
+            // Keep the level clearance only when a direct approach would enter another node's margin.
+            KVector levelBend = new KVector(targetPoint.x - flow.x * clearanceLength,
+                    targetPoint.y - flow.y * clearanceLength);
+            if (!previousBend.equals(levelBend)) {
+                bends.add(levelBend);
+                previousBend = levelBend;
+            }
+        }
+        if (previousBend.x != approachX || previousBend.y != approachY) {
+            bends.add(approachX, approachY);
+        }
+        bends.add(targetPoint);
+        return true;
+    }
+
+    /** Check whether the direct approach would enter the clearance around another node. */
+    private boolean approachCrossesNode(final TGraph graph, final TEdge edge, final KVector start,
+            final KVector end, final double padding) {
+        for (TNode node : graph.getNodes()) {
+            if (node == edge.getSource() || node == edge.getTarget() || node.getLabel().equals("SUPER_ROOT")) {
+                continue;
+            }
+            ElkRectangle obstacle = new ElkRectangle(node.getPosition().x - padding,
+                    node.getPosition().y - padding, node.getSize().x + 2 * padding,
+                    node.getSize().y + 2 * padding);
+            if (ElkMath.intersects(obstacle, start, end)
+                    || ElkMath.contains(obstacle, start) || ElkMath.contains(obstacle, end)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
