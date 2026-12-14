@@ -561,6 +561,19 @@ public class CompactionTest {
         assertEquals(0, three.hitbox.y, EPSILON);
     }
     
+    /**
+     * Both left hitboxes have center x=5. The short hitbox leaves the scanline before the right hitbox enters.
+     * The tall hitbox must still be active so the scanline can link it to the right hitbox.
+     *
+     * <pre>
+     * y range    x=0                        x=30
+     *  0..5      [tall]
+     *  5..10     [tall, short]
+     * 10..12     [tall]
+     * 12..16     [tall] ------------------> [right]
+     * 16..20     [tall]
+     * </pre>
+     */
     @Test
     public void testEqualCentersKeepBothScanlineIntervals() {
         CGraph graph = new CGraph(EnumSet.allOf(Direction.class));
@@ -574,6 +587,16 @@ public class CompactionTest {
         assertTrue(tall.constraints.contains(right));
     }
 
+    /**
+     * The top row places group A to the left of group B. The bottom row constrains the same groups in reverse.
+     * A separate group can be processed even though the other two groups form a cycle.
+     *
+     * <pre>
+     * y=0    [A top]    --> [B top]
+     * y=50   [B bottom] --> [A bottom]
+     * y=80                               [independent]
+     * </pre>
+     */
     @Test
     public void testCyclicGroupConstraintsLeaveHitboxesUnchanged() {
         CGraph graph = new CGraph(EnumSet.allOf(Direction.class));
@@ -588,6 +611,7 @@ public class CompactionTest {
         OneDimensionalCompactor compactor = new OneDimensionalCompactor(graph).changeDirection(Direction.LEFT);
 
         assertThrows(CyclicConstraintsException.class, compactor::compact);
+        // Reject the whole compaction pass, including movement of the independently processed group.
         assertEquals(List.of(0.0, 50.0, 50.0, 0.0, 80.0),
                 graph.cNodes.stream().map(node -> node.hitbox.x).toList());
     }

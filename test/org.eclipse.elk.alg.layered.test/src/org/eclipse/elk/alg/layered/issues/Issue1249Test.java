@@ -70,16 +70,50 @@ public class Issue1249Test {
         PlainJavaInitialization.initializePlainJavaLayout();
     }
 
+    /**
+     * The fractional dimensions make two compaction hitboxes share a scanline center.
+     * Each row below is a disconnected component before layout.
+     *
+     * <pre>
+     * [a]
+     * [b] --> [c]
+     * [d]
+     * [e]
+     * </pre>
+     */
     @Test
     public void layoutsWithEqualScanlineCentersAreFiniteAndDisjoint() {
         assertFiniteAndDisjointLayout(EQUAL_CENTERS);
     }
 
+    /**
+     * These four components produce a cycle in the constraints for compaction.
+     * Each row below is a disconnected component before layout.
+     *
+     * <pre>
+     * [a] --> [b]
+     * [c]
+     * [d] --> [e] --> [f]
+     * [g] --> [h] --> [i]
+     * </pre>
+     */
     @Test
     public void fractionalComponentsWithCyclicConstraintsAreFiniteAndDisjoint() {
         assertFiniteAndDisjointLayout(CYCLIC_CONSTRAINTS);
     }
 
+    /**
+     * Compare the fallback on a constraint cycle to placement with compaction disabled.
+     * The staggered nodes constrain A to B's left at the top and B to A's left at the bottom.
+     * The external-port-only component E exercises cleanup of temporary geometry.
+     *
+     * <pre>
+     *         x=10        x=70
+     * y=10    [A top]     [B top]
+     * y=70    [B bottom]  [A bottom]
+     * y=100   E at x=-20
+     * </pre>
+     */
     @Test
     public void groupedPlacersPreserveOffsetsAndRemoveTemporaryGeometry() {
         for (ComponentOrderingStrategy order : List.of(ComponentOrderingStrategy.NONE,
@@ -136,6 +170,7 @@ public class Issue1249Test {
         processor.split(target);
         processor.combine(List.of(a, b, external), target);
 
+        // Only the original nodes and edges should remain after the fallback.
         assertEquals(5, target.getLayerlessNodes().size());
         assertTrue(externalPort.getOutgoingEdges().isEmpty());
         assertTrue(externalPort.getIncomingEdges().isEmpty());
@@ -148,6 +183,9 @@ public class Issue1249Test {
         return geometry;
     }
 
+    /**
+     * Creates a node in component-local coordinates so the placer's offset puts it at the given diagram position.
+     */
     private LNode placedNode(final LGraph graph, final double x, final double y) {
         LNode node = new LNode(graph);
         node.getPosition().set(x - graph.getOffset().x, y - graph.getOffset().y);

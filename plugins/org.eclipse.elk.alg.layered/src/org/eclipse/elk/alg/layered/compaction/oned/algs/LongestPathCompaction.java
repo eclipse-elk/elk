@@ -61,6 +61,7 @@ public class LongestPathCompaction implements ICompactionAlgorithm {
                 sinks.add(group);
             }
         }
+        // Each group in an acyclic constraint graph eventually becomes a sink and is visited.
         int processedGroups = 0;
         while (!sinks.isEmpty()) {
             
@@ -136,6 +137,7 @@ public class LongestPathCompaction implements ICompactionAlgorithm {
         // ------------------------------------------------------
         // #3 setting hitbox positions to new starting positions
         // ------------------------------------------------------
+        // Any group left when the sink queue empties is part of or depends on a cycle.
         if (processedGroups != compactor.cGraph.cGroups.size()) {
             throw new CyclicConstraintsException();
         }

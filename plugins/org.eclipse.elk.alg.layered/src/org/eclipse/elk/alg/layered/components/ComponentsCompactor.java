@@ -116,12 +116,15 @@ public class ComponentsCompactor {
                     !c.getExternalExtensionSides().isEmpty();
         }
         
+        // The compactor holds the temporary geometry for this call and supplies offsets only on success.
         OneDimensionalComponentsCompaction<LNode, Set<LEdge>> compactor =
                 OneDimensionalComponentsCompaction.init(ccs, spacing);
         
         try {
             compactor.compact(new BasicProgressMonitor());
         } catch (CyclicConstraintsException e) {
+            // Different scanline intervals can require a pair of components to lie on opposite sides of each other.
+            // If that creates a cycle, remove the temporary nodes and edges and keep the placers' layout.
             for (LNode dummy : dummyNodes) {
                 LEdge edge = dummy.getPorts().get(0).getIncomingEdges().get(0);
                 edge.setSource(null);
@@ -209,14 +212,18 @@ public class ComponentsCompactor {
 
     
     /**
-     * Converts a {@link LGraph} into an component, i.e. a set of rectangles 
-     * describing the space occupied by the component and a set of external extensions.
+     * Converts an {@link LGraph} into a component described by occupied rectangles and external extensions.
+     *
+     * @param graph the component to transform
+     * @param dummyNodes collects temporary nodes for cleanup in {@link #compact(List, KVector, double)}
+     * @return the transformed component
      */
     private IComponent<LNode, Set<LEdge>> transformLGraph(final LGraph graph, final List<LNode> dummyNodes) {
         
         InternalComponent component = new InternalComponent(graph);
         
         if (!component.containsRegularNodes) {
+            // A component containing only external ports needs a temporary node to form its compaction hull.
             dummyNodes.add(createDummyNode(graph));
         }
         
