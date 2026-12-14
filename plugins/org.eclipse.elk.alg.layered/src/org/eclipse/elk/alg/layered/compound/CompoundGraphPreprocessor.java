@@ -756,12 +756,18 @@ public class CompoundGraphPreprocessor implements ILayoutProcessor<LGraph> {
             PortSide externalPortSide = PortSide.UNDEFINED;
             if (parentEndPort != null) {
                 externalPortSide = parentEndPort.getSide();
-            } else {
-                // We try to infer the port side from the port type if its node has its port constraints
-                // set to at least FIXED_SIDE; this may produce strange effects, so the safest thing is
-                // for people to set compound node port constraints to FREE
-                if (parentNode.getProperty(LayeredOptions.PORT_CONSTRAINTS).isSideFixed()) {
-                    externalPortSide = portType == PortType.INPUT ? PortSide.WEST : PortSide.EAST;
+            }
+
+            // We try to infer the port side from the port type if its node has its port constraints
+            // set to at least FIXED_SIDE; this may produce strange effects, so the safest thing is
+            // for people to set compound node port constraints to FREE
+            if (externalPortSide == PortSide.UNDEFINED
+                    && parentNode.getProperty(LayeredOptions.PORT_CONSTRAINTS).isSideFixed()) {
+                externalPortSide = portType == PortType.INPUT ? PortSide.WEST : PortSide.EAST;
+
+                // a parent's port without a side gets the dummy's side, so that both graphs place it there
+                if (parentEndPort != null) {
+                    parentEndPort.setSide(externalPortSide);
                 }
             }
             LNode dummyNode = createExternalPortDummy(
