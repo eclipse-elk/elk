@@ -35,6 +35,18 @@ import org.junit.Test;
 
 /**
  * Checks outside labels with the same right border on fixed-position ports.
+ *
+ * <pre>
+ * Horizontal label spans relative to the first label's left edge:
+ *
+ * offset:      0       20      40      60
+ * P1 label:    [-----------------------]
+ * P2 label:            [---------------]
+ * P3 label:                    [-------]
+ * </pre>
+ *
+ * The ports are placed on either the north or the south side. All three labels overlap along the horizontal axis,
+ * so the layout must separate them vertically.
  */
 public class Issue1250Test {
 

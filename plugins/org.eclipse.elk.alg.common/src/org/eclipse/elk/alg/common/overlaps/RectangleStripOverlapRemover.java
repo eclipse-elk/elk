@@ -278,7 +278,8 @@ public final class RectangleStripOverlapRemover {
                 if (intersectingRectangle.rectangle.x + intersectingRectangle.rectangle.width < scanlinePos) {
                     intersectingNodes.poll();
                 } else {
-                    // All remaining rectangles end at or after this one.
+                    // The queue head has the smallest right border. If the scanline has not passed it,
+                    // every other queued rectangle still intersects the scanline too.
                     break;
                 }
             }
