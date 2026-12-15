@@ -193,13 +193,18 @@ public class ScanlineConstraintCalculator implements IConstraintCalculationAlgor
 
         /**
          * Sorted set of intervals that allows to query for the left and right neighbor of an
-         * interval. Sorted by the x coordinate of a {@link CNode}'s hitbox.
+         * interval. Sorted by the horizontal center of each {@link CNode}'s hitbox, then by node ID.
          * 
          * Note: the methods to query for neighbor elements (e.g., {@link TreeSet#lower(Object)})
          * are not constant time.
          */
-        private TreeSet<CNode> intervals = Sets.newTreeSet((c1, c2) -> Double.compare(
-                c1.hitbox.x + (c1.hitbox.width / 2), c2.hitbox.x + (c2.hitbox.width / 2)));
+        private final TreeSet<CNode> intervals = Sets.newTreeSet((c1, c2) -> {
+            int byHorizontalCenter = Double.compare(
+                    c1.hitbox.x + c1.hitbox.width / 2, c2.hitbox.x + c2.hitbox.width / 2);
+            // Two vertically overlapping hitboxes spanning x = 0 to x = 10 both have center x = 5.
+            // The ID keeps the set from dropping one as a duplicate.
+            return byHorizontalCenter != 0 ? byHorizontalCenter : Integer.compare(c1.id, c2.id);
+        });
         /** Candidate array with possible constraints. */
         private CNode[] cand;
         
