@@ -54,11 +54,13 @@ public class RelativePortSideTest {
      * layout directions and checks the port side and flush position for each direction congruency.
      *
      * <pre>
-     *               LEFT (north)
-     *                     |
-     * BACKWARD (west) -- [source] -- FORWARD (east)       [target]
-     *                     |
-     *               RIGHT (south)
+     *                    LEFT (north)
+     *                        |
+     * BACKWARD (west) --- [source] --- FORWARD (east)
+     *                        |
+     *                    RIGHT (south)
+     *
+     * All four ports connect to [target].
      * </pre>
      */
     @Test
@@ -99,13 +101,15 @@ public class RelativePortSideTest {
      * its relative side is set to BACKWARD.
      *
      * <pre>
-     * Aspect ratio 2.0                 Aspect ratio 0.5
-     *          NORTH                      [free source]
-     *            |                              |
-     * [free] --> [fixed]--FORWARD                v
-     *                                     NORTH on [fixed]
-     *                                               |
-     *                                            FORWARD
+     * Aspect ratio 2.0 (RIGHT)            Aspect ratio 0.5 (DOWN)
+     *              NORTH                       [free]
+     *                |                            |
+     * [free] ----> [fixed]--FORWARD               v
+     *                                             o NORTH
+     *                                             |
+     *                                          [fixed]
+     *                                             |
+     *                                             o FORWARD
      * </pre>
      */
     @Test
@@ -139,8 +143,8 @@ public class RelativePortSideTest {
      *
      * <pre>
      * Flow v       +-------+
-     *              |       +-- first  (index 0)
-     *              |       +-- second (index 1)
+     *              |       o-- first  (index 0)
+     *              |       o-- second (index 1)
      *              +-------+
      * </pre>
      */
@@ -163,13 +167,14 @@ public class RelativePortSideTest {
      * direction changes and the other port keeps its explicit offset.
      *
      * <pre>
-     * RIGHT                              DOWN
-     * +---------------------------+      +------o flush------+
-     * o flush --> [child] --> offset o     |      v            |
-     * +---------------------------+      |   [child]         |
-     *                                    |      v            |
-     *                                    +-------------------+
-     *                                           o offset
+     * RIGHT                               DOWN
+     * +--------------------+              +-------o-------+  flush
+     * o --> [child] ------>+--o offset    |       v       |
+     * +--------------------+              |    [child]    |
+     * flush                               |       v       |
+     *                                     +-------+-------+
+     *                                             |
+     *                                             o offset
      * </pre>
      */
     @Test
@@ -198,13 +203,13 @@ public class RelativePortSideTest {
      * Its BACKWARD port is NORTH, and both edges are routed through it.
      *
      * <pre>
-     *          [outside]
-     *              |
-     *              v
-     *     +--------o BACKWARD (NORTH)
-     *     |        v         |
-     *     |     [child]      | compound requests UP
-     *     +------------------+
+     *         [outside]
+     *             |
+     *             v
+     * +-----------o-----------+  BACKWARD (NORTH)
+     * |           v           |
+     * |        [child]        |  compound requests UP
+     * +-----------------------+
      * </pre>
      */
     @Test
@@ -229,9 +234,10 @@ public class RelativePortSideTest {
      * uses DOWN internally, while its FORWARD port is EAST with or without the outer edge.
      *
      * <pre>
-     * +--------------------+
-     * | [child] ---------->o FORWARD (EAST) --> [outside] (optional)
-     * +--------------------+
+     * +-------------------+
+     * | [child] --------->o --> [outside] (optional)
+     * +-------------------+
+     *                     FORWARD (EAST)
      * </pre>
      */
     @Test
@@ -250,11 +256,11 @@ public class RelativePortSideTest {
      *
      * <pre>
      * root RIGHT
-     * +--- enclosing requests DOWN ----------------+
-     * | +-- separate compound DOWN --+             |
-     * | | [child] ------------------->o --> [outside] |
-     * | +-----------------------------+             |
-     * +---------------------------------------------+
+     * +-- enclosing requests DOWN --------------------+
+     * | +-- separate compound DOWN --+                |
+     * | | [child] ------------------>o --> [outside]  |
+     * | +----------------------------+                |
+     * +-----------------------------------------------+
      * </pre>
      */
     @Test
