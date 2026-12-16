@@ -73,8 +73,8 @@ public class LayerSweepTypeDecider implements IInitializable {
             return false;
         }
 
-        int pathsToRandom = 0;
-        int pathsToHierarchical = 0;
+        long pathsToRandom = 0;
+        long pathsToHierarchical = 0;
 
         List<LNode> nsPortDummies = new ArrayList<>();
         for (LNode[] layer : graphData.currentNodeOrder()) {
@@ -157,9 +157,9 @@ public class LayerSweepTypeDecider implements IInitializable {
      * 
      */
     static class NodeInfo {
-        private int connectedEdges;
-        private int hierarchicalInfluence;
-        private int randomInfluence;
+        private long connectedEdges;
+        private long hierarchicalInfluence;
+        private long randomInfluence;
 
         public void transfer(final NodeInfo nodeInfo) {
             hierarchicalInfluence += nodeInfo.hierarchicalInfluence;

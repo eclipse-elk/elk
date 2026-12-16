@@ -14,6 +14,7 @@
  *******************************************************************************/
 package org.eclipse.elk.alg.layered.p3order;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
@@ -163,5 +164,70 @@ public class LayerSweepTypeDeciderTest extends TestGraphCreator {
         assertTrue(gd.dontSweepInto());
     }
 
+    /**
+     * A deep nested graph in which every node is connected to every node of the next layer. The number of paths
+     * through it grows exponentially with the number of layers and exceeds the range of an int. There are more paths
+     * from the external ports than from the source node r, so the decision must stay hierarchical.
+     * 
+     * <pre>
+     *   _______________________
+     *   |   r                 |
+     *   |    \                |
+     * *=+=*--6 x 6 x ... x 6--*=+=*
+     *   |_____________________|
+     * </pre>
+     */
+    @Test
+    public void manyPaths_DoNotOverflowIntoBottomUp() throws Exception {
+        final int layerCount = 12;
+        final int nodesPerLayer = 6;
+
+        LNode leftNode = addNodeToLayer(makeLayer());
+        LNode middleNode = addNodeToLayer(makeLayer());
+        LNode rightNode = addNodeToLayer(makeLayer());
+        LPort[] middlePortsLeft = addPortsOnSide(2, middleNode, PortSide.WEST);
+        LPort[] middlePortsRight = addPortsOnSide(2, middleNode, PortSide.EAST);
+        for (int i = 0; i < 2; i++) {
+            eastWestEdgeFromTo(leftNode, middlePortsLeft[i]);
+            eastWestEdgeFromTo(middlePortsRight[i], rightNode);
+        }
+
+        LGraph innerGraph = nestedGraph(middleNode);
+        Layer[] layers = makeLayers(layerCount + 2, innerGraph);
+        LNode[] leftDummies = addExternalPortDummiesToLayer(layers[0], middlePortsLeft);
+        LNode randomSource = addNodeToLayer(layers[0]);
+        LNode[][] innerNodes = new LNode[layerCount][];
+        for (int l = 0; l < layerCount; l++) {
+            innerNodes[l] = addNodesToLayer(nodesPerLayer, layers[l + 1]);
+        }
+        LNode[] rightDummies = addExternalPortDummiesToLayer(layers[layerCount + 1], middlePortsRight);
+
+        for (LNode first : innerNodes[0]) {
+            eastWestEdgeFromTo(leftDummies[0], first);
+            eastWestEdgeFromTo(leftDummies[1], first);
+            eastWestEdgeFromTo(randomSource, first);
+        }
+        for (int l = 0; l + 1 < layerCount; l++) {
+            for (LNode left : innerNodes[l]) {
+                for (LNode right : innerNodes[l + 1]) {
+                    eastWestEdgeFromTo(left, right);
+                }
+            }
+        }
+        for (LNode last : innerNodes[layerCount - 1]) {
+            eastWestEdgeFromTo(last, rightDummies[0]);
+            eastWestEdgeFromTo(last, rightDummies[1]);
+        }
+
+        graph.id = 0;
+        innerGraph.id = 1;
+
+        setOnAllGraphs(LayeredOptions.CROSSING_MINIMIZATION_HIERARCHICAL_SWEEPINESS, 0.1, graph);
+        GraphInfoHolder gd = new GraphInfoHolder(innerGraph, CrossMinType.BARYCENTER,
+                Arrays.asList(new GraphInfoHolder(graph, CrossMinType.BARYCENTER, null)));
+        LayerSweepTypeDecider td = new LayerSweepTypeDecider(gd);
+        IInitializable.init(Arrays.asList(td), innerGraph.toNodeArray());
+        assertFalse(td.useBottomUp());
+    }
 
 }
