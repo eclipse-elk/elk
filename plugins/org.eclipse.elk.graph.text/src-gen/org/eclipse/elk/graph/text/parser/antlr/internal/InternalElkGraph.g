@@ -1971,9 +1971,29 @@ ruleProperty returns [EObject current=null]
 				)
 			)
 			    |
-			otherlv_6='null'
+			(
+				(
+					{
+						newCompositeNode(grammarAccess.getPropertyAccess().getValueListValueParserRuleCall_2_4_0());
+					}
+					lv_value_6_0=ruleListValue
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getPropertyRule());
+						}
+						set(
+							$current,
+							"value",
+							lv_value_6_0,
+							"org.eclipse.elk.graph.text.ElkGraph.ListValue");
+						afterParserOrEnumRuleCall();
+					}
+				)
+			)
+			    |
+			otherlv_7='null'
 			{
-				newLeafNode(otherlv_6, grammarAccess.getPropertyAccess().getNullKeyword_2_4());
+				newLeafNode(otherlv_7, grammarAccess.getPropertyAccess().getNullKeyword_2_5());
 			}
 		)
 	)
@@ -2139,6 +2159,135 @@ ruleBooleanValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleTo
 		{
 			$current.merge(kw);
 			newLeafNode(kw, grammarAccess.getBooleanValueAccess().getFalseKeyword_1());
+		}
+	)
+;
+
+// Entry rule entryRuleListValue
+entryRuleListValue returns [String current=null]:
+	{ newCompositeNode(grammarAccess.getListValueRule()); }
+	iv_ruleListValue=ruleListValue
+	{ $current=$iv_ruleListValue.current.getText(); }
+	EOF;
+
+// Rule ListValue
+ruleListValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		kw='['
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getListValueAccess().getLeftSquareBracketKeyword_0());
+		}
+		(
+			{
+				newCompositeNode(grammarAccess.getListValueAccess().getListElementParserRuleCall_1_0());
+			}
+			this_ListElement_1=ruleListElement
+			{
+				$current.merge(this_ListElement_1);
+			}
+			{
+				afterParserOrEnumRuleCall();
+			}
+			(
+				kw=','
+				{
+					$current.merge(kw);
+					newLeafNode(kw, grammarAccess.getListValueAccess().getCommaKeyword_1_1_0());
+				}
+				{
+					newCompositeNode(grammarAccess.getListValueAccess().getListElementParserRuleCall_1_1_1());
+				}
+				this_ListElement_3=ruleListElement
+				{
+					$current.merge(this_ListElement_3);
+				}
+				{
+					afterParserOrEnumRuleCall();
+				}
+			)*
+		)?
+		kw=']'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getListValueAccess().getRightSquareBracketKeyword_2());
+		}
+	)
+;
+
+// Entry rule entryRuleListElement
+entryRuleListElement returns [String current=null]:
+	{ newCompositeNode(grammarAccess.getListElementRule()); }
+	iv_ruleListElement=ruleListElement
+	{ $current=$iv_ruleListElement.current.getText(); }
+	EOF;
+
+// Rule ListElement
+ruleListElement returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		this_SIGNED_INT_0=RULE_SIGNED_INT
+		{
+			$current.merge(this_SIGNED_INT_0);
+		}
+		{
+			newLeafNode(this_SIGNED_INT_0, grammarAccess.getListElementAccess().getSIGNED_INTTerminalRuleCall_0());
+		}
+		    |
+		this_FLOAT_1=RULE_FLOAT
+		{
+			$current.merge(this_FLOAT_1);
+		}
+		{
+			newLeafNode(this_FLOAT_1, grammarAccess.getListElementAccess().getFLOATTerminalRuleCall_1());
+		}
+		    |
+		this_STRING_2=RULE_STRING
+		{
+			$current.merge(this_STRING_2);
+		}
+		{
+			newLeafNode(this_STRING_2, grammarAccess.getListElementAccess().getSTRINGTerminalRuleCall_2());
+		}
+		    |
+		kw='true'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getListElementAccess().getTrueKeyword_3());
+		}
+		    |
+		kw='false'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getListElementAccess().getFalseKeyword_4());
+		}
+		    |
+		kw='null'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getListElementAccess().getNullKeyword_5());
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getListElementAccess().getQualifiedIdParserRuleCall_6());
+		}
+		this_QualifiedId_6=ruleQualifiedId
+		{
+			$current.merge(this_QualifiedId_6);
+		}
+		{
+			afterParserOrEnumRuleCall();
 		}
 	)
 ;

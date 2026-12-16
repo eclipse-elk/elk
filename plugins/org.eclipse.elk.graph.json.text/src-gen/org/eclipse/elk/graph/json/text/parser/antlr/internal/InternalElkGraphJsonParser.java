@@ -24,7 +24,7 @@ import java.util.ArrayList;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
-
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License v. 2.0 are satisfied: GPL-3.0 which is available at
@@ -139,7 +139,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkNode"
-    // InternalElkGraphJson.g:70:1: entryRuleElkNode returns [EObject current=null] : iv_ruleElkNode= ruleElkNode EOF ;
+    // InternalElkGraphJson.g:75:1: entryRuleElkNode returns [EObject current=null] : iv_ruleElkNode= ruleElkNode EOF ;
     public final EObject entryRuleElkNode() throws RecognitionException {
         EObject current = null;
 
@@ -147,8 +147,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:70:48: (iv_ruleElkNode= ruleElkNode EOF )
-            // InternalElkGraphJson.g:71:2: iv_ruleElkNode= ruleElkNode EOF
+            // InternalElkGraphJson.g:75:48: (iv_ruleElkNode= ruleElkNode EOF )
+            // InternalElkGraphJson.g:76:2: iv_ruleElkNode= ruleElkNode EOF
             {
              newCompositeNode(grammarAccess.getElkNodeRule()); 
             pushFollow(FOLLOW_1);
@@ -175,7 +175,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkNode"
-    // InternalElkGraphJson.g:77:1: ruleElkNode returns [EObject current=null] : ( () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}' ) ;
+    // InternalElkGraphJson.g:82:1: ruleElkNode returns [EObject current=null] : ( () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}' ) ;
     public final EObject ruleElkNode() throws RecognitionException {
         EObject current = null;
 
@@ -192,14 +192,14 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:83:2: ( ( () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}' ) )
-            // InternalElkGraphJson.g:84:2: ( () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}' )
+            // InternalElkGraphJson.g:88:2: ( ( () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}' ) )
+            // InternalElkGraphJson.g:89:2: ( () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}' )
             {
-            // InternalElkGraphJson.g:84:2: ( () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}' )
-            // InternalElkGraphJson.g:85:3: () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}'
+            // InternalElkGraphJson.g:89:2: ( () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}' )
+            // InternalElkGraphJson.g:90:3: () otherlv_1= '{' (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )? (otherlv_5= ',' )? otherlv_6= '}'
             {
-            // InternalElkGraphJson.g:85:3: ()
-            // InternalElkGraphJson.g:86:4: 
+            // InternalElkGraphJson.g:90:3: ()
+            // InternalElkGraphJson.g:91:4:
             {
 
             				current = forceCreateModelElement(
@@ -213,7 +213,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getElkNodeAccess().getLeftCurlyBracketKeyword_1());
             		
-            // InternalElkGraphJson.g:96:3: (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )?
+            // InternalElkGraphJson.g:101:3: (this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )* )?
             int alt2=2;
             int LA2_0 = input.LA(1);
 
@@ -222,7 +222,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt2) {
                 case 1 :
-                    // InternalElkGraphJson.g:97:4: this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )*
+                    // InternalElkGraphJson.g:102:4: this_NodeElement_2= ruleNodeElement[$current] (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )*
                     {
 
                     				if (current==null) {
@@ -239,7 +239,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     				current = this_NodeElement_2;
                     				afterParserOrEnumRuleCall();
                     			
-                    // InternalElkGraphJson.g:108:4: (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )*
+                    // InternalElkGraphJson.g:113:4: (otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current] )*
                     loop1:
                     do {
                         int alt1=2;
@@ -258,7 +258,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt1) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:109:5: otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current]
+                            // InternalElkGraphJson.g:114:5: otherlv_3= ',' this_NodeElement_4= ruleNodeElement[$current]
                     	    {
                     	    otherlv_3=(Token)match(input,14,FOLLOW_5); 
 
@@ -294,7 +294,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:126:3: (otherlv_5= ',' )?
+            // InternalElkGraphJson.g:131:3: (otherlv_5= ',' )?
             int alt3=2;
             int LA3_0 = input.LA(1);
 
@@ -303,7 +303,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt3) {
                 case 1 :
-                    // InternalElkGraphJson.g:127:4: otherlv_5= ','
+                    // InternalElkGraphJson.g:132:4: otherlv_5= ','
                     {
                     otherlv_5=(Token)match(input,14,FOLLOW_6); 
 
@@ -342,7 +342,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleNodeElement"
-    // InternalElkGraphJson.g:141:1: ruleNodeElement[EObject in_current] returns [EObject current=in_current] : (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] ) | ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] ) | ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] ) | ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] ) | ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) ;
+    // InternalElkGraphJson.g:146:1: ruleNodeElement[EObject in_current] returns [EObject current=in_current] : (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] ) | ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] ) | ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] ) | ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] ) | ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) ;
     public final EObject ruleNodeElement(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -370,10 +370,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:147:2: ( (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] ) | ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] ) | ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] ) | ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] ) | ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) )
-            // InternalElkGraphJson.g:148:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] ) | ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] ) | ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] ) | ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] ) | ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
+            // InternalElkGraphJson.g:152:2: ( (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] ) | ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] ) | ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] ) | ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] ) | ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) )
+            // InternalElkGraphJson.g:153:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] ) | ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] ) | ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] ) | ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] ) | ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
             {
-            // InternalElkGraphJson.g:148:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] ) | ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] ) | ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] ) | ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] ) | ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
+            // InternalElkGraphJson.g:153:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] ) | ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] ) | ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] ) | ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] ) | ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
             int alt4=8;
             switch ( input.LA(1) ) {
             case 40:
@@ -452,7 +452,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt4) {
                 case 1 :
-                    // InternalElkGraphJson.g:149:3: this_ElkId_0= ruleElkId[$current]
+                    // InternalElkGraphJson.g:154:3: this_ElkId_0= ruleElkId[$current]
                     {
 
                     			if (current==null) {
@@ -473,7 +473,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:161:3: this_ShapeElement_1= ruleShapeElement[$current]
+                    // InternalElkGraphJson.g:166:3: this_ShapeElement_1= ruleShapeElement[$current]
                     {
 
                     			if (current==null) {
@@ -494,10 +494,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:173:3: ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] )
+                    // InternalElkGraphJson.g:178:3: ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] )
                     {
-                    // InternalElkGraphJson.g:173:3: ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] )
-                    // InternalElkGraphJson.g:174:4: ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current]
+                    // InternalElkGraphJson.g:178:3: ( ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current] )
+                    // InternalElkGraphJson.g:179:4: ruleKeyChildren otherlv_3= ':' this_ElkNodeChildren_4= ruleElkNodeChildren[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getNodeElementAccess().getKeyChildrenParserRuleCall_2_0());
@@ -536,10 +536,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalElkGraphJson.g:198:3: ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] )
+                    // InternalElkGraphJson.g:203:3: ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] )
                     {
-                    // InternalElkGraphJson.g:198:3: ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] )
-                    // InternalElkGraphJson.g:199:4: ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current]
+                    // InternalElkGraphJson.g:203:3: ( ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current] )
+                    // InternalElkGraphJson.g:204:4: ruleKeyPorts otherlv_6= ':' this_ElkNodePorts_7= ruleElkNodePorts[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getNodeElementAccess().getKeyPortsParserRuleCall_3_0());
@@ -578,10 +578,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalElkGraphJson.g:223:3: ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] )
+                    // InternalElkGraphJson.g:228:3: ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] )
                     {
-                    // InternalElkGraphJson.g:223:3: ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] )
-                    // InternalElkGraphJson.g:224:4: ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current]
+                    // InternalElkGraphJson.g:228:3: ( ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current] )
+                    // InternalElkGraphJson.g:229:4: ruleKeyLabels otherlv_9= ':' this_ElkGraphElementLabels_10= ruleElkGraphElementLabels[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getNodeElementAccess().getKeyLabelsParserRuleCall_4_0());
@@ -620,10 +620,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 6 :
-                    // InternalElkGraphJson.g:248:3: ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] )
+                    // InternalElkGraphJson.g:253:3: ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] )
                     {
-                    // InternalElkGraphJson.g:248:3: ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] )
-                    // InternalElkGraphJson.g:249:4: ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current]
+                    // InternalElkGraphJson.g:253:3: ( ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current] )
+                    // InternalElkGraphJson.g:254:4: ruleKeyEdges otherlv_12= ':' this_ElkNodeEdges_13= ruleElkNodeEdges[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getNodeElementAccess().getKeyEdgesParserRuleCall_5_0());
@@ -662,10 +662,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 7 :
-                    // InternalElkGraphJson.g:273:3: ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] )
+                    // InternalElkGraphJson.g:278:3: ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] )
                     {
-                    // InternalElkGraphJson.g:273:3: ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] )
-                    // InternalElkGraphJson.g:274:4: ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current]
+                    // InternalElkGraphJson.g:278:3: ( ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current] )
+                    // InternalElkGraphJson.g:279:4: ruleKeyLayoutOptions otherlv_15= ':' this_ElkGraphElementProperties_16= ruleElkGraphElementProperties[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getNodeElementAccess().getKeyLayoutOptionsParserRuleCall_6_0());
@@ -704,7 +704,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 8 :
-                    // InternalElkGraphJson.g:298:3: ruleJsonMember
+                    // InternalElkGraphJson.g:303:3: ruleJsonMember
                     {
 
                     			newCompositeNode(grammarAccess.getNodeElementAccess().getJsonMemberParserRuleCall_7());
@@ -743,7 +743,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkPort"
-    // InternalElkGraphJson.g:309:1: entryRuleElkPort returns [EObject current=null] : iv_ruleElkPort= ruleElkPort EOF ;
+    // InternalElkGraphJson.g:314:1: entryRuleElkPort returns [EObject current=null] : iv_ruleElkPort= ruleElkPort EOF ;
     public final EObject entryRuleElkPort() throws RecognitionException {
         EObject current = null;
 
@@ -751,8 +751,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:309:48: (iv_ruleElkPort= ruleElkPort EOF )
-            // InternalElkGraphJson.g:310:2: iv_ruleElkPort= ruleElkPort EOF
+            // InternalElkGraphJson.g:314:48: (iv_ruleElkPort= ruleElkPort EOF )
+            // InternalElkGraphJson.g:315:2: iv_ruleElkPort= ruleElkPort EOF
             {
              newCompositeNode(grammarAccess.getElkPortRule()); 
             pushFollow(FOLLOW_1);
@@ -779,7 +779,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkPort"
-    // InternalElkGraphJson.g:316:1: ruleElkPort returns [EObject current=null] : (otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) ;
+    // InternalElkGraphJson.g:321:1: ruleElkPort returns [EObject current=null] : (otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) ;
     public final EObject ruleElkPort() throws RecognitionException {
         EObject current = null;
 
@@ -796,11 +796,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:322:2: ( (otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) )
-            // InternalElkGraphJson.g:323:2: (otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
+            // InternalElkGraphJson.g:327:2: ( (otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) )
+            // InternalElkGraphJson.g:328:2: (otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
             {
-            // InternalElkGraphJson.g:323:2: (otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
-            // InternalElkGraphJson.g:324:3: otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}'
+            // InternalElkGraphJson.g:328:2: (otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
+            // InternalElkGraphJson.g:329:3: otherlv_0= '{' this_PortElement_1= rulePortElement[$current] (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}'
             {
             otherlv_0=(Token)match(input,13,FOLLOW_5); 
 
@@ -821,7 +821,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             			current = this_PortElement_1;
             			afterParserOrEnumRuleCall();
             		
-            // InternalElkGraphJson.g:339:3: (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )*
+            // InternalElkGraphJson.g:344:3: (otherlv_2= ',' this_PortElement_3= rulePortElement[$current] )*
             loop5:
             do {
                 int alt5=2;
@@ -840,7 +840,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                 switch (alt5) {
             	case 1 :
-            	    // InternalElkGraphJson.g:340:4: otherlv_2= ',' this_PortElement_3= rulePortElement[$current]
+                    // InternalElkGraphJson.g:345:4: otherlv_2= ',' this_PortElement_3= rulePortElement[$current]
             	    {
             	    otherlv_2=(Token)match(input,14,FOLLOW_5); 
 
@@ -870,7 +870,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                 }
             } while (true);
 
-            // InternalElkGraphJson.g:356:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:361:3: (otherlv_4= ',' )?
             int alt6=2;
             int LA6_0 = input.LA(1);
 
@@ -879,7 +879,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt6) {
                 case 1 :
-                    // InternalElkGraphJson.g:357:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:362:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_6); 
 
@@ -918,7 +918,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "rulePortElement"
-    // InternalElkGraphJson.g:371:1: rulePortElement[EObject in_current] returns [EObject current=in_current] : (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) ;
+    // InternalElkGraphJson.g:376:1: rulePortElement[EObject in_current] returns [EObject current=in_current] : (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) ;
     public final EObject rulePortElement(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -937,10 +937,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:377:2: ( (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) )
-            // InternalElkGraphJson.g:378:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
+            // InternalElkGraphJson.g:382:2: ( (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) )
+            // InternalElkGraphJson.g:383:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
             {
-            // InternalElkGraphJson.g:378:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
+            // InternalElkGraphJson.g:383:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
             int alt7=5;
             switch ( input.LA(1) ) {
             case 40:
@@ -998,7 +998,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt7) {
                 case 1 :
-                    // InternalElkGraphJson.g:379:3: this_ElkId_0= ruleElkId[$current]
+                    // InternalElkGraphJson.g:384:3: this_ElkId_0= ruleElkId[$current]
                     {
 
                     			if (current==null) {
@@ -1019,7 +1019,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:391:3: this_ShapeElement_1= ruleShapeElement[$current]
+                    // InternalElkGraphJson.g:396:3: this_ShapeElement_1= ruleShapeElement[$current]
                     {
 
                     			if (current==null) {
@@ -1040,10 +1040,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:403:3: ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] )
+                    // InternalElkGraphJson.g:408:3: ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] )
                     {
-                    // InternalElkGraphJson.g:403:3: ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] )
-                    // InternalElkGraphJson.g:404:4: ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current]
+                    // InternalElkGraphJson.g:408:3: ( ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current] )
+                    // InternalElkGraphJson.g:409:4: ruleKeyLabels otherlv_3= ':' this_ElkGraphElementLabels_4= ruleElkGraphElementLabels[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getPortElementAccess().getKeyLabelsParserRuleCall_2_0());
@@ -1082,10 +1082,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalElkGraphJson.g:428:3: ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] )
+                    // InternalElkGraphJson.g:433:3: ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] )
                     {
-                    // InternalElkGraphJson.g:428:3: ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] )
-                    // InternalElkGraphJson.g:429:4: ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current]
+                    // InternalElkGraphJson.g:433:3: ( ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current] )
+                    // InternalElkGraphJson.g:434:4: ruleKeyLayoutOptions otherlv_6= ':' this_ElkGraphElementProperties_7= ruleElkGraphElementProperties[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getPortElementAccess().getKeyLayoutOptionsParserRuleCall_3_0());
@@ -1124,7 +1124,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalElkGraphJson.g:453:3: ruleJsonMember
+                    // InternalElkGraphJson.g:458:3: ruleJsonMember
                     {
 
                     			newCompositeNode(grammarAccess.getPortElementAccess().getJsonMemberParserRuleCall_4());
@@ -1163,7 +1163,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkLabel"
-    // InternalElkGraphJson.g:464:1: entryRuleElkLabel returns [EObject current=null] : iv_ruleElkLabel= ruleElkLabel EOF ;
+    // InternalElkGraphJson.g:469:1: entryRuleElkLabel returns [EObject current=null] : iv_ruleElkLabel= ruleElkLabel EOF ;
     public final EObject entryRuleElkLabel() throws RecognitionException {
         EObject current = null;
 
@@ -1171,8 +1171,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:464:49: (iv_ruleElkLabel= ruleElkLabel EOF )
-            // InternalElkGraphJson.g:465:2: iv_ruleElkLabel= ruleElkLabel EOF
+            // InternalElkGraphJson.g:469:49: (iv_ruleElkLabel= ruleElkLabel EOF )
+            // InternalElkGraphJson.g:470:2: iv_ruleElkLabel= ruleElkLabel EOF
             {
              newCompositeNode(grammarAccess.getElkLabelRule()); 
             pushFollow(FOLLOW_1);
@@ -1199,7 +1199,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkLabel"
-    // InternalElkGraphJson.g:471:1: ruleElkLabel returns [EObject current=null] : (otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) ;
+    // InternalElkGraphJson.g:476:1: ruleElkLabel returns [EObject current=null] : (otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) ;
     public final EObject ruleElkLabel() throws RecognitionException {
         EObject current = null;
 
@@ -1216,11 +1216,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:477:2: ( (otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) )
-            // InternalElkGraphJson.g:478:2: (otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
+            // InternalElkGraphJson.g:482:2: ( (otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) )
+            // InternalElkGraphJson.g:483:2: (otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
             {
-            // InternalElkGraphJson.g:478:2: (otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
-            // InternalElkGraphJson.g:479:3: otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}'
+            // InternalElkGraphJson.g:483:2: (otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
+            // InternalElkGraphJson.g:484:3: otherlv_0= '{' this_LabelElement_1= ruleLabelElement[$current] (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}'
             {
             otherlv_0=(Token)match(input,13,FOLLOW_10); 
 
@@ -1241,7 +1241,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             			current = this_LabelElement_1;
             			afterParserOrEnumRuleCall();
             		
-            // InternalElkGraphJson.g:494:3: (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )*
+            // InternalElkGraphJson.g:499:3: (otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current] )*
             loop8:
             do {
                 int alt8=2;
@@ -1260,7 +1260,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                 switch (alt8) {
             	case 1 :
-            	    // InternalElkGraphJson.g:495:4: otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current]
+                    // InternalElkGraphJson.g:500:4: otherlv_2= ',' this_LabelElement_3= ruleLabelElement[$current]
             	    {
             	    otherlv_2=(Token)match(input,14,FOLLOW_10); 
 
@@ -1290,7 +1290,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                 }
             } while (true);
 
-            // InternalElkGraphJson.g:511:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:516:3: (otherlv_4= ',' )?
             int alt9=2;
             int LA9_0 = input.LA(1);
 
@@ -1299,7 +1299,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt9) {
                 case 1 :
-                    // InternalElkGraphJson.g:512:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:517:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_6); 
 
@@ -1338,7 +1338,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleLabelElement"
-    // InternalElkGraphJson.g:526:1: ruleLabelElement[EObject in_current] returns [EObject current=in_current] : (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) ) | ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) ;
+    // InternalElkGraphJson.g:531:1: ruleLabelElement[EObject in_current] returns [EObject current=in_current] : (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) ) | ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) ;
     public final EObject ruleLabelElement(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -1359,10 +1359,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:532:2: ( (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) ) | ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) )
-            // InternalElkGraphJson.g:533:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) ) | ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
+            // InternalElkGraphJson.g:537:2: ( (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) ) | ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) )
+            // InternalElkGraphJson.g:538:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) ) | ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
             {
-            // InternalElkGraphJson.g:533:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) ) | ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
+            // InternalElkGraphJson.g:538:2: (this_ElkId_0= ruleElkId[$current] | this_ShapeElement_1= ruleShapeElement[$current] | ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) ) | ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
             int alt10=6;
             switch ( input.LA(1) ) {
             case 40:
@@ -1427,7 +1427,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt10) {
                 case 1 :
-                    // InternalElkGraphJson.g:534:3: this_ElkId_0= ruleElkId[$current]
+                    // InternalElkGraphJson.g:539:3: this_ElkId_0= ruleElkId[$current]
                     {
 
                     			if (current==null) {
@@ -1448,7 +1448,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:546:3: this_ShapeElement_1= ruleShapeElement[$current]
+                    // InternalElkGraphJson.g:551:3: this_ShapeElement_1= ruleShapeElement[$current]
                     {
 
                     			if (current==null) {
@@ -1469,10 +1469,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:558:3: ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) )
+                    // InternalElkGraphJson.g:563:3: ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) )
                     {
-                    // InternalElkGraphJson.g:558:3: ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) )
-                    // InternalElkGraphJson.g:559:4: ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) )
+                    // InternalElkGraphJson.g:563:3: ( ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) ) )
+                    // InternalElkGraphJson.g:564:4: ruleKeyText otherlv_3= ':' ( (lv_text_4_0= RULE_STRING ) )
                     {
 
                     				newCompositeNode(grammarAccess.getLabelElementAccess().getKeyTextParserRuleCall_2_0());
@@ -1489,11 +1489,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     				newLeafNode(otherlv_3, grammarAccess.getLabelElementAccess().getColonKeyword_2_1());
                     			
-                    // InternalElkGraphJson.g:570:4: ( (lv_text_4_0= RULE_STRING ) )
-                    // InternalElkGraphJson.g:571:5: (lv_text_4_0= RULE_STRING )
+                    // InternalElkGraphJson.g:575:4: ( (lv_text_4_0= RULE_STRING ) )
+                    // InternalElkGraphJson.g:576:5: (lv_text_4_0= RULE_STRING )
                     {
-                    // InternalElkGraphJson.g:571:5: (lv_text_4_0= RULE_STRING )
-                    // InternalElkGraphJson.g:572:6: lv_text_4_0= RULE_STRING
+                    // InternalElkGraphJson.g:576:5: (lv_text_4_0= RULE_STRING )
+                    // InternalElkGraphJson.g:577:6: lv_text_4_0= RULE_STRING
                     {
                     lv_text_4_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -1522,10 +1522,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalElkGraphJson.g:590:3: ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] )
+                    // InternalElkGraphJson.g:595:3: ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] )
                     {
-                    // InternalElkGraphJson.g:590:3: ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] )
-                    // InternalElkGraphJson.g:591:4: ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current]
+                    // InternalElkGraphJson.g:595:3: ( ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current] )
+                    // InternalElkGraphJson.g:596:4: ruleKeyLabels otherlv_6= ':' this_ElkGraphElementLabels_7= ruleElkGraphElementLabels[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getLabelElementAccess().getKeyLabelsParserRuleCall_3_0());
@@ -1564,10 +1564,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalElkGraphJson.g:615:3: ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] )
+                    // InternalElkGraphJson.g:620:3: ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] )
                     {
-                    // InternalElkGraphJson.g:615:3: ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] )
-                    // InternalElkGraphJson.g:616:4: ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current]
+                    // InternalElkGraphJson.g:620:3: ( ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current] )
+                    // InternalElkGraphJson.g:621:4: ruleKeyLayoutOptions otherlv_9= ':' this_ElkGraphElementProperties_10= ruleElkGraphElementProperties[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getLabelElementAccess().getKeyLayoutOptionsParserRuleCall_4_0());
@@ -1606,7 +1606,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 6 :
-                    // InternalElkGraphJson.g:640:3: ruleJsonMember
+                    // InternalElkGraphJson.g:645:3: ruleJsonMember
                     {
 
                     			newCompositeNode(grammarAccess.getLabelElementAccess().getJsonMemberParserRuleCall_5());
@@ -1645,7 +1645,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleElkEdge"
-    // InternalElkGraphJson.g:651:1: entryRuleElkEdge returns [EObject current=null] : iv_ruleElkEdge= ruleElkEdge EOF ;
+    // InternalElkGraphJson.g:656:1: entryRuleElkEdge returns [EObject current=null] : iv_ruleElkEdge= ruleElkEdge EOF ;
     public final EObject entryRuleElkEdge() throws RecognitionException {
         EObject current = null;
 
@@ -1653,8 +1653,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:651:48: (iv_ruleElkEdge= ruleElkEdge EOF )
-            // InternalElkGraphJson.g:652:2: iv_ruleElkEdge= ruleElkEdge EOF
+            // InternalElkGraphJson.g:656:48: (iv_ruleElkEdge= ruleElkEdge EOF )
+            // InternalElkGraphJson.g:657:2: iv_ruleElkEdge= ruleElkEdge EOF
             {
              newCompositeNode(grammarAccess.getElkEdgeRule()); 
             pushFollow(FOLLOW_1);
@@ -1681,7 +1681,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkEdge"
-    // InternalElkGraphJson.g:658:1: ruleElkEdge returns [EObject current=null] : (otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) ;
+    // InternalElkGraphJson.g:663:1: ruleElkEdge returns [EObject current=null] : (otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) ;
     public final EObject ruleElkEdge() throws RecognitionException {
         EObject current = null;
 
@@ -1698,11 +1698,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:664:2: ( (otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) )
-            // InternalElkGraphJson.g:665:2: (otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
+            // InternalElkGraphJson.g:669:2: ( (otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' ) )
+            // InternalElkGraphJson.g:670:2: (otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
             {
-            // InternalElkGraphJson.g:665:2: (otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
-            // InternalElkGraphJson.g:666:3: otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}'
+            // InternalElkGraphJson.g:670:2: (otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}' )
+            // InternalElkGraphJson.g:671:3: otherlv_0= '{' this_EdgeElement_1= ruleEdgeElement[$current] (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )* (otherlv_4= ',' )? otherlv_5= '}'
             {
             otherlv_0=(Token)match(input,13,FOLLOW_12); 
 
@@ -1723,7 +1723,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             			current = this_EdgeElement_1;
             			afterParserOrEnumRuleCall();
             		
-            // InternalElkGraphJson.g:681:3: (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )*
+            // InternalElkGraphJson.g:686:3: (otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current] )*
             loop11:
             do {
                 int alt11=2;
@@ -1742,7 +1742,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                 switch (alt11) {
             	case 1 :
-            	    // InternalElkGraphJson.g:682:4: otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current]
+                    // InternalElkGraphJson.g:687:4: otherlv_2= ',' this_EdgeElement_3= ruleEdgeElement[$current]
             	    {
             	    otherlv_2=(Token)match(input,14,FOLLOW_12); 
 
@@ -1772,7 +1772,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                 }
             } while (true);
 
-            // InternalElkGraphJson.g:698:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:703:3: (otherlv_4= ',' )?
             int alt12=2;
             int LA12_0 = input.LA(1);
 
@@ -1781,7 +1781,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt12) {
                 case 1 :
-                    // InternalElkGraphJson.g:699:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:704:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_6); 
 
@@ -1820,7 +1820,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEdgeElement"
-    // InternalElkGraphJson.g:713:1: ruleEdgeElement[EObject in_current] returns [EObject current=in_current] : (this_ElkId_0= ruleElkId[$current] | ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] ) | ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] ) | ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) ;
+    // InternalElkGraphJson.g:718:1: ruleEdgeElement[EObject in_current] returns [EObject current=in_current] : (this_ElkId_0= ruleElkId[$current] | ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] ) | ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] ) | ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) ;
     public final EObject ruleEdgeElement(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -1843,10 +1843,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:719:2: ( (this_ElkId_0= ruleElkId[$current] | ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] ) | ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] ) | ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) )
-            // InternalElkGraphJson.g:720:2: (this_ElkId_0= ruleElkId[$current] | ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] ) | ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] ) | ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
+            // InternalElkGraphJson.g:724:2: ( (this_ElkId_0= ruleElkId[$current] | ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] ) | ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] ) | ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] ) | ruleJsonMember ) )
+            // InternalElkGraphJson.g:725:2: (this_ElkId_0= ruleElkId[$current] | ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] ) | ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] ) | ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
             {
-            // InternalElkGraphJson.g:720:2: (this_ElkId_0= ruleElkId[$current] | ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] ) | ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] ) | ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
+            // InternalElkGraphJson.g:725:2: (this_ElkId_0= ruleElkId[$current] | ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] ) | ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] ) | ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] ) | ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] ) | ruleJsonMember )
             int alt13=6;
             switch ( input.LA(1) ) {
             case 40:
@@ -1902,7 +1902,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt13) {
                 case 1 :
-                    // InternalElkGraphJson.g:721:3: this_ElkId_0= ruleElkId[$current]
+                    // InternalElkGraphJson.g:726:3: this_ElkId_0= ruleElkId[$current]
                     {
 
                     			if (current==null) {
@@ -1923,10 +1923,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:733:3: ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] )
+                    // InternalElkGraphJson.g:738:3: ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] )
                     {
-                    // InternalElkGraphJson.g:733:3: ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] )
-                    // InternalElkGraphJson.g:734:4: ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current]
+                    // InternalElkGraphJson.g:738:3: ( ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current] )
+                    // InternalElkGraphJson.g:739:4: ruleKeySources otherlv_2= ':' this_ElkEdgeSources_3= ruleElkEdgeSources[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getEdgeElementAccess().getKeySourcesParserRuleCall_1_0());
@@ -1965,10 +1965,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:758:3: ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] )
+                    // InternalElkGraphJson.g:763:3: ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] )
                     {
-                    // InternalElkGraphJson.g:758:3: ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] )
-                    // InternalElkGraphJson.g:759:4: ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current]
+                    // InternalElkGraphJson.g:763:3: ( ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current] )
+                    // InternalElkGraphJson.g:764:4: ruleKeyTargets otherlv_5= ':' this_ElkEdgeTargets_6= ruleElkEdgeTargets[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getEdgeElementAccess().getKeyTargetsParserRuleCall_2_0());
@@ -2007,10 +2007,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalElkGraphJson.g:783:3: ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] )
+                    // InternalElkGraphJson.g:788:3: ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] )
                     {
-                    // InternalElkGraphJson.g:783:3: ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] )
-                    // InternalElkGraphJson.g:784:4: ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current]
+                    // InternalElkGraphJson.g:788:3: ( ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current] )
+                    // InternalElkGraphJson.g:789:4: ruleKeyLabels otherlv_8= ':' this_ElkGraphElementLabels_9= ruleElkGraphElementLabels[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getEdgeElementAccess().getKeyLabelsParserRuleCall_3_0());
@@ -2049,10 +2049,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalElkGraphJson.g:808:3: ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] )
+                    // InternalElkGraphJson.g:813:3: ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] )
                     {
-                    // InternalElkGraphJson.g:808:3: ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] )
-                    // InternalElkGraphJson.g:809:4: ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current]
+                    // InternalElkGraphJson.g:813:3: ( ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current] )
+                    // InternalElkGraphJson.g:814:4: ruleKeyLayoutOptions otherlv_11= ':' this_ElkGraphElementProperties_12= ruleElkGraphElementProperties[$current]
                     {
 
                     				newCompositeNode(grammarAccess.getEdgeElementAccess().getKeyLayoutOptionsParserRuleCall_4_0());
@@ -2091,7 +2091,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 6 :
-                    // InternalElkGraphJson.g:833:3: ruleJsonMember
+                    // InternalElkGraphJson.g:838:3: ruleJsonMember
                     {
 
                     			newCompositeNode(grammarAccess.getEdgeElementAccess().getJsonMemberParserRuleCall_5());
@@ -2130,7 +2130,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkEdgeSources"
-    // InternalElkGraphJson.g:845:1: ruleElkEdgeSources[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
+    // InternalElkGraphJson.g:850:1: ruleElkEdgeSources[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
     public final EObject ruleElkEdgeSources(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -2145,17 +2145,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:851:2: ( (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
-            // InternalElkGraphJson.g:852:2: (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:856:2: ( (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
+            // InternalElkGraphJson.g:857:2: (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
             {
-            // InternalElkGraphJson.g:852:2: (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
-            // InternalElkGraphJson.g:853:3: otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
+            // InternalElkGraphJson.g:857:2: (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:858:3: otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
             {
             otherlv_0=(Token)match(input,17,FOLLOW_13); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkEdgeSourcesAccess().getLeftSquareBracketKeyword_0());
             		
-            // InternalElkGraphJson.g:857:3: ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )?
+            // InternalElkGraphJson.g:862:3: ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )?
             int alt15=2;
             int LA15_0 = input.LA(1);
 
@@ -2164,13 +2164,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt15) {
                 case 1 :
-                    // InternalElkGraphJson.g:858:4: ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )*
+                    // InternalElkGraphJson.g:863:4: ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )*
                     {
-                    // InternalElkGraphJson.g:858:4: ( (otherlv_1= RULE_STRING ) )
-                    // InternalElkGraphJson.g:859:5: (otherlv_1= RULE_STRING )
+                    // InternalElkGraphJson.g:863:4: ( (otherlv_1= RULE_STRING ) )
+                    // InternalElkGraphJson.g:864:5: (otherlv_1= RULE_STRING )
                     {
-                    // InternalElkGraphJson.g:859:5: (otherlv_1= RULE_STRING )
-                    // InternalElkGraphJson.g:860:6: otherlv_1= RULE_STRING
+                    // InternalElkGraphJson.g:864:5: (otherlv_1= RULE_STRING )
+                    // InternalElkGraphJson.g:865:6: otherlv_1= RULE_STRING
                     {
 
                     						if (current==null) {
@@ -2187,7 +2187,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraphJson.g:871:4: (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )*
+                    // InternalElkGraphJson.g:876:4: (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )*
                     loop14:
                     do {
                         int alt14=2;
@@ -2206,17 +2206,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt14) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:872:5: otherlv_2= ',' ( (otherlv_3= RULE_STRING ) )
+                            // InternalElkGraphJson.g:877:5: otherlv_2= ',' ( (otherlv_3= RULE_STRING ) )
                     	    {
                     	    otherlv_2=(Token)match(input,14,FOLLOW_11); 
 
                     	    					newLeafNode(otherlv_2, grammarAccess.getElkEdgeSourcesAccess().getCommaKeyword_1_1_0());
                     	    				
-                    	    // InternalElkGraphJson.g:876:5: ( (otherlv_3= RULE_STRING ) )
-                    	    // InternalElkGraphJson.g:877:6: (otherlv_3= RULE_STRING )
+                            // InternalElkGraphJson.g:881:5: ( (otherlv_3= RULE_STRING ) )
+                            // InternalElkGraphJson.g:882:6: (otherlv_3= RULE_STRING )
                     	    {
-                    	    // InternalElkGraphJson.g:877:6: (otherlv_3= RULE_STRING )
-                    	    // InternalElkGraphJson.g:878:7: otherlv_3= RULE_STRING
+                            // InternalElkGraphJson.g:882:6: (otherlv_3= RULE_STRING )
+                            // InternalElkGraphJson.g:883:7: otherlv_3= RULE_STRING
                     	    {
 
                     	    							if (current==null) {
@@ -2248,7 +2248,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:891:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:896:3: (otherlv_4= ',' )?
             int alt16=2;
             int LA16_0 = input.LA(1);
 
@@ -2257,7 +2257,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt16) {
                 case 1 :
-                    // InternalElkGraphJson.g:892:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:897:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_15); 
 
@@ -2296,7 +2296,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkEdgeTargets"
-    // InternalElkGraphJson.g:906:1: ruleElkEdgeTargets[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
+    // InternalElkGraphJson.g:911:1: ruleElkEdgeTargets[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
     public final EObject ruleElkEdgeTargets(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -2311,17 +2311,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:912:2: ( (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
-            // InternalElkGraphJson.g:913:2: (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:917:2: ( (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
+            // InternalElkGraphJson.g:918:2: (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
             {
-            // InternalElkGraphJson.g:913:2: (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
-            // InternalElkGraphJson.g:914:3: otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
+            // InternalElkGraphJson.g:918:2: (otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:919:3: otherlv_0= '[' ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
             {
             otherlv_0=(Token)match(input,17,FOLLOW_13); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkEdgeTargetsAccess().getLeftSquareBracketKeyword_0());
             		
-            // InternalElkGraphJson.g:918:3: ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )?
+            // InternalElkGraphJson.g:923:3: ( ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )* )?
             int alt18=2;
             int LA18_0 = input.LA(1);
 
@@ -2330,13 +2330,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt18) {
                 case 1 :
-                    // InternalElkGraphJson.g:919:4: ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )*
+                    // InternalElkGraphJson.g:924:4: ( (otherlv_1= RULE_STRING ) ) (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )*
                     {
-                    // InternalElkGraphJson.g:919:4: ( (otherlv_1= RULE_STRING ) )
-                    // InternalElkGraphJson.g:920:5: (otherlv_1= RULE_STRING )
+                    // InternalElkGraphJson.g:924:4: ( (otherlv_1= RULE_STRING ) )
+                    // InternalElkGraphJson.g:925:5: (otherlv_1= RULE_STRING )
                     {
-                    // InternalElkGraphJson.g:920:5: (otherlv_1= RULE_STRING )
-                    // InternalElkGraphJson.g:921:6: otherlv_1= RULE_STRING
+                    // InternalElkGraphJson.g:925:5: (otherlv_1= RULE_STRING )
+                    // InternalElkGraphJson.g:926:6: otherlv_1= RULE_STRING
                     {
 
                     						if (current==null) {
@@ -2353,7 +2353,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraphJson.g:932:4: (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )*
+                    // InternalElkGraphJson.g:937:4: (otherlv_2= ',' ( (otherlv_3= RULE_STRING ) ) )*
                     loop17:
                     do {
                         int alt17=2;
@@ -2372,17 +2372,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt17) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:933:5: otherlv_2= ',' ( (otherlv_3= RULE_STRING ) )
+                            // InternalElkGraphJson.g:938:5: otherlv_2= ',' ( (otherlv_3= RULE_STRING ) )
                     	    {
                     	    otherlv_2=(Token)match(input,14,FOLLOW_11); 
 
                     	    					newLeafNode(otherlv_2, grammarAccess.getElkEdgeTargetsAccess().getCommaKeyword_1_1_0());
                     	    				
-                    	    // InternalElkGraphJson.g:937:5: ( (otherlv_3= RULE_STRING ) )
-                    	    // InternalElkGraphJson.g:938:6: (otherlv_3= RULE_STRING )
+                            // InternalElkGraphJson.g:942:5: ( (otherlv_3= RULE_STRING ) )
+                            // InternalElkGraphJson.g:943:6: (otherlv_3= RULE_STRING )
                     	    {
-                    	    // InternalElkGraphJson.g:938:6: (otherlv_3= RULE_STRING )
-                    	    // InternalElkGraphJson.g:939:7: otherlv_3= RULE_STRING
+                            // InternalElkGraphJson.g:943:6: (otherlv_3= RULE_STRING )
+                            // InternalElkGraphJson.g:944:7: otherlv_3= RULE_STRING
                     	    {
 
                     	    							if (current==null) {
@@ -2414,7 +2414,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:952:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:957:3: (otherlv_4= ',' )?
             int alt19=2;
             int LA19_0 = input.LA(1);
 
@@ -2423,7 +2423,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt19) {
                 case 1 :
-                    // InternalElkGraphJson.g:953:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:958:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_15); 
 
@@ -2462,7 +2462,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkId"
-    // InternalElkGraphJson.g:967:1: ruleElkId[EObject in_current] returns [EObject current=in_current] : ( ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) ) ) ;
+    // InternalElkGraphJson.g:972:1: ruleElkId[EObject in_current] returns [EObject current=in_current] : ( ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) ) ) ;
     public final EObject ruleElkId(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -2473,11 +2473,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:973:2: ( ( ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) ) ) )
-            // InternalElkGraphJson.g:974:2: ( ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) ) )
+            // InternalElkGraphJson.g:978:2: ( ( ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) ) ) )
+            // InternalElkGraphJson.g:979:2: ( ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) ) )
             {
-            // InternalElkGraphJson.g:974:2: ( ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) ) )
-            // InternalElkGraphJson.g:975:3: ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) )
+            // InternalElkGraphJson.g:979:2: ( ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) ) )
+            // InternalElkGraphJson.g:980:3: ruleKeyId otherlv_1= ':' ( (lv_identifier_2_0= RULE_STRING ) )
             {
 
             			newCompositeNode(grammarAccess.getElkIdAccess().getKeyIdParserRuleCall_0());
@@ -2494,11 +2494,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getElkIdAccess().getColonKeyword_1());
             		
-            // InternalElkGraphJson.g:986:3: ( (lv_identifier_2_0= RULE_STRING ) )
-            // InternalElkGraphJson.g:987:4: (lv_identifier_2_0= RULE_STRING )
+            // InternalElkGraphJson.g:991:3: ( (lv_identifier_2_0= RULE_STRING ) )
+            // InternalElkGraphJson.g:992:4: (lv_identifier_2_0= RULE_STRING )
             {
-            // InternalElkGraphJson.g:987:4: (lv_identifier_2_0= RULE_STRING )
-            // InternalElkGraphJson.g:988:5: lv_identifier_2_0= RULE_STRING
+            // InternalElkGraphJson.g:992:4: (lv_identifier_2_0= RULE_STRING )
+            // InternalElkGraphJson.g:993:5: lv_identifier_2_0= RULE_STRING
             {
             lv_identifier_2_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -2543,7 +2543,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkNodeChildren"
-    // InternalElkGraphJson.g:1009:1: ruleElkNodeChildren[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
+    // InternalElkGraphJson.g:1014:1: ruleElkNodeChildren[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
     public final EObject ruleElkNodeChildren(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -2560,17 +2560,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1015:2: ( (otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
-            // InternalElkGraphJson.g:1016:2: (otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:1020:2: ( (otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
+            // InternalElkGraphJson.g:1021:2: (otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
             {
-            // InternalElkGraphJson.g:1016:2: (otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
-            // InternalElkGraphJson.g:1017:3: otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
+            // InternalElkGraphJson.g:1021:2: (otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:1022:3: otherlv_0= '[' ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
             {
             otherlv_0=(Token)match(input,17,FOLLOW_16); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkNodeChildrenAccess().getLeftSquareBracketKeyword_0());
             		
-            // InternalElkGraphJson.g:1021:3: ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )?
+            // InternalElkGraphJson.g:1026:3: ( ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )* )?
             int alt21=2;
             int LA21_0 = input.LA(1);
 
@@ -2579,13 +2579,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt21) {
                 case 1 :
-                    // InternalElkGraphJson.g:1022:4: ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )*
+                    // InternalElkGraphJson.g:1027:4: ( (lv_children_1_0= ruleElkNode ) ) (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )*
                     {
-                    // InternalElkGraphJson.g:1022:4: ( (lv_children_1_0= ruleElkNode ) )
-                    // InternalElkGraphJson.g:1023:5: (lv_children_1_0= ruleElkNode )
+                    // InternalElkGraphJson.g:1027:4: ( (lv_children_1_0= ruleElkNode ) )
+                    // InternalElkGraphJson.g:1028:5: (lv_children_1_0= ruleElkNode )
                     {
-                    // InternalElkGraphJson.g:1023:5: (lv_children_1_0= ruleElkNode )
-                    // InternalElkGraphJson.g:1024:6: lv_children_1_0= ruleElkNode
+                    // InternalElkGraphJson.g:1028:5: (lv_children_1_0= ruleElkNode )
+                    // InternalElkGraphJson.g:1029:6: lv_children_1_0= ruleElkNode
                     {
 
                     						newCompositeNode(grammarAccess.getElkNodeChildrenAccess().getChildrenElkNodeParserRuleCall_1_0_0());
@@ -2612,7 +2612,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraphJson.g:1041:4: (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )*
+                    // InternalElkGraphJson.g:1046:4: (otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) ) )*
                     loop20:
                     do {
                         int alt20=2;
@@ -2631,17 +2631,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt20) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:1042:5: otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) )
+                            // InternalElkGraphJson.g:1047:5: otherlv_2= ',' ( (lv_children_3_0= ruleElkNode ) )
                     	    {
                     	    otherlv_2=(Token)match(input,14,FOLLOW_9); 
 
                     	    					newLeafNode(otherlv_2, grammarAccess.getElkNodeChildrenAccess().getCommaKeyword_1_1_0());
                     	    				
-                    	    // InternalElkGraphJson.g:1046:5: ( (lv_children_3_0= ruleElkNode ) )
-                    	    // InternalElkGraphJson.g:1047:6: (lv_children_3_0= ruleElkNode )
+                            // InternalElkGraphJson.g:1051:5: ( (lv_children_3_0= ruleElkNode ) )
+                            // InternalElkGraphJson.g:1052:6: (lv_children_3_0= ruleElkNode )
                     	    {
-                    	    // InternalElkGraphJson.g:1047:6: (lv_children_3_0= ruleElkNode )
-                    	    // InternalElkGraphJson.g:1048:7: lv_children_3_0= ruleElkNode
+                            // InternalElkGraphJson.g:1052:6: (lv_children_3_0= ruleElkNode )
+                            // InternalElkGraphJson.g:1053:7: lv_children_3_0= ruleElkNode
                     	    {
 
                     	    							newCompositeNode(grammarAccess.getElkNodeChildrenAccess().getChildrenElkNodeParserRuleCall_1_1_1_0());
@@ -2683,7 +2683,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:1067:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:1072:3: (otherlv_4= ',' )?
             int alt22=2;
             int LA22_0 = input.LA(1);
 
@@ -2692,7 +2692,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt22) {
                 case 1 :
-                    // InternalElkGraphJson.g:1068:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:1073:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_15); 
 
@@ -2731,7 +2731,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkNodePorts"
-    // InternalElkGraphJson.g:1082:1: ruleElkNodePorts[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
+    // InternalElkGraphJson.g:1087:1: ruleElkNodePorts[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
     public final EObject ruleElkNodePorts(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -2748,17 +2748,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1088:2: ( (otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
-            // InternalElkGraphJson.g:1089:2: (otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:1093:2: ( (otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
+            // InternalElkGraphJson.g:1094:2: (otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
             {
-            // InternalElkGraphJson.g:1089:2: (otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
-            // InternalElkGraphJson.g:1090:3: otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
+            // InternalElkGraphJson.g:1094:2: (otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:1095:3: otherlv_0= '[' ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
             {
             otherlv_0=(Token)match(input,17,FOLLOW_16); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkNodePortsAccess().getLeftSquareBracketKeyword_0());
             		
-            // InternalElkGraphJson.g:1094:3: ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )?
+            // InternalElkGraphJson.g:1099:3: ( ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )* )?
             int alt24=2;
             int LA24_0 = input.LA(1);
 
@@ -2767,13 +2767,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt24) {
                 case 1 :
-                    // InternalElkGraphJson.g:1095:4: ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )*
+                    // InternalElkGraphJson.g:1100:4: ( (lv_ports_1_0= ruleElkPort ) ) (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )*
                     {
-                    // InternalElkGraphJson.g:1095:4: ( (lv_ports_1_0= ruleElkPort ) )
-                    // InternalElkGraphJson.g:1096:5: (lv_ports_1_0= ruleElkPort )
+                    // InternalElkGraphJson.g:1100:4: ( (lv_ports_1_0= ruleElkPort ) )
+                    // InternalElkGraphJson.g:1101:5: (lv_ports_1_0= ruleElkPort )
                     {
-                    // InternalElkGraphJson.g:1096:5: (lv_ports_1_0= ruleElkPort )
-                    // InternalElkGraphJson.g:1097:6: lv_ports_1_0= ruleElkPort
+                    // InternalElkGraphJson.g:1101:5: (lv_ports_1_0= ruleElkPort )
+                    // InternalElkGraphJson.g:1102:6: lv_ports_1_0= ruleElkPort
                     {
 
                     						newCompositeNode(grammarAccess.getElkNodePortsAccess().getPortsElkPortParserRuleCall_1_0_0());
@@ -2800,7 +2800,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraphJson.g:1114:4: (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )*
+                    // InternalElkGraphJson.g:1119:4: (otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) ) )*
                     loop23:
                     do {
                         int alt23=2;
@@ -2819,17 +2819,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt23) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:1115:5: otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) )
+                            // InternalElkGraphJson.g:1120:5: otherlv_2= ',' ( (lv_ports_3_0= ruleElkPort ) )
                     	    {
                     	    otherlv_2=(Token)match(input,14,FOLLOW_9); 
 
                     	    					newLeafNode(otherlv_2, grammarAccess.getElkNodePortsAccess().getCommaKeyword_1_1_0());
                     	    				
-                    	    // InternalElkGraphJson.g:1119:5: ( (lv_ports_3_0= ruleElkPort ) )
-                    	    // InternalElkGraphJson.g:1120:6: (lv_ports_3_0= ruleElkPort )
+                            // InternalElkGraphJson.g:1124:5: ( (lv_ports_3_0= ruleElkPort ) )
+                            // InternalElkGraphJson.g:1125:6: (lv_ports_3_0= ruleElkPort )
                     	    {
-                    	    // InternalElkGraphJson.g:1120:6: (lv_ports_3_0= ruleElkPort )
-                    	    // InternalElkGraphJson.g:1121:7: lv_ports_3_0= ruleElkPort
+                            // InternalElkGraphJson.g:1125:6: (lv_ports_3_0= ruleElkPort )
+                            // InternalElkGraphJson.g:1126:7: lv_ports_3_0= ruleElkPort
                     	    {
 
                     	    							newCompositeNode(grammarAccess.getElkNodePortsAccess().getPortsElkPortParserRuleCall_1_1_1_0());
@@ -2871,7 +2871,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:1140:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:1145:3: (otherlv_4= ',' )?
             int alt25=2;
             int LA25_0 = input.LA(1);
 
@@ -2880,7 +2880,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt25) {
                 case 1 :
-                    // InternalElkGraphJson.g:1141:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:1146:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_15); 
 
@@ -2919,7 +2919,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkNodeEdges"
-    // InternalElkGraphJson.g:1155:1: ruleElkNodeEdges[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
+    // InternalElkGraphJson.g:1160:1: ruleElkNodeEdges[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
     public final EObject ruleElkNodeEdges(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -2936,17 +2936,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1161:2: ( (otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
-            // InternalElkGraphJson.g:1162:2: (otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:1166:2: ( (otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
+            // InternalElkGraphJson.g:1167:2: (otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
             {
-            // InternalElkGraphJson.g:1162:2: (otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
-            // InternalElkGraphJson.g:1163:3: otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
+            // InternalElkGraphJson.g:1167:2: (otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:1168:3: otherlv_0= '[' ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
             {
             otherlv_0=(Token)match(input,17,FOLLOW_16); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkNodeEdgesAccess().getLeftSquareBracketKeyword_0());
             		
-            // InternalElkGraphJson.g:1167:3: ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )?
+            // InternalElkGraphJson.g:1172:3: ( ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )* )?
             int alt27=2;
             int LA27_0 = input.LA(1);
 
@@ -2955,13 +2955,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt27) {
                 case 1 :
-                    // InternalElkGraphJson.g:1168:4: ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )*
+                    // InternalElkGraphJson.g:1173:4: ( (lv_containedEdges_1_0= ruleElkEdge ) ) (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )*
                     {
-                    // InternalElkGraphJson.g:1168:4: ( (lv_containedEdges_1_0= ruleElkEdge ) )
-                    // InternalElkGraphJson.g:1169:5: (lv_containedEdges_1_0= ruleElkEdge )
+                    // InternalElkGraphJson.g:1173:4: ( (lv_containedEdges_1_0= ruleElkEdge ) )
+                    // InternalElkGraphJson.g:1174:5: (lv_containedEdges_1_0= ruleElkEdge )
                     {
-                    // InternalElkGraphJson.g:1169:5: (lv_containedEdges_1_0= ruleElkEdge )
-                    // InternalElkGraphJson.g:1170:6: lv_containedEdges_1_0= ruleElkEdge
+                    // InternalElkGraphJson.g:1174:5: (lv_containedEdges_1_0= ruleElkEdge )
+                    // InternalElkGraphJson.g:1175:6: lv_containedEdges_1_0= ruleElkEdge
                     {
 
                     						newCompositeNode(grammarAccess.getElkNodeEdgesAccess().getContainedEdgesElkEdgeParserRuleCall_1_0_0());
@@ -2988,7 +2988,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraphJson.g:1187:4: (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )*
+                    // InternalElkGraphJson.g:1192:4: (otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) ) )*
                     loop26:
                     do {
                         int alt26=2;
@@ -3007,17 +3007,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt26) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:1188:5: otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) )
+                            // InternalElkGraphJson.g:1193:5: otherlv_2= ',' ( (lv_containedEdges_3_0= ruleElkEdge ) )
                     	    {
                     	    otherlv_2=(Token)match(input,14,FOLLOW_9); 
 
                     	    					newLeafNode(otherlv_2, grammarAccess.getElkNodeEdgesAccess().getCommaKeyword_1_1_0());
                     	    				
-                    	    // InternalElkGraphJson.g:1192:5: ( (lv_containedEdges_3_0= ruleElkEdge ) )
-                    	    // InternalElkGraphJson.g:1193:6: (lv_containedEdges_3_0= ruleElkEdge )
+                            // InternalElkGraphJson.g:1197:5: ( (lv_containedEdges_3_0= ruleElkEdge ) )
+                            // InternalElkGraphJson.g:1198:6: (lv_containedEdges_3_0= ruleElkEdge )
                     	    {
-                    	    // InternalElkGraphJson.g:1193:6: (lv_containedEdges_3_0= ruleElkEdge )
-                    	    // InternalElkGraphJson.g:1194:7: lv_containedEdges_3_0= ruleElkEdge
+                            // InternalElkGraphJson.g:1198:6: (lv_containedEdges_3_0= ruleElkEdge )
+                            // InternalElkGraphJson.g:1199:7: lv_containedEdges_3_0= ruleElkEdge
                     	    {
 
                     	    							newCompositeNode(grammarAccess.getElkNodeEdgesAccess().getContainedEdgesElkEdgeParserRuleCall_1_1_1_0());
@@ -3059,7 +3059,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:1213:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:1218:3: (otherlv_4= ',' )?
             int alt28=2;
             int LA28_0 = input.LA(1);
 
@@ -3068,7 +3068,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt28) {
                 case 1 :
-                    // InternalElkGraphJson.g:1214:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:1219:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_15); 
 
@@ -3107,7 +3107,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkGraphElementLabels"
-    // InternalElkGraphJson.g:1228:1: ruleElkGraphElementLabels[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
+    // InternalElkGraphJson.g:1233:1: ruleElkGraphElementLabels[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) ;
     public final EObject ruleElkGraphElementLabels(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -3124,17 +3124,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1234:2: ( (otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
-            // InternalElkGraphJson.g:1235:2: (otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:1239:2: ( (otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' ) )
+            // InternalElkGraphJson.g:1240:2: (otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
             {
-            // InternalElkGraphJson.g:1235:2: (otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
-            // InternalElkGraphJson.g:1236:3: otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
+            // InternalElkGraphJson.g:1240:2: (otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']' )
+            // InternalElkGraphJson.g:1241:3: otherlv_0= '[' ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )? (otherlv_4= ',' )? otherlv_5= ']'
             {
             otherlv_0=(Token)match(input,17,FOLLOW_16); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkGraphElementLabelsAccess().getLeftSquareBracketKeyword_0());
             		
-            // InternalElkGraphJson.g:1240:3: ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )?
+            // InternalElkGraphJson.g:1245:3: ( ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )* )?
             int alt30=2;
             int LA30_0 = input.LA(1);
 
@@ -3143,13 +3143,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt30) {
                 case 1 :
-                    // InternalElkGraphJson.g:1241:4: ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )*
+                    // InternalElkGraphJson.g:1246:4: ( (lv_labels_1_0= ruleElkLabel ) ) (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )*
                     {
-                    // InternalElkGraphJson.g:1241:4: ( (lv_labels_1_0= ruleElkLabel ) )
-                    // InternalElkGraphJson.g:1242:5: (lv_labels_1_0= ruleElkLabel )
+                    // InternalElkGraphJson.g:1246:4: ( (lv_labels_1_0= ruleElkLabel ) )
+                    // InternalElkGraphJson.g:1247:5: (lv_labels_1_0= ruleElkLabel )
                     {
-                    // InternalElkGraphJson.g:1242:5: (lv_labels_1_0= ruleElkLabel )
-                    // InternalElkGraphJson.g:1243:6: lv_labels_1_0= ruleElkLabel
+                    // InternalElkGraphJson.g:1247:5: (lv_labels_1_0= ruleElkLabel )
+                    // InternalElkGraphJson.g:1248:6: lv_labels_1_0= ruleElkLabel
                     {
 
                     						newCompositeNode(grammarAccess.getElkGraphElementLabelsAccess().getLabelsElkLabelParserRuleCall_1_0_0());
@@ -3176,7 +3176,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraphJson.g:1260:4: (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )*
+                    // InternalElkGraphJson.g:1265:4: (otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) ) )*
                     loop29:
                     do {
                         int alt29=2;
@@ -3195,17 +3195,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt29) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:1261:5: otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) )
+                            // InternalElkGraphJson.g:1266:5: otherlv_2= ',' ( (lv_labels_3_0= ruleElkLabel ) )
                     	    {
                     	    otherlv_2=(Token)match(input,14,FOLLOW_9); 
 
                     	    					newLeafNode(otherlv_2, grammarAccess.getElkGraphElementLabelsAccess().getCommaKeyword_1_1_0());
                     	    				
-                    	    // InternalElkGraphJson.g:1265:5: ( (lv_labels_3_0= ruleElkLabel ) )
-                    	    // InternalElkGraphJson.g:1266:6: (lv_labels_3_0= ruleElkLabel )
+                            // InternalElkGraphJson.g:1270:5: ( (lv_labels_3_0= ruleElkLabel ) )
+                            // InternalElkGraphJson.g:1271:6: (lv_labels_3_0= ruleElkLabel )
                     	    {
-                    	    // InternalElkGraphJson.g:1266:6: (lv_labels_3_0= ruleElkLabel )
-                    	    // InternalElkGraphJson.g:1267:7: lv_labels_3_0= ruleElkLabel
+                            // InternalElkGraphJson.g:1271:6: (lv_labels_3_0= ruleElkLabel )
+                            // InternalElkGraphJson.g:1272:7: lv_labels_3_0= ruleElkLabel
                     	    {
 
                     	    							newCompositeNode(grammarAccess.getElkGraphElementLabelsAccess().getLabelsElkLabelParserRuleCall_1_1_1_0());
@@ -3247,7 +3247,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:1286:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:1291:3: (otherlv_4= ',' )?
             int alt31=2;
             int LA31_0 = input.LA(1);
 
@@ -3256,7 +3256,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt31) {
                 case 1 :
-                    // InternalElkGraphJson.g:1287:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:1292:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_15); 
 
@@ -3295,7 +3295,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleElkGraphElementProperties"
-    // InternalElkGraphJson.g:1301:1: ruleElkGraphElementProperties[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}' ) ;
+    // InternalElkGraphJson.g:1306:1: ruleElkGraphElementProperties[EObject in_current] returns [EObject current=in_current] : (otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}' ) ;
     public final EObject ruleElkGraphElementProperties(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -3312,17 +3312,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1307:2: ( (otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}' ) )
-            // InternalElkGraphJson.g:1308:2: (otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}' )
+            // InternalElkGraphJson.g:1312:2: ( (otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}' ) )
+            // InternalElkGraphJson.g:1313:2: (otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}' )
             {
-            // InternalElkGraphJson.g:1308:2: (otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}' )
-            // InternalElkGraphJson.g:1309:3: otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}'
+            // InternalElkGraphJson.g:1313:2: (otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}' )
+            // InternalElkGraphJson.g:1314:3: otherlv_0= '{' ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )? (otherlv_4= ',' )? otherlv_5= '}'
             {
             otherlv_0=(Token)match(input,13,FOLLOW_17); 
 
             			newLeafNode(otherlv_0, grammarAccess.getElkGraphElementPropertiesAccess().getLeftCurlyBracketKeyword_0());
             		
-            // InternalElkGraphJson.g:1313:3: ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )?
+            // InternalElkGraphJson.g:1318:3: ( ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )* )?
             int alt33=2;
             int LA33_0 = input.LA(1);
 
@@ -3331,13 +3331,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt33) {
                 case 1 :
-                    // InternalElkGraphJson.g:1314:4: ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )*
+                    // InternalElkGraphJson.g:1319:4: ( (lv_properties_1_0= ruleProperty ) ) (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )*
                     {
-                    // InternalElkGraphJson.g:1314:4: ( (lv_properties_1_0= ruleProperty ) )
-                    // InternalElkGraphJson.g:1315:5: (lv_properties_1_0= ruleProperty )
+                    // InternalElkGraphJson.g:1319:4: ( (lv_properties_1_0= ruleProperty ) )
+                    // InternalElkGraphJson.g:1320:5: (lv_properties_1_0= ruleProperty )
                     {
-                    // InternalElkGraphJson.g:1315:5: (lv_properties_1_0= ruleProperty )
-                    // InternalElkGraphJson.g:1316:6: lv_properties_1_0= ruleProperty
+                    // InternalElkGraphJson.g:1320:5: (lv_properties_1_0= ruleProperty )
+                    // InternalElkGraphJson.g:1321:6: lv_properties_1_0= ruleProperty
                     {
 
                     						newCompositeNode(grammarAccess.getElkGraphElementPropertiesAccess().getPropertiesPropertyParserRuleCall_1_0_0());
@@ -3364,7 +3364,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalElkGraphJson.g:1333:4: (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )*
+                    // InternalElkGraphJson.g:1338:4: (otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) ) )*
                     loop32:
                     do {
                         int alt32=2;
@@ -3383,17 +3383,17 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt32) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:1334:5: otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) )
+                            // InternalElkGraphJson.g:1339:5: otherlv_2= ',' ( (lv_properties_3_0= ruleProperty ) )
                     	    {
                     	    otherlv_2=(Token)match(input,14,FOLLOW_18); 
 
                     	    					newLeafNode(otherlv_2, grammarAccess.getElkGraphElementPropertiesAccess().getCommaKeyword_1_1_0());
                     	    				
-                    	    // InternalElkGraphJson.g:1338:5: ( (lv_properties_3_0= ruleProperty ) )
-                    	    // InternalElkGraphJson.g:1339:6: (lv_properties_3_0= ruleProperty )
+                            // InternalElkGraphJson.g:1343:5: ( (lv_properties_3_0= ruleProperty ) )
+                            // InternalElkGraphJson.g:1344:6: (lv_properties_3_0= ruleProperty )
                     	    {
-                    	    // InternalElkGraphJson.g:1339:6: (lv_properties_3_0= ruleProperty )
-                    	    // InternalElkGraphJson.g:1340:7: lv_properties_3_0= ruleProperty
+                            // InternalElkGraphJson.g:1344:6: (lv_properties_3_0= ruleProperty )
+                            // InternalElkGraphJson.g:1345:7: lv_properties_3_0= ruleProperty
                     	    {
 
                     	    							newCompositeNode(grammarAccess.getElkGraphElementPropertiesAccess().getPropertiesPropertyParserRuleCall_1_1_1_0());
@@ -3435,7 +3435,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:1359:3: (otherlv_4= ',' )?
+            // InternalElkGraphJson.g:1364:3: (otherlv_4= ',' )?
             int alt34=2;
             int LA34_0 = input.LA(1);
 
@@ -3444,7 +3444,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt34) {
                 case 1 :
-                    // InternalElkGraphJson.g:1360:4: otherlv_4= ','
+                    // InternalElkGraphJson.g:1365:4: otherlv_4= ','
                     {
                     otherlv_4=(Token)match(input,14,FOLLOW_6); 
 
@@ -3483,7 +3483,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleShapeElement"
-    // InternalElkGraphJson.g:1374:1: ruleShapeElement[EObject in_current] returns [EObject current=in_current] : ( ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) ) | ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) ) | ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) ) | ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) ) ) ;
+    // InternalElkGraphJson.g:1379:1: ruleShapeElement[EObject in_current] returns [EObject current=in_current] : ( ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) ) | ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) ) | ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) ) | ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) ) ) ;
     public final EObject ruleShapeElement(EObject in_current) throws RecognitionException {
         EObject current = in_current;
 
@@ -3504,10 +3504,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1380:2: ( ( ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) ) | ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) ) | ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) ) | ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) ) ) )
-            // InternalElkGraphJson.g:1381:2: ( ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) ) | ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) ) | ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) ) | ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) ) )
+            // InternalElkGraphJson.g:1385:2: ( ( ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) ) | ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) ) | ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) ) | ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) ) ) )
+            // InternalElkGraphJson.g:1386:2: ( ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) ) | ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) ) | ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) ) | ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) ) )
             {
-            // InternalElkGraphJson.g:1381:2: ( ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) ) | ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) ) | ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) ) | ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) ) )
+            // InternalElkGraphJson.g:1386:2: ( ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) ) | ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) ) | ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) ) | ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) ) )
             int alt35=4;
             switch ( input.LA(1) ) {
             case 43:
@@ -3547,10 +3547,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt35) {
                 case 1 :
-                    // InternalElkGraphJson.g:1382:3: ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) )
+                    // InternalElkGraphJson.g:1387:3: ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) )
                     {
-                    // InternalElkGraphJson.g:1382:3: ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) )
-                    // InternalElkGraphJson.g:1383:4: ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) )
+                    // InternalElkGraphJson.g:1387:3: ( ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) ) )
+                    // InternalElkGraphJson.g:1388:4: ruleKeyX otherlv_1= ':' ( (lv_x_2_0= ruleNumber ) )
                     {
 
                     				newCompositeNode(grammarAccess.getShapeElementAccess().getKeyXParserRuleCall_0_0());
@@ -3567,11 +3567,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     				newLeafNode(otherlv_1, grammarAccess.getShapeElementAccess().getColonKeyword_0_1());
                     			
-                    // InternalElkGraphJson.g:1394:4: ( (lv_x_2_0= ruleNumber ) )
-                    // InternalElkGraphJson.g:1395:5: (lv_x_2_0= ruleNumber )
+                    // InternalElkGraphJson.g:1399:4: ( (lv_x_2_0= ruleNumber ) )
+                    // InternalElkGraphJson.g:1400:5: (lv_x_2_0= ruleNumber )
                     {
-                    // InternalElkGraphJson.g:1395:5: (lv_x_2_0= ruleNumber )
-                    // InternalElkGraphJson.g:1396:6: lv_x_2_0= ruleNumber
+                    // InternalElkGraphJson.g:1400:5: (lv_x_2_0= ruleNumber )
+                    // InternalElkGraphJson.g:1401:6: lv_x_2_0= ruleNumber
                     {
 
                     						newCompositeNode(grammarAccess.getShapeElementAccess().getXNumberParserRuleCall_0_2_0());
@@ -3605,10 +3605,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:1415:3: ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) )
+                    // InternalElkGraphJson.g:1420:3: ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) )
                     {
-                    // InternalElkGraphJson.g:1415:3: ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) )
-                    // InternalElkGraphJson.g:1416:4: ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) )
+                    // InternalElkGraphJson.g:1420:3: ( ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) ) )
+                    // InternalElkGraphJson.g:1421:4: ruleKeyY otherlv_4= ':' ( (lv_y_5_0= ruleNumber ) )
                     {
 
                     				newCompositeNode(grammarAccess.getShapeElementAccess().getKeyYParserRuleCall_1_0());
@@ -3625,11 +3625,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     				newLeafNode(otherlv_4, grammarAccess.getShapeElementAccess().getColonKeyword_1_1());
                     			
-                    // InternalElkGraphJson.g:1427:4: ( (lv_y_5_0= ruleNumber ) )
-                    // InternalElkGraphJson.g:1428:5: (lv_y_5_0= ruleNumber )
+                    // InternalElkGraphJson.g:1432:4: ( (lv_y_5_0= ruleNumber ) )
+                    // InternalElkGraphJson.g:1433:5: (lv_y_5_0= ruleNumber )
                     {
-                    // InternalElkGraphJson.g:1428:5: (lv_y_5_0= ruleNumber )
-                    // InternalElkGraphJson.g:1429:6: lv_y_5_0= ruleNumber
+                    // InternalElkGraphJson.g:1433:5: (lv_y_5_0= ruleNumber )
+                    // InternalElkGraphJson.g:1434:6: lv_y_5_0= ruleNumber
                     {
 
                     						newCompositeNode(grammarAccess.getShapeElementAccess().getYNumberParserRuleCall_1_2_0());
@@ -3663,10 +3663,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:1448:3: ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) )
+                    // InternalElkGraphJson.g:1453:3: ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) )
                     {
-                    // InternalElkGraphJson.g:1448:3: ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) )
-                    // InternalElkGraphJson.g:1449:4: ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) )
+                    // InternalElkGraphJson.g:1453:3: ( ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) ) )
+                    // InternalElkGraphJson.g:1454:4: ruleKeyWidth otherlv_7= ':' ( (lv_width_8_0= ruleNumber ) )
                     {
 
                     				newCompositeNode(grammarAccess.getShapeElementAccess().getKeyWidthParserRuleCall_2_0());
@@ -3683,11 +3683,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     				newLeafNode(otherlv_7, grammarAccess.getShapeElementAccess().getColonKeyword_2_1());
                     			
-                    // InternalElkGraphJson.g:1460:4: ( (lv_width_8_0= ruleNumber ) )
-                    // InternalElkGraphJson.g:1461:5: (lv_width_8_0= ruleNumber )
+                    // InternalElkGraphJson.g:1465:4: ( (lv_width_8_0= ruleNumber ) )
+                    // InternalElkGraphJson.g:1466:5: (lv_width_8_0= ruleNumber )
                     {
-                    // InternalElkGraphJson.g:1461:5: (lv_width_8_0= ruleNumber )
-                    // InternalElkGraphJson.g:1462:6: lv_width_8_0= ruleNumber
+                    // InternalElkGraphJson.g:1466:5: (lv_width_8_0= ruleNumber )
+                    // InternalElkGraphJson.g:1467:6: lv_width_8_0= ruleNumber
                     {
 
                     						newCompositeNode(grammarAccess.getShapeElementAccess().getWidthNumberParserRuleCall_2_2_0());
@@ -3721,10 +3721,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalElkGraphJson.g:1481:3: ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) )
+                    // InternalElkGraphJson.g:1486:3: ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) )
                     {
-                    // InternalElkGraphJson.g:1481:3: ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) )
-                    // InternalElkGraphJson.g:1482:4: ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) )
+                    // InternalElkGraphJson.g:1486:3: ( ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) ) )
+                    // InternalElkGraphJson.g:1487:4: ruleKeyHeight otherlv_10= ':' ( (lv_height_11_0= ruleNumber ) )
                     {
 
                     				newCompositeNode(grammarAccess.getShapeElementAccess().getKeyHeightParserRuleCall_3_0());
@@ -3741,11 +3741,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     				newLeafNode(otherlv_10, grammarAccess.getShapeElementAccess().getColonKeyword_3_1());
                     			
-                    // InternalElkGraphJson.g:1493:4: ( (lv_height_11_0= ruleNumber ) )
-                    // InternalElkGraphJson.g:1494:5: (lv_height_11_0= ruleNumber )
+                    // InternalElkGraphJson.g:1498:4: ( (lv_height_11_0= ruleNumber ) )
+                    // InternalElkGraphJson.g:1499:5: (lv_height_11_0= ruleNumber )
                     {
-                    // InternalElkGraphJson.g:1494:5: (lv_height_11_0= ruleNumber )
-                    // InternalElkGraphJson.g:1495:6: lv_height_11_0= ruleNumber
+                    // InternalElkGraphJson.g:1499:5: (lv_height_11_0= ruleNumber )
+                    // InternalElkGraphJson.g:1500:6: lv_height_11_0= ruleNumber
                     {
 
                     						newCompositeNode(grammarAccess.getShapeElementAccess().getHeightNumberParserRuleCall_3_2_0());
@@ -3801,7 +3801,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleProperty"
-    // InternalElkGraphJson.g:1517:1: entryRuleProperty returns [EObject current=null] : iv_ruleProperty= ruleProperty EOF ;
+    // InternalElkGraphJson.g:1522:1: entryRuleProperty returns [EObject current=null] : iv_ruleProperty= ruleProperty EOF ;
     public final EObject entryRuleProperty() throws RecognitionException {
         EObject current = null;
 
@@ -3809,8 +3809,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:1517:49: (iv_ruleProperty= ruleProperty EOF )
-            // InternalElkGraphJson.g:1518:2: iv_ruleProperty= ruleProperty EOF
+            // InternalElkGraphJson.g:1522:49: (iv_ruleProperty= ruleProperty EOF )
+            // InternalElkGraphJson.g:1523:2: iv_ruleProperty= ruleProperty EOF
             {
              newCompositeNode(grammarAccess.getPropertyRule()); 
             pushFollow(FOLLOW_1);
@@ -3837,7 +3837,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleProperty"
-    // InternalElkGraphJson.g:1524:1: ruleProperty returns [EObject current=null] : ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) ) ) ;
+    // InternalElkGraphJson.g:1529:1: ruleProperty returns [EObject current=null] : ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) | ( (lv_value_5_0= ruleListValue ) ) ) ) ;
     public final EObject ruleProperty() throws RecognitionException {
         EObject current = null;
 
@@ -3850,22 +3850,24 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
         AntlrDatatypeRuleToken lv_value_4_0 = null;
 
+        AntlrDatatypeRuleToken lv_value_5_0 = null;
+
 
 
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1530:2: ( ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) ) ) )
-            // InternalElkGraphJson.g:1531:2: ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) ) )
+            // InternalElkGraphJson.g:1535:2: ( ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) | ( (lv_value_5_0= ruleListValue ) ) ) ) )
+            // InternalElkGraphJson.g:1536:2: ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) | ( (lv_value_5_0= ruleListValue ) ) ) )
             {
-            // InternalElkGraphJson.g:1531:2: ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) ) )
-            // InternalElkGraphJson.g:1532:3: ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) )
+            // InternalElkGraphJson.g:1536:2: ( ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) | ( (lv_value_5_0= ruleListValue ) ) ) )
+            // InternalElkGraphJson.g:1537:3: ( (lv_key_0_0= rulePropertyKey ) ) otherlv_1= ':' ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) | ( (lv_value_5_0= ruleListValue ) ) )
             {
-            // InternalElkGraphJson.g:1532:3: ( (lv_key_0_0= rulePropertyKey ) )
-            // InternalElkGraphJson.g:1533:4: (lv_key_0_0= rulePropertyKey )
+            // InternalElkGraphJson.g:1537:3: ( (lv_key_0_0= rulePropertyKey ) )
+            // InternalElkGraphJson.g:1538:4: (lv_key_0_0= rulePropertyKey )
             {
-            // InternalElkGraphJson.g:1533:4: (lv_key_0_0= rulePropertyKey )
-            // InternalElkGraphJson.g:1534:5: lv_key_0_0= rulePropertyKey
+            // InternalElkGraphJson.g:1538:4: (lv_key_0_0= rulePropertyKey )
+            // InternalElkGraphJson.g:1539:5: lv_key_0_0= rulePropertyKey
             {
 
             					newCompositeNode(grammarAccess.getPropertyAccess().getKeyPropertyKeyParserRuleCall_0_0());
@@ -3896,8 +3898,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getPropertyAccess().getColonKeyword_1());
             		
-            // InternalElkGraphJson.g:1555:3: ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) )
-            int alt36=3;
+            // InternalElkGraphJson.g:1560:3: ( ( (lv_value_2_0= ruleStringValue ) ) | ( (lv_value_3_0= ruleNumberValue ) ) | ( (lv_value_4_0= ruleBooleanValue ) ) | ( (lv_value_5_0= ruleListValue ) ) )
+            int alt36=4;
             switch ( input.LA(1) ) {
             case RULE_STRING:
                 {
@@ -3916,6 +3918,11 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                 alt36=3;
                 }
                 break;
+            case 17:
+                {
+                alt36=4;
+                }
+                break;
             default:
                 NoViableAltException nvae =
                     new NoViableAltException("", 36, 0, input);
@@ -3925,13 +3932,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt36) {
                 case 1 :
-                    // InternalElkGraphJson.g:1556:4: ( (lv_value_2_0= ruleStringValue ) )
+                    // InternalElkGraphJson.g:1561:4: ( (lv_value_2_0= ruleStringValue ) )
                     {
-                    // InternalElkGraphJson.g:1556:4: ( (lv_value_2_0= ruleStringValue ) )
-                    // InternalElkGraphJson.g:1557:5: (lv_value_2_0= ruleStringValue )
+                    // InternalElkGraphJson.g:1561:4: ( (lv_value_2_0= ruleStringValue ) )
+                    // InternalElkGraphJson.g:1562:5: (lv_value_2_0= ruleStringValue )
                     {
-                    // InternalElkGraphJson.g:1557:5: (lv_value_2_0= ruleStringValue )
-                    // InternalElkGraphJson.g:1558:6: lv_value_2_0= ruleStringValue
+                    // InternalElkGraphJson.g:1562:5: (lv_value_2_0= ruleStringValue )
+                    // InternalElkGraphJson.g:1563:6: lv_value_2_0= ruleStringValue
                     {
 
                     						newCompositeNode(grammarAccess.getPropertyAccess().getValueStringValueParserRuleCall_2_0_0());
@@ -3962,13 +3969,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:1576:4: ( (lv_value_3_0= ruleNumberValue ) )
+                    // InternalElkGraphJson.g:1581:4: ( (lv_value_3_0= ruleNumberValue ) )
                     {
-                    // InternalElkGraphJson.g:1576:4: ( (lv_value_3_0= ruleNumberValue ) )
-                    // InternalElkGraphJson.g:1577:5: (lv_value_3_0= ruleNumberValue )
+                    // InternalElkGraphJson.g:1581:4: ( (lv_value_3_0= ruleNumberValue ) )
+                    // InternalElkGraphJson.g:1582:5: (lv_value_3_0= ruleNumberValue )
                     {
-                    // InternalElkGraphJson.g:1577:5: (lv_value_3_0= ruleNumberValue )
-                    // InternalElkGraphJson.g:1578:6: lv_value_3_0= ruleNumberValue
+                    // InternalElkGraphJson.g:1582:5: (lv_value_3_0= ruleNumberValue )
+                    // InternalElkGraphJson.g:1583:6: lv_value_3_0= ruleNumberValue
                     {
 
                     						newCompositeNode(grammarAccess.getPropertyAccess().getValueNumberValueParserRuleCall_2_1_0());
@@ -3999,13 +4006,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:1596:4: ( (lv_value_4_0= ruleBooleanValue ) )
+                    // InternalElkGraphJson.g:1601:4: ( (lv_value_4_0= ruleBooleanValue ) )
                     {
-                    // InternalElkGraphJson.g:1596:4: ( (lv_value_4_0= ruleBooleanValue ) )
-                    // InternalElkGraphJson.g:1597:5: (lv_value_4_0= ruleBooleanValue )
+                    // InternalElkGraphJson.g:1601:4: ( (lv_value_4_0= ruleBooleanValue ) )
+                    // InternalElkGraphJson.g:1602:5: (lv_value_4_0= ruleBooleanValue )
                     {
-                    // InternalElkGraphJson.g:1597:5: (lv_value_4_0= ruleBooleanValue )
-                    // InternalElkGraphJson.g:1598:6: lv_value_4_0= ruleBooleanValue
+                    // InternalElkGraphJson.g:1602:5: (lv_value_4_0= ruleBooleanValue )
+                    // InternalElkGraphJson.g:1603:6: lv_value_4_0= ruleBooleanValue
                     {
 
                     						newCompositeNode(grammarAccess.getPropertyAccess().getValueBooleanValueParserRuleCall_2_2_0());
@@ -4025,6 +4032,43 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     							lv_value_4_0,
                     							"org.eclipse.elk.graph.json.text.ElkGraphJson.BooleanValue");
                     						afterParserOrEnumRuleCall();
+
+
+                    }
+
+
+                    }
+
+
+                    }
+                    break;
+                case 4 :
+                    // InternalElkGraphJson.g:1621:4: ( (lv_value_5_0= ruleListValue ) )
+                    {
+                    // InternalElkGraphJson.g:1621:4: ( (lv_value_5_0= ruleListValue ) )
+                    // InternalElkGraphJson.g:1622:5: (lv_value_5_0= ruleListValue )
+                    {
+                    // InternalElkGraphJson.g:1622:5: (lv_value_5_0= ruleListValue )
+                    // InternalElkGraphJson.g:1623:6: lv_value_5_0= ruleListValue
+                    {
+
+                                            newCompositeNode(grammarAccess.getPropertyAccess().getValueListValueParserRuleCall_2_3_0());
+
+                    pushFollow(FOLLOW_2);
+                    lv_value_5_0=ruleListValue();
+
+                    state._fsp--;
+
+
+                                            if (current==null) {
+                                                current = createModelElementForParent(grammarAccess.getPropertyRule());
+                                            }
+                                            set(
+                                                current,
+                                                "value",
+                                                lv_value_5_0,
+                                                "org.eclipse.elk.graph.json.text.ElkGraphJson.ListValue");
+                                            afterParserOrEnumRuleCall();
                     					
 
                     }
@@ -4061,7 +4105,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRulePropertyKey"
-    // InternalElkGraphJson.g:1620:1: entryRulePropertyKey returns [String current=null] : iv_rulePropertyKey= rulePropertyKey EOF ;
+    // InternalElkGraphJson.g:1645:1: entryRulePropertyKey returns [String current=null] : iv_rulePropertyKey= rulePropertyKey EOF ;
     public final String entryRulePropertyKey() throws RecognitionException {
         String current = null;
 
@@ -4072,8 +4116,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	HiddenTokens myHiddenTokenState = ((XtextTokenStream)input).setHiddenTokens();
 
         try {
-            // InternalElkGraphJson.g:1622:2: (iv_rulePropertyKey= rulePropertyKey EOF )
-            // InternalElkGraphJson.g:1623:2: iv_rulePropertyKey= rulePropertyKey EOF
+            // InternalElkGraphJson.g:1647:2: (iv_rulePropertyKey= rulePropertyKey EOF )
+            // InternalElkGraphJson.g:1648:2: iv_rulePropertyKey= rulePropertyKey EOF
             {
              newCompositeNode(grammarAccess.getPropertyKeyRule()); 
             pushFollow(FOLLOW_1);
@@ -4103,7 +4147,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "rulePropertyKey"
-    // InternalElkGraphJson.g:1632:1: rulePropertyKey returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) ;
+    // InternalElkGraphJson.g:1657:1: rulePropertyKey returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) ;
     public final AntlrDatatypeRuleToken rulePropertyKey() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4115,10 +4159,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	HiddenTokens myHiddenTokenState = ((XtextTokenStream)input).setHiddenTokens();
 
         try {
-            // InternalElkGraphJson.g:1639:2: ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) )
-            // InternalElkGraphJson.g:1640:2: (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID )
+            // InternalElkGraphJson.g:1664:2: ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) )
+            // InternalElkGraphJson.g:1665:2: (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID )
             {
-            // InternalElkGraphJson.g:1640:2: (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID )
+            // InternalElkGraphJson.g:1665:2: (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID )
             int alt37=2;
             int LA37_0 = input.LA(1);
 
@@ -4136,7 +4180,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt37) {
                 case 1 :
-                    // InternalElkGraphJson.g:1641:3: this_STRING_0= RULE_STRING
+                    // InternalElkGraphJson.g:1666:3: this_STRING_0= RULE_STRING
                     {
                     this_STRING_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -4149,7 +4193,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:1649:3: this_ID_1= RULE_ID
+                    // InternalElkGraphJson.g:1674:3: this_ID_1= RULE_ID
                     {
                     this_ID_1=(Token)match(input,RULE_ID,FOLLOW_2); 
 
@@ -4187,7 +4231,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleStringValue"
-    // InternalElkGraphJson.g:1663:1: entryRuleStringValue returns [String current=null] : iv_ruleStringValue= ruleStringValue EOF ;
+    // InternalElkGraphJson.g:1688:1: entryRuleStringValue returns [String current=null] : iv_ruleStringValue= ruleStringValue EOF ;
     public final String entryRuleStringValue() throws RecognitionException {
         String current = null;
 
@@ -4195,8 +4239,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:1663:51: (iv_ruleStringValue= ruleStringValue EOF )
-            // InternalElkGraphJson.g:1664:2: iv_ruleStringValue= ruleStringValue EOF
+            // InternalElkGraphJson.g:1688:51: (iv_ruleStringValue= ruleStringValue EOF )
+            // InternalElkGraphJson.g:1689:2: iv_ruleStringValue= ruleStringValue EOF
             {
              newCompositeNode(grammarAccess.getStringValueRule()); 
             pushFollow(FOLLOW_1);
@@ -4223,7 +4267,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleStringValue"
-    // InternalElkGraphJson.g:1670:1: ruleStringValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : this_STRING_0= RULE_STRING ;
+    // InternalElkGraphJson.g:1695:1: ruleStringValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : this_STRING_0= RULE_STRING ;
     public final AntlrDatatypeRuleToken ruleStringValue() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4233,8 +4277,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1676:2: (this_STRING_0= RULE_STRING )
-            // InternalElkGraphJson.g:1677:2: this_STRING_0= RULE_STRING
+            // InternalElkGraphJson.g:1701:2: (this_STRING_0= RULE_STRING )
+            // InternalElkGraphJson.g:1702:2: this_STRING_0= RULE_STRING
             {
             this_STRING_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -4263,7 +4307,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleNumberValue"
-    // InternalElkGraphJson.g:1687:1: entryRuleNumberValue returns [String current=null] : iv_ruleNumberValue= ruleNumberValue EOF ;
+    // InternalElkGraphJson.g:1712:1: entryRuleNumberValue returns [String current=null] : iv_ruleNumberValue= ruleNumberValue EOF ;
     public final String entryRuleNumberValue() throws RecognitionException {
         String current = null;
 
@@ -4271,8 +4315,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:1687:51: (iv_ruleNumberValue= ruleNumberValue EOF )
-            // InternalElkGraphJson.g:1688:2: iv_ruleNumberValue= ruleNumberValue EOF
+            // InternalElkGraphJson.g:1712:51: (iv_ruleNumberValue= ruleNumberValue EOF )
+            // InternalElkGraphJson.g:1713:2: iv_ruleNumberValue= ruleNumberValue EOF
             {
              newCompositeNode(grammarAccess.getNumberValueRule()); 
             pushFollow(FOLLOW_1);
@@ -4299,7 +4343,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleNumberValue"
-    // InternalElkGraphJson.g:1694:1: ruleNumberValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) ;
+    // InternalElkGraphJson.g:1719:1: ruleNumberValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) ;
     public final AntlrDatatypeRuleToken ruleNumberValue() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4310,10 +4354,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1700:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) )
-            // InternalElkGraphJson.g:1701:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
+            // InternalElkGraphJson.g:1725:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) )
+            // InternalElkGraphJson.g:1726:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
             {
-            // InternalElkGraphJson.g:1701:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
+            // InternalElkGraphJson.g:1726:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
             int alt38=2;
             int LA38_0 = input.LA(1);
 
@@ -4331,7 +4375,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt38) {
                 case 1 :
-                    // InternalElkGraphJson.g:1702:3: this_SIGNED_INT_0= RULE_SIGNED_INT
+                    // InternalElkGraphJson.g:1727:3: this_SIGNED_INT_0= RULE_SIGNED_INT
                     {
                     this_SIGNED_INT_0=(Token)match(input,RULE_SIGNED_INT,FOLLOW_2); 
 
@@ -4344,7 +4388,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:1710:3: this_FLOAT_1= RULE_FLOAT
+                    // InternalElkGraphJson.g:1735:3: this_FLOAT_1= RULE_FLOAT
                     {
                     this_FLOAT_1=(Token)match(input,RULE_FLOAT,FOLLOW_2); 
 
@@ -4379,7 +4423,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleBooleanValue"
-    // InternalElkGraphJson.g:1721:1: entryRuleBooleanValue returns [String current=null] : iv_ruleBooleanValue= ruleBooleanValue EOF ;
+    // InternalElkGraphJson.g:1746:1: entryRuleBooleanValue returns [String current=null] : iv_ruleBooleanValue= ruleBooleanValue EOF ;
     public final String entryRuleBooleanValue() throws RecognitionException {
         String current = null;
 
@@ -4387,8 +4431,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:1721:52: (iv_ruleBooleanValue= ruleBooleanValue EOF )
-            // InternalElkGraphJson.g:1722:2: iv_ruleBooleanValue= ruleBooleanValue EOF
+            // InternalElkGraphJson.g:1746:52: (iv_ruleBooleanValue= ruleBooleanValue EOF )
+            // InternalElkGraphJson.g:1747:2: iv_ruleBooleanValue= ruleBooleanValue EOF
             {
              newCompositeNode(grammarAccess.getBooleanValueRule()); 
             pushFollow(FOLLOW_1);
@@ -4415,7 +4459,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleBooleanValue"
-    // InternalElkGraphJson.g:1728:1: ruleBooleanValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= 'true' | kw= 'false' ) ;
+    // InternalElkGraphJson.g:1753:1: ruleBooleanValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= 'true' | kw= 'false' ) ;
     public final AntlrDatatypeRuleToken ruleBooleanValue() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4425,10 +4469,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1734:2: ( (kw= 'true' | kw= 'false' ) )
-            // InternalElkGraphJson.g:1735:2: (kw= 'true' | kw= 'false' )
+            // InternalElkGraphJson.g:1759:2: ( (kw= 'true' | kw= 'false' ) )
+            // InternalElkGraphJson.g:1760:2: (kw= 'true' | kw= 'false' )
             {
-            // InternalElkGraphJson.g:1735:2: (kw= 'true' | kw= 'false' )
+            // InternalElkGraphJson.g:1760:2: (kw= 'true' | kw= 'false' )
             int alt39=2;
             int LA39_0 = input.LA(1);
 
@@ -4446,7 +4490,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt39) {
                 case 1 :
-                    // InternalElkGraphJson.g:1736:3: kw= 'true'
+                    // InternalElkGraphJson.g:1761:3: kw= 'true'
                     {
                     kw=(Token)match(input,19,FOLLOW_2); 
 
@@ -4457,7 +4501,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:1742:3: kw= 'false'
+                    // InternalElkGraphJson.g:1767:3: kw= 'false'
                     {
                     kw=(Token)match(input,20,FOLLOW_2); 
 
@@ -4490,7 +4534,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleNumber"
-    // InternalElkGraphJson.g:1751:1: entryRuleNumber returns [String current=null] : iv_ruleNumber= ruleNumber EOF ;
+    // InternalElkGraphJson.g:1776:1: entryRuleNumber returns [String current=null] : iv_ruleNumber= ruleNumber EOF ;
     public final String entryRuleNumber() throws RecognitionException {
         String current = null;
 
@@ -4498,8 +4542,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:1751:46: (iv_ruleNumber= ruleNumber EOF )
-            // InternalElkGraphJson.g:1752:2: iv_ruleNumber= ruleNumber EOF
+            // InternalElkGraphJson.g:1776:46: (iv_ruleNumber= ruleNumber EOF )
+            // InternalElkGraphJson.g:1777:2: iv_ruleNumber= ruleNumber EOF
             {
              newCompositeNode(grammarAccess.getNumberRule()); 
             pushFollow(FOLLOW_1);
@@ -4526,7 +4570,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleNumber"
-    // InternalElkGraphJson.g:1758:1: ruleNumber returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) ;
+    // InternalElkGraphJson.g:1783:1: ruleNumber returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) ;
     public final AntlrDatatypeRuleToken ruleNumber() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4537,10 +4581,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1764:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) )
-            // InternalElkGraphJson.g:1765:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
+            // InternalElkGraphJson.g:1789:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT ) )
+            // InternalElkGraphJson.g:1790:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
             {
-            // InternalElkGraphJson.g:1765:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
+            // InternalElkGraphJson.g:1790:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT )
             int alt40=2;
             int LA40_0 = input.LA(1);
 
@@ -4558,7 +4602,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt40) {
                 case 1 :
-                    // InternalElkGraphJson.g:1766:3: this_SIGNED_INT_0= RULE_SIGNED_INT
+                    // InternalElkGraphJson.g:1791:3: this_SIGNED_INT_0= RULE_SIGNED_INT
                     {
                     this_SIGNED_INT_0=(Token)match(input,RULE_SIGNED_INT,FOLLOW_2); 
 
@@ -4571,7 +4615,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:1774:3: this_FLOAT_1= RULE_FLOAT
+                    // InternalElkGraphJson.g:1799:3: this_FLOAT_1= RULE_FLOAT
                     {
                     this_FLOAT_1=(Token)match(input,RULE_FLOAT,FOLLOW_2); 
 
@@ -4606,7 +4650,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleJsonObject"
-    // InternalElkGraphJson.g:1785:1: entryRuleJsonObject returns [String current=null] : iv_ruleJsonObject= ruleJsonObject EOF ;
+    // InternalElkGraphJson.g:1810:1: entryRuleJsonObject returns [String current=null] : iv_ruleJsonObject= ruleJsonObject EOF ;
     public final String entryRuleJsonObject() throws RecognitionException {
         String current = null;
 
@@ -4614,8 +4658,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:1785:50: (iv_ruleJsonObject= ruleJsonObject EOF )
-            // InternalElkGraphJson.g:1786:2: iv_ruleJsonObject= ruleJsonObject EOF
+            // InternalElkGraphJson.g:1810:50: (iv_ruleJsonObject= ruleJsonObject EOF )
+            // InternalElkGraphJson.g:1811:2: iv_ruleJsonObject= ruleJsonObject EOF
             {
              newCompositeNode(grammarAccess.getJsonObjectRule()); 
             pushFollow(FOLLOW_1);
@@ -4642,7 +4686,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleJsonObject"
-    // InternalElkGraphJson.g:1792:1: ruleJsonObject returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}' ) ;
+    // InternalElkGraphJson.g:1817:1: ruleJsonObject returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}' ) ;
     public final AntlrDatatypeRuleToken ruleJsonObject() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4656,18 +4700,18 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1798:2: ( (kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}' ) )
-            // InternalElkGraphJson.g:1799:2: (kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}' )
+            // InternalElkGraphJson.g:1823:2: ( (kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}' ) )
+            // InternalElkGraphJson.g:1824:2: (kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}' )
             {
-            // InternalElkGraphJson.g:1799:2: (kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}' )
-            // InternalElkGraphJson.g:1800:3: kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}'
+            // InternalElkGraphJson.g:1824:2: (kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}' )
+            // InternalElkGraphJson.g:1825:3: kw= '{' (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )? (kw= ',' )? kw= '}'
             {
             kw=(Token)match(input,13,FOLLOW_3); 
 
             			current.merge(kw);
             			newLeafNode(kw, grammarAccess.getJsonObjectAccess().getLeftCurlyBracketKeyword_0());
             		
-            // InternalElkGraphJson.g:1805:3: (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )?
+            // InternalElkGraphJson.g:1830:3: (this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )* )?
             int alt42=2;
             int LA42_0 = input.LA(1);
 
@@ -4676,7 +4720,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt42) {
                 case 1 :
-                    // InternalElkGraphJson.g:1806:4: this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )*
+                    // InternalElkGraphJson.g:1831:4: this_JsonMember_1= ruleJsonMember (kw= ',' this_JsonMember_3= ruleJsonMember )*
                     {
 
                     				newCompositeNode(grammarAccess.getJsonObjectAccess().getJsonMemberParserRuleCall_1_0());
@@ -4692,7 +4736,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     				afterParserOrEnumRuleCall();
                     			
-                    // InternalElkGraphJson.g:1816:4: (kw= ',' this_JsonMember_3= ruleJsonMember )*
+                    // InternalElkGraphJson.g:1841:4: (kw= ',' this_JsonMember_3= ruleJsonMember )*
                     loop41:
                     do {
                         int alt41=2;
@@ -4711,7 +4755,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt41) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:1817:5: kw= ',' this_JsonMember_3= ruleJsonMember
+                            // InternalElkGraphJson.g:1842:5: kw= ',' this_JsonMember_3= ruleJsonMember
                     	    {
                     	    kw=(Token)match(input,14,FOLLOW_5); 
 
@@ -4747,7 +4791,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:1834:3: (kw= ',' )?
+            // InternalElkGraphJson.g:1859:3: (kw= ',' )?
             int alt43=2;
             int LA43_0 = input.LA(1);
 
@@ -4756,7 +4800,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt43) {
                 case 1 :
-                    // InternalElkGraphJson.g:1835:4: kw= ','
+                    // InternalElkGraphJson.g:1860:4: kw= ','
                     {
                     kw=(Token)match(input,14,FOLLOW_6); 
 
@@ -4797,7 +4841,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleJsonArray"
-    // InternalElkGraphJson.g:1850:1: entryRuleJsonArray returns [String current=null] : iv_ruleJsonArray= ruleJsonArray EOF ;
+    // InternalElkGraphJson.g:1875:1: entryRuleJsonArray returns [String current=null] : iv_ruleJsonArray= ruleJsonArray EOF ;
     public final String entryRuleJsonArray() throws RecognitionException {
         String current = null;
 
@@ -4805,8 +4849,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:1850:49: (iv_ruleJsonArray= ruleJsonArray EOF )
-            // InternalElkGraphJson.g:1851:2: iv_ruleJsonArray= ruleJsonArray EOF
+            // InternalElkGraphJson.g:1875:49: (iv_ruleJsonArray= ruleJsonArray EOF )
+            // InternalElkGraphJson.g:1876:2: iv_ruleJsonArray= ruleJsonArray EOF
             {
              newCompositeNode(grammarAccess.getJsonArrayRule()); 
             pushFollow(FOLLOW_1);
@@ -4833,7 +4877,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleJsonArray"
-    // InternalElkGraphJson.g:1857:1: ruleJsonArray returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']' ) ;
+    // InternalElkGraphJson.g:1882:1: ruleJsonArray returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']' ) ;
     public final AntlrDatatypeRuleToken ruleJsonArray() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -4847,18 +4891,18 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1863:2: ( (kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']' ) )
-            // InternalElkGraphJson.g:1864:2: (kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']' )
+            // InternalElkGraphJson.g:1888:2: ( (kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']' ) )
+            // InternalElkGraphJson.g:1889:2: (kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']' )
             {
-            // InternalElkGraphJson.g:1864:2: (kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']' )
-            // InternalElkGraphJson.g:1865:3: kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']'
+            // InternalElkGraphJson.g:1889:2: (kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']' )
+            // InternalElkGraphJson.g:1890:3: kw= '[' (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )? (kw= ',' )? kw= ']'
             {
             kw=(Token)match(input,17,FOLLOW_21); 
 
             			current.merge(kw);
             			newLeafNode(kw, grammarAccess.getJsonArrayAccess().getLeftSquareBracketKeyword_0());
             		
-            // InternalElkGraphJson.g:1870:3: (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )?
+            // InternalElkGraphJson.g:1895:3: (this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )* )?
             int alt45=2;
             int LA45_0 = input.LA(1);
 
@@ -4867,7 +4911,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt45) {
                 case 1 :
-                    // InternalElkGraphJson.g:1871:4: this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )*
+                    // InternalElkGraphJson.g:1896:4: this_JsonValue_1= ruleJsonValue (kw= ',' this_JsonValue_3= ruleJsonValue )*
                     {
 
                     				newCompositeNode(grammarAccess.getJsonArrayAccess().getJsonValueParserRuleCall_1_0());
@@ -4883,7 +4927,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                     				afterParserOrEnumRuleCall();
                     			
-                    // InternalElkGraphJson.g:1881:4: (kw= ',' this_JsonValue_3= ruleJsonValue )*
+                    // InternalElkGraphJson.g:1906:4: (kw= ',' this_JsonValue_3= ruleJsonValue )*
                     loop44:
                     do {
                         int alt44=2;
@@ -4902,7 +4946,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
                         switch (alt44) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:1882:5: kw= ',' this_JsonValue_3= ruleJsonValue
+                            // InternalElkGraphJson.g:1907:5: kw= ',' this_JsonValue_3= ruleJsonValue
                     	    {
                     	    kw=(Token)match(input,14,FOLLOW_22); 
 
@@ -4938,7 +4982,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalElkGraphJson.g:1899:3: (kw= ',' )?
+            // InternalElkGraphJson.g:1924:3: (kw= ',' )?
             int alt46=2;
             int LA46_0 = input.LA(1);
 
@@ -4947,7 +4991,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt46) {
                 case 1 :
-                    // InternalElkGraphJson.g:1900:4: kw= ','
+                    // InternalElkGraphJson.g:1925:4: kw= ','
                     {
                     kw=(Token)match(input,14,FOLLOW_15); 
 
@@ -4988,7 +5032,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleJsonMember"
-    // InternalElkGraphJson.g:1915:1: entryRuleJsonMember returns [String current=null] : iv_ruleJsonMember= ruleJsonMember EOF ;
+    // InternalElkGraphJson.g:1940:1: entryRuleJsonMember returns [String current=null] : iv_ruleJsonMember= ruleJsonMember EOF ;
     public final String entryRuleJsonMember() throws RecognitionException {
         String current = null;
 
@@ -4996,8 +5040,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:1915:50: (iv_ruleJsonMember= ruleJsonMember EOF )
-            // InternalElkGraphJson.g:1916:2: iv_ruleJsonMember= ruleJsonMember EOF
+            // InternalElkGraphJson.g:1940:50: (iv_ruleJsonMember= ruleJsonMember EOF )
+            // InternalElkGraphJson.g:1941:2: iv_ruleJsonMember= ruleJsonMember EOF
             {
              newCompositeNode(grammarAccess.getJsonMemberRule()); 
             pushFollow(FOLLOW_1);
@@ -5024,7 +5068,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleJsonMember"
-    // InternalElkGraphJson.g:1922:1: ruleJsonMember returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue ) ;
+    // InternalElkGraphJson.g:1947:1: ruleJsonMember returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue ) ;
     public final AntlrDatatypeRuleToken ruleJsonMember() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5038,13 +5082,13 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1928:2: ( ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue ) )
-            // InternalElkGraphJson.g:1929:2: ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue )
+            // InternalElkGraphJson.g:1953:2: ( ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue ) )
+            // InternalElkGraphJson.g:1954:2: ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue )
             {
-            // InternalElkGraphJson.g:1929:2: ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue )
-            // InternalElkGraphJson.g:1930:3: (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue
+            // InternalElkGraphJson.g:1954:2: ( (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue )
+            // InternalElkGraphJson.g:1955:3: (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID ) kw= ':' this_JsonValue_3= ruleJsonValue
             {
-            // InternalElkGraphJson.g:1930:3: (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID )
+            // InternalElkGraphJson.g:1955:3: (this_STRING_0= RULE_STRING | this_ID_1= RULE_ID )
             int alt47=2;
             int LA47_0 = input.LA(1);
 
@@ -5062,7 +5106,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
             }
             switch (alt47) {
                 case 1 :
-                    // InternalElkGraphJson.g:1931:4: this_STRING_0= RULE_STRING
+                    // InternalElkGraphJson.g:1956:4: this_STRING_0= RULE_STRING
                     {
                     this_STRING_0=(Token)match(input,RULE_STRING,FOLLOW_7); 
 
@@ -5075,7 +5119,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:1939:4: this_ID_1= RULE_ID
+                    // InternalElkGraphJson.g:1964:4: this_ID_1= RULE_ID
                     {
                     this_ID_1=(Token)match(input,RULE_ID,FOLLOW_7); 
 
@@ -5132,7 +5176,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleJsonValue"
-    // InternalElkGraphJson.g:1966:1: entryRuleJsonValue returns [String current=null] : iv_ruleJsonValue= ruleJsonValue EOF ;
+    // InternalElkGraphJson.g:1991:1: entryRuleJsonValue returns [String current=null] : iv_ruleJsonValue= ruleJsonValue EOF ;
     public final String entryRuleJsonValue() throws RecognitionException {
         String current = null;
 
@@ -5140,8 +5184,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:1966:49: (iv_ruleJsonValue= ruleJsonValue EOF )
-            // InternalElkGraphJson.g:1967:2: iv_ruleJsonValue= ruleJsonValue EOF
+            // InternalElkGraphJson.g:1991:49: (iv_ruleJsonValue= ruleJsonValue EOF )
+            // InternalElkGraphJson.g:1992:2: iv_ruleJsonValue= ruleJsonValue EOF
             {
              newCompositeNode(grammarAccess.getJsonValueRule()); 
             pushFollow(FOLLOW_1);
@@ -5168,7 +5212,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleJsonValue"
-    // InternalElkGraphJson.g:1973:1: ruleJsonValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_STRING_0= RULE_STRING | this_Number_1= ruleNumber | this_JsonObject_2= ruleJsonObject | this_JsonArray_3= ruleJsonArray | this_BooleanValue_4= ruleBooleanValue | kw= 'null' ) ;
+    // InternalElkGraphJson.g:1998:1: ruleJsonValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_STRING_0= RULE_STRING | this_Number_1= ruleNumber | this_JsonObject_2= ruleJsonObject | this_JsonArray_3= ruleJsonArray | this_BooleanValue_4= ruleBooleanValue | kw= 'null' ) ;
     public final AntlrDatatypeRuleToken ruleJsonValue() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5187,10 +5231,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:1979:2: ( (this_STRING_0= RULE_STRING | this_Number_1= ruleNumber | this_JsonObject_2= ruleJsonObject | this_JsonArray_3= ruleJsonArray | this_BooleanValue_4= ruleBooleanValue | kw= 'null' ) )
-            // InternalElkGraphJson.g:1980:2: (this_STRING_0= RULE_STRING | this_Number_1= ruleNumber | this_JsonObject_2= ruleJsonObject | this_JsonArray_3= ruleJsonArray | this_BooleanValue_4= ruleBooleanValue | kw= 'null' )
+            // InternalElkGraphJson.g:2004:2: ( (this_STRING_0= RULE_STRING | this_Number_1= ruleNumber | this_JsonObject_2= ruleJsonObject | this_JsonArray_3= ruleJsonArray | this_BooleanValue_4= ruleBooleanValue | kw= 'null' ) )
+            // InternalElkGraphJson.g:2005:2: (this_STRING_0= RULE_STRING | this_Number_1= ruleNumber | this_JsonObject_2= ruleJsonObject | this_JsonArray_3= ruleJsonArray | this_BooleanValue_4= ruleBooleanValue | kw= 'null' )
             {
-            // InternalElkGraphJson.g:1980:2: (this_STRING_0= RULE_STRING | this_Number_1= ruleNumber | this_JsonObject_2= ruleJsonObject | this_JsonArray_3= ruleJsonArray | this_BooleanValue_4= ruleBooleanValue | kw= 'null' )
+            // InternalElkGraphJson.g:2005:2: (this_STRING_0= RULE_STRING | this_Number_1= ruleNumber | this_JsonObject_2= ruleJsonObject | this_JsonArray_3= ruleJsonArray | this_BooleanValue_4= ruleBooleanValue | kw= 'null' )
             int alt48=6;
             switch ( input.LA(1) ) {
             case RULE_STRING:
@@ -5234,7 +5278,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt48) {
                 case 1 :
-                    // InternalElkGraphJson.g:1981:3: this_STRING_0= RULE_STRING
+                    // InternalElkGraphJson.g:2006:3: this_STRING_0= RULE_STRING
                     {
                     this_STRING_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -5247,7 +5291,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:1989:3: this_Number_1= ruleNumber
+                    // InternalElkGraphJson.g:2014:3: this_Number_1= ruleNumber
                     {
 
                     			newCompositeNode(grammarAccess.getJsonValueAccess().getNumberParserRuleCall_1());
@@ -5267,7 +5311,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2000:3: this_JsonObject_2= ruleJsonObject
+                    // InternalElkGraphJson.g:2025:3: this_JsonObject_2= ruleJsonObject
                     {
 
                     			newCompositeNode(grammarAccess.getJsonValueAccess().getJsonObjectParserRuleCall_2());
@@ -5287,7 +5331,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalElkGraphJson.g:2011:3: this_JsonArray_3= ruleJsonArray
+                    // InternalElkGraphJson.g:2036:3: this_JsonArray_3= ruleJsonArray
                     {
 
                     			newCompositeNode(grammarAccess.getJsonValueAccess().getJsonArrayParserRuleCall_3());
@@ -5307,7 +5351,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalElkGraphJson.g:2022:3: this_BooleanValue_4= ruleBooleanValue
+                    // InternalElkGraphJson.g:2047:3: this_BooleanValue_4= ruleBooleanValue
                     {
 
                     			newCompositeNode(grammarAccess.getJsonValueAccess().getBooleanValueParserRuleCall_4());
@@ -5327,7 +5371,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 6 :
-                    // InternalElkGraphJson.g:2033:3: kw= 'null'
+                    // InternalElkGraphJson.g:2058:3: kw= 'null'
                     {
                     kw=(Token)match(input,21,FOLLOW_2); 
 
@@ -5360,7 +5404,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyChildren"
-    // InternalElkGraphJson.g:2042:1: entryRuleKeyChildren returns [String current=null] : iv_ruleKeyChildren= ruleKeyChildren EOF ;
+    // InternalElkGraphJson.g:2067:1: entryRuleKeyChildren returns [String current=null] : iv_ruleKeyChildren= ruleKeyChildren EOF ;
     public final String entryRuleKeyChildren() throws RecognitionException {
         String current = null;
 
@@ -5368,8 +5412,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2042:51: (iv_ruleKeyChildren= ruleKeyChildren EOF )
-            // InternalElkGraphJson.g:2043:2: iv_ruleKeyChildren= ruleKeyChildren EOF
+            // InternalElkGraphJson.g:2067:51: (iv_ruleKeyChildren= ruleKeyChildren EOF )
+            // InternalElkGraphJson.g:2068:2: iv_ruleKeyChildren= ruleKeyChildren EOF
             {
              newCompositeNode(grammarAccess.getKeyChildrenRule()); 
             pushFollow(FOLLOW_1);
@@ -5396,7 +5440,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyChildren"
-    // InternalElkGraphJson.g:2049:1: ruleKeyChildren returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"children\"' | kw= '\\'children\\'' | kw= 'children' ) ;
+    // InternalElkGraphJson.g:2074:1: ruleKeyChildren returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"children\"' | kw= '\\'children\\'' | kw= 'children' ) ;
     public final AntlrDatatypeRuleToken ruleKeyChildren() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5406,10 +5450,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2055:2: ( (kw= '\"children\"' | kw= '\\'children\\'' | kw= 'children' ) )
-            // InternalElkGraphJson.g:2056:2: (kw= '\"children\"' | kw= '\\'children\\'' | kw= 'children' )
+            // InternalElkGraphJson.g:2080:2: ( (kw= '\"children\"' | kw= '\\'children\\'' | kw= 'children' ) )
+            // InternalElkGraphJson.g:2081:2: (kw= '\"children\"' | kw= '\\'children\\'' | kw= 'children' )
             {
-            // InternalElkGraphJson.g:2056:2: (kw= '\"children\"' | kw= '\\'children\\'' | kw= 'children' )
+            // InternalElkGraphJson.g:2081:2: (kw= '\"children\"' | kw= '\\'children\\'' | kw= 'children' )
             int alt49=3;
             switch ( input.LA(1) ) {
             case 22:
@@ -5436,7 +5480,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt49) {
                 case 1 :
-                    // InternalElkGraphJson.g:2057:3: kw= '\"children\"'
+                    // InternalElkGraphJson.g:2082:3: kw= '\"children\"'
                     {
                     kw=(Token)match(input,22,FOLLOW_2); 
 
@@ -5447,7 +5491,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2063:3: kw= '\\'children\\''
+                    // InternalElkGraphJson.g:2088:3: kw= '\\'children\\''
                     {
                     kw=(Token)match(input,23,FOLLOW_2); 
 
@@ -5458,7 +5502,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2069:3: kw= 'children'
+                    // InternalElkGraphJson.g:2094:3: kw= 'children'
                     {
                     kw=(Token)match(input,24,FOLLOW_2); 
 
@@ -5491,7 +5535,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyPorts"
-    // InternalElkGraphJson.g:2078:1: entryRuleKeyPorts returns [String current=null] : iv_ruleKeyPorts= ruleKeyPorts EOF ;
+    // InternalElkGraphJson.g:2103:1: entryRuleKeyPorts returns [String current=null] : iv_ruleKeyPorts= ruleKeyPorts EOF ;
     public final String entryRuleKeyPorts() throws RecognitionException {
         String current = null;
 
@@ -5499,8 +5543,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2078:48: (iv_ruleKeyPorts= ruleKeyPorts EOF )
-            // InternalElkGraphJson.g:2079:2: iv_ruleKeyPorts= ruleKeyPorts EOF
+            // InternalElkGraphJson.g:2103:48: (iv_ruleKeyPorts= ruleKeyPorts EOF )
+            // InternalElkGraphJson.g:2104:2: iv_ruleKeyPorts= ruleKeyPorts EOF
             {
              newCompositeNode(grammarAccess.getKeyPortsRule()); 
             pushFollow(FOLLOW_1);
@@ -5527,7 +5571,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyPorts"
-    // InternalElkGraphJson.g:2085:1: ruleKeyPorts returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"ports\"' | kw= '\\'ports\\'' | kw= 'ports' ) ;
+    // InternalElkGraphJson.g:2110:1: ruleKeyPorts returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"ports\"' | kw= '\\'ports\\'' | kw= 'ports' ) ;
     public final AntlrDatatypeRuleToken ruleKeyPorts() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5537,10 +5581,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2091:2: ( (kw= '\"ports\"' | kw= '\\'ports\\'' | kw= 'ports' ) )
-            // InternalElkGraphJson.g:2092:2: (kw= '\"ports\"' | kw= '\\'ports\\'' | kw= 'ports' )
+            // InternalElkGraphJson.g:2116:2: ( (kw= '\"ports\"' | kw= '\\'ports\\'' | kw= 'ports' ) )
+            // InternalElkGraphJson.g:2117:2: (kw= '\"ports\"' | kw= '\\'ports\\'' | kw= 'ports' )
             {
-            // InternalElkGraphJson.g:2092:2: (kw= '\"ports\"' | kw= '\\'ports\\'' | kw= 'ports' )
+            // InternalElkGraphJson.g:2117:2: (kw= '\"ports\"' | kw= '\\'ports\\'' | kw= 'ports' )
             int alt50=3;
             switch ( input.LA(1) ) {
             case 25:
@@ -5567,7 +5611,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt50) {
                 case 1 :
-                    // InternalElkGraphJson.g:2093:3: kw= '\"ports\"'
+                    // InternalElkGraphJson.g:2118:3: kw= '\"ports\"'
                     {
                     kw=(Token)match(input,25,FOLLOW_2); 
 
@@ -5578,7 +5622,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2099:3: kw= '\\'ports\\''
+                    // InternalElkGraphJson.g:2124:3: kw= '\\'ports\\''
                     {
                     kw=(Token)match(input,26,FOLLOW_2); 
 
@@ -5589,7 +5633,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2105:3: kw= 'ports'
+                    // InternalElkGraphJson.g:2130:3: kw= 'ports'
                     {
                     kw=(Token)match(input,27,FOLLOW_2); 
 
@@ -5622,7 +5666,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyLabels"
-    // InternalElkGraphJson.g:2114:1: entryRuleKeyLabels returns [String current=null] : iv_ruleKeyLabels= ruleKeyLabels EOF ;
+    // InternalElkGraphJson.g:2139:1: entryRuleKeyLabels returns [String current=null] : iv_ruleKeyLabels= ruleKeyLabels EOF ;
     public final String entryRuleKeyLabels() throws RecognitionException {
         String current = null;
 
@@ -5630,8 +5674,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2114:49: (iv_ruleKeyLabels= ruleKeyLabels EOF )
-            // InternalElkGraphJson.g:2115:2: iv_ruleKeyLabels= ruleKeyLabels EOF
+            // InternalElkGraphJson.g:2139:49: (iv_ruleKeyLabels= ruleKeyLabels EOF )
+            // InternalElkGraphJson.g:2140:2: iv_ruleKeyLabels= ruleKeyLabels EOF
             {
              newCompositeNode(grammarAccess.getKeyLabelsRule()); 
             pushFollow(FOLLOW_1);
@@ -5658,7 +5702,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyLabels"
-    // InternalElkGraphJson.g:2121:1: ruleKeyLabels returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"labels\"' | kw= '\\'labels\\'' | kw= 'labels' ) ;
+    // InternalElkGraphJson.g:2146:1: ruleKeyLabels returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"labels\"' | kw= '\\'labels\\'' | kw= 'labels' ) ;
     public final AntlrDatatypeRuleToken ruleKeyLabels() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5668,10 +5712,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2127:2: ( (kw= '\"labels\"' | kw= '\\'labels\\'' | kw= 'labels' ) )
-            // InternalElkGraphJson.g:2128:2: (kw= '\"labels\"' | kw= '\\'labels\\'' | kw= 'labels' )
+            // InternalElkGraphJson.g:2152:2: ( (kw= '\"labels\"' | kw= '\\'labels\\'' | kw= 'labels' ) )
+            // InternalElkGraphJson.g:2153:2: (kw= '\"labels\"' | kw= '\\'labels\\'' | kw= 'labels' )
             {
-            // InternalElkGraphJson.g:2128:2: (kw= '\"labels\"' | kw= '\\'labels\\'' | kw= 'labels' )
+            // InternalElkGraphJson.g:2153:2: (kw= '\"labels\"' | kw= '\\'labels\\'' | kw= 'labels' )
             int alt51=3;
             switch ( input.LA(1) ) {
             case 28:
@@ -5698,7 +5742,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt51) {
                 case 1 :
-                    // InternalElkGraphJson.g:2129:3: kw= '\"labels\"'
+                    // InternalElkGraphJson.g:2154:3: kw= '\"labels\"'
                     {
                     kw=(Token)match(input,28,FOLLOW_2); 
 
@@ -5709,7 +5753,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2135:3: kw= '\\'labels\\''
+                    // InternalElkGraphJson.g:2160:3: kw= '\\'labels\\''
                     {
                     kw=(Token)match(input,29,FOLLOW_2); 
 
@@ -5720,7 +5764,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2141:3: kw= 'labels'
+                    // InternalElkGraphJson.g:2166:3: kw= 'labels'
                     {
                     kw=(Token)match(input,30,FOLLOW_2); 
 
@@ -5753,7 +5797,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyEdges"
-    // InternalElkGraphJson.g:2150:1: entryRuleKeyEdges returns [String current=null] : iv_ruleKeyEdges= ruleKeyEdges EOF ;
+    // InternalElkGraphJson.g:2175:1: entryRuleKeyEdges returns [String current=null] : iv_ruleKeyEdges= ruleKeyEdges EOF ;
     public final String entryRuleKeyEdges() throws RecognitionException {
         String current = null;
 
@@ -5761,8 +5805,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2150:48: (iv_ruleKeyEdges= ruleKeyEdges EOF )
-            // InternalElkGraphJson.g:2151:2: iv_ruleKeyEdges= ruleKeyEdges EOF
+            // InternalElkGraphJson.g:2175:48: (iv_ruleKeyEdges= ruleKeyEdges EOF )
+            // InternalElkGraphJson.g:2176:2: iv_ruleKeyEdges= ruleKeyEdges EOF
             {
              newCompositeNode(grammarAccess.getKeyEdgesRule()); 
             pushFollow(FOLLOW_1);
@@ -5789,7 +5833,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyEdges"
-    // InternalElkGraphJson.g:2157:1: ruleKeyEdges returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"edges\"' | kw= '\\'edges\\'' | kw= 'edges' ) ;
+    // InternalElkGraphJson.g:2182:1: ruleKeyEdges returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"edges\"' | kw= '\\'edges\\'' | kw= 'edges' ) ;
     public final AntlrDatatypeRuleToken ruleKeyEdges() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5799,10 +5843,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2163:2: ( (kw= '\"edges\"' | kw= '\\'edges\\'' | kw= 'edges' ) )
-            // InternalElkGraphJson.g:2164:2: (kw= '\"edges\"' | kw= '\\'edges\\'' | kw= 'edges' )
+            // InternalElkGraphJson.g:2188:2: ( (kw= '\"edges\"' | kw= '\\'edges\\'' | kw= 'edges' ) )
+            // InternalElkGraphJson.g:2189:2: (kw= '\"edges\"' | kw= '\\'edges\\'' | kw= 'edges' )
             {
-            // InternalElkGraphJson.g:2164:2: (kw= '\"edges\"' | kw= '\\'edges\\'' | kw= 'edges' )
+            // InternalElkGraphJson.g:2189:2: (kw= '\"edges\"' | kw= '\\'edges\\'' | kw= 'edges' )
             int alt52=3;
             switch ( input.LA(1) ) {
             case 31:
@@ -5829,7 +5873,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt52) {
                 case 1 :
-                    // InternalElkGraphJson.g:2165:3: kw= '\"edges\"'
+                    // InternalElkGraphJson.g:2190:3: kw= '\"edges\"'
                     {
                     kw=(Token)match(input,31,FOLLOW_2); 
 
@@ -5840,7 +5884,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2171:3: kw= '\\'edges\\''
+                    // InternalElkGraphJson.g:2196:3: kw= '\\'edges\\''
                     {
                     kw=(Token)match(input,32,FOLLOW_2); 
 
@@ -5851,7 +5895,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2177:3: kw= 'edges'
+                    // InternalElkGraphJson.g:2202:3: kw= 'edges'
                     {
                     kw=(Token)match(input,33,FOLLOW_2); 
 
@@ -5884,7 +5928,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyLayoutOptions"
-    // InternalElkGraphJson.g:2186:1: entryRuleKeyLayoutOptions returns [String current=null] : iv_ruleKeyLayoutOptions= ruleKeyLayoutOptions EOF ;
+    // InternalElkGraphJson.g:2211:1: entryRuleKeyLayoutOptions returns [String current=null] : iv_ruleKeyLayoutOptions= ruleKeyLayoutOptions EOF ;
     public final String entryRuleKeyLayoutOptions() throws RecognitionException {
         String current = null;
 
@@ -5892,8 +5936,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2186:56: (iv_ruleKeyLayoutOptions= ruleKeyLayoutOptions EOF )
-            // InternalElkGraphJson.g:2187:2: iv_ruleKeyLayoutOptions= ruleKeyLayoutOptions EOF
+            // InternalElkGraphJson.g:2211:56: (iv_ruleKeyLayoutOptions= ruleKeyLayoutOptions EOF )
+            // InternalElkGraphJson.g:2212:2: iv_ruleKeyLayoutOptions= ruleKeyLayoutOptions EOF
             {
              newCompositeNode(grammarAccess.getKeyLayoutOptionsRule()); 
             pushFollow(FOLLOW_1);
@@ -5920,7 +5964,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyLayoutOptions"
-    // InternalElkGraphJson.g:2193:1: ruleKeyLayoutOptions returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"layoutOptions\"' | kw= '\\'layoutOptions\\'' | kw= 'layoutOptions' | kw= '\"properties\"' | kw= '\\'properties\\'' | kw= 'properties' ) ;
+    // InternalElkGraphJson.g:2218:1: ruleKeyLayoutOptions returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"layoutOptions\"' | kw= '\\'layoutOptions\\'' | kw= 'layoutOptions' | kw= '\"properties\"' | kw= '\\'properties\\'' | kw= 'properties' ) ;
     public final AntlrDatatypeRuleToken ruleKeyLayoutOptions() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -5930,10 +5974,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2199:2: ( (kw= '\"layoutOptions\"' | kw= '\\'layoutOptions\\'' | kw= 'layoutOptions' | kw= '\"properties\"' | kw= '\\'properties\\'' | kw= 'properties' ) )
-            // InternalElkGraphJson.g:2200:2: (kw= '\"layoutOptions\"' | kw= '\\'layoutOptions\\'' | kw= 'layoutOptions' | kw= '\"properties\"' | kw= '\\'properties\\'' | kw= 'properties' )
+            // InternalElkGraphJson.g:2224:2: ( (kw= '\"layoutOptions\"' | kw= '\\'layoutOptions\\'' | kw= 'layoutOptions' | kw= '\"properties\"' | kw= '\\'properties\\'' | kw= 'properties' ) )
+            // InternalElkGraphJson.g:2225:2: (kw= '\"layoutOptions\"' | kw= '\\'layoutOptions\\'' | kw= 'layoutOptions' | kw= '\"properties\"' | kw= '\\'properties\\'' | kw= 'properties' )
             {
-            // InternalElkGraphJson.g:2200:2: (kw= '\"layoutOptions\"' | kw= '\\'layoutOptions\\'' | kw= 'layoutOptions' | kw= '\"properties\"' | kw= '\\'properties\\'' | kw= 'properties' )
+            // InternalElkGraphJson.g:2225:2: (kw= '\"layoutOptions\"' | kw= '\\'layoutOptions\\'' | kw= 'layoutOptions' | kw= '\"properties\"' | kw= '\\'properties\\'' | kw= 'properties' )
             int alt53=6;
             switch ( input.LA(1) ) {
             case 34:
@@ -5975,7 +6019,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt53) {
                 case 1 :
-                    // InternalElkGraphJson.g:2201:3: kw= '\"layoutOptions\"'
+                    // InternalElkGraphJson.g:2226:3: kw= '\"layoutOptions\"'
                     {
                     kw=(Token)match(input,34,FOLLOW_2); 
 
@@ -5986,7 +6030,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2207:3: kw= '\\'layoutOptions\\''
+                    // InternalElkGraphJson.g:2232:3: kw= '\\'layoutOptions\\''
                     {
                     kw=(Token)match(input,35,FOLLOW_2); 
 
@@ -5997,7 +6041,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2213:3: kw= 'layoutOptions'
+                    // InternalElkGraphJson.g:2238:3: kw= 'layoutOptions'
                     {
                     kw=(Token)match(input,36,FOLLOW_2); 
 
@@ -6008,7 +6052,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalElkGraphJson.g:2219:3: kw= '\"properties\"'
+                    // InternalElkGraphJson.g:2244:3: kw= '\"properties\"'
                     {
                     kw=(Token)match(input,37,FOLLOW_2); 
 
@@ -6019,7 +6063,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalElkGraphJson.g:2225:3: kw= '\\'properties\\''
+                    // InternalElkGraphJson.g:2250:3: kw= '\\'properties\\''
                     {
                     kw=(Token)match(input,38,FOLLOW_2); 
 
@@ -6030,7 +6074,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 6 :
-                    // InternalElkGraphJson.g:2231:3: kw= 'properties'
+                    // InternalElkGraphJson.g:2256:3: kw= 'properties'
                     {
                     kw=(Token)match(input,39,FOLLOW_2); 
 
@@ -6063,7 +6107,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyId"
-    // InternalElkGraphJson.g:2240:1: entryRuleKeyId returns [String current=null] : iv_ruleKeyId= ruleKeyId EOF ;
+    // InternalElkGraphJson.g:2265:1: entryRuleKeyId returns [String current=null] : iv_ruleKeyId= ruleKeyId EOF ;
     public final String entryRuleKeyId() throws RecognitionException {
         String current = null;
 
@@ -6071,8 +6115,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2240:45: (iv_ruleKeyId= ruleKeyId EOF )
-            // InternalElkGraphJson.g:2241:2: iv_ruleKeyId= ruleKeyId EOF
+            // InternalElkGraphJson.g:2265:45: (iv_ruleKeyId= ruleKeyId EOF )
+            // InternalElkGraphJson.g:2266:2: iv_ruleKeyId= ruleKeyId EOF
             {
              newCompositeNode(grammarAccess.getKeyIdRule()); 
             pushFollow(FOLLOW_1);
@@ -6099,7 +6143,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyId"
-    // InternalElkGraphJson.g:2247:1: ruleKeyId returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"id\"' | kw= '\\'id\\'' | kw= 'id' ) ;
+    // InternalElkGraphJson.g:2272:1: ruleKeyId returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"id\"' | kw= '\\'id\\'' | kw= 'id' ) ;
     public final AntlrDatatypeRuleToken ruleKeyId() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -6109,10 +6153,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2253:2: ( (kw= '\"id\"' | kw= '\\'id\\'' | kw= 'id' ) )
-            // InternalElkGraphJson.g:2254:2: (kw= '\"id\"' | kw= '\\'id\\'' | kw= 'id' )
+            // InternalElkGraphJson.g:2278:2: ( (kw= '\"id\"' | kw= '\\'id\\'' | kw= 'id' ) )
+            // InternalElkGraphJson.g:2279:2: (kw= '\"id\"' | kw= '\\'id\\'' | kw= 'id' )
             {
-            // InternalElkGraphJson.g:2254:2: (kw= '\"id\"' | kw= '\\'id\\'' | kw= 'id' )
+            // InternalElkGraphJson.g:2279:2: (kw= '\"id\"' | kw= '\\'id\\'' | kw= 'id' )
             int alt54=3;
             switch ( input.LA(1) ) {
             case 40:
@@ -6139,7 +6183,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt54) {
                 case 1 :
-                    // InternalElkGraphJson.g:2255:3: kw= '\"id\"'
+                    // InternalElkGraphJson.g:2280:3: kw= '\"id\"'
                     {
                     kw=(Token)match(input,40,FOLLOW_2); 
 
@@ -6150,7 +6194,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2261:3: kw= '\\'id\\''
+                    // InternalElkGraphJson.g:2286:3: kw= '\\'id\\''
                     {
                     kw=(Token)match(input,41,FOLLOW_2); 
 
@@ -6161,7 +6205,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2267:3: kw= 'id'
+                    // InternalElkGraphJson.g:2292:3: kw= 'id'
                     {
                     kw=(Token)match(input,42,FOLLOW_2); 
 
@@ -6194,7 +6238,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyX"
-    // InternalElkGraphJson.g:2276:1: entryRuleKeyX returns [String current=null] : iv_ruleKeyX= ruleKeyX EOF ;
+    // InternalElkGraphJson.g:2301:1: entryRuleKeyX returns [String current=null] : iv_ruleKeyX= ruleKeyX EOF ;
     public final String entryRuleKeyX() throws RecognitionException {
         String current = null;
 
@@ -6202,8 +6246,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2276:44: (iv_ruleKeyX= ruleKeyX EOF )
-            // InternalElkGraphJson.g:2277:2: iv_ruleKeyX= ruleKeyX EOF
+            // InternalElkGraphJson.g:2301:44: (iv_ruleKeyX= ruleKeyX EOF )
+            // InternalElkGraphJson.g:2302:2: iv_ruleKeyX= ruleKeyX EOF
             {
              newCompositeNode(grammarAccess.getKeyXRule()); 
             pushFollow(FOLLOW_1);
@@ -6230,7 +6274,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyX"
-    // InternalElkGraphJson.g:2283:1: ruleKeyX returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"x\"' | kw= '\\'x\\'' | kw= 'x' ) ;
+    // InternalElkGraphJson.g:2308:1: ruleKeyX returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"x\"' | kw= '\\'x\\'' | kw= 'x' ) ;
     public final AntlrDatatypeRuleToken ruleKeyX() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -6240,10 +6284,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2289:2: ( (kw= '\"x\"' | kw= '\\'x\\'' | kw= 'x' ) )
-            // InternalElkGraphJson.g:2290:2: (kw= '\"x\"' | kw= '\\'x\\'' | kw= 'x' )
+            // InternalElkGraphJson.g:2314:2: ( (kw= '\"x\"' | kw= '\\'x\\'' | kw= 'x' ) )
+            // InternalElkGraphJson.g:2315:2: (kw= '\"x\"' | kw= '\\'x\\'' | kw= 'x' )
             {
-            // InternalElkGraphJson.g:2290:2: (kw= '\"x\"' | kw= '\\'x\\'' | kw= 'x' )
+            // InternalElkGraphJson.g:2315:2: (kw= '\"x\"' | kw= '\\'x\\'' | kw= 'x' )
             int alt55=3;
             switch ( input.LA(1) ) {
             case 43:
@@ -6270,7 +6314,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt55) {
                 case 1 :
-                    // InternalElkGraphJson.g:2291:3: kw= '\"x\"'
+                    // InternalElkGraphJson.g:2316:3: kw= '\"x\"'
                     {
                     kw=(Token)match(input,43,FOLLOW_2); 
 
@@ -6281,7 +6325,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2297:3: kw= '\\'x\\''
+                    // InternalElkGraphJson.g:2322:3: kw= '\\'x\\''
                     {
                     kw=(Token)match(input,44,FOLLOW_2); 
 
@@ -6292,7 +6336,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2303:3: kw= 'x'
+                    // InternalElkGraphJson.g:2328:3: kw= 'x'
                     {
                     kw=(Token)match(input,45,FOLLOW_2); 
 
@@ -6325,7 +6369,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyY"
-    // InternalElkGraphJson.g:2312:1: entryRuleKeyY returns [String current=null] : iv_ruleKeyY= ruleKeyY EOF ;
+    // InternalElkGraphJson.g:2337:1: entryRuleKeyY returns [String current=null] : iv_ruleKeyY= ruleKeyY EOF ;
     public final String entryRuleKeyY() throws RecognitionException {
         String current = null;
 
@@ -6333,8 +6377,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2312:44: (iv_ruleKeyY= ruleKeyY EOF )
-            // InternalElkGraphJson.g:2313:2: iv_ruleKeyY= ruleKeyY EOF
+            // InternalElkGraphJson.g:2337:44: (iv_ruleKeyY= ruleKeyY EOF )
+            // InternalElkGraphJson.g:2338:2: iv_ruleKeyY= ruleKeyY EOF
             {
              newCompositeNode(grammarAccess.getKeyYRule()); 
             pushFollow(FOLLOW_1);
@@ -6361,7 +6405,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyY"
-    // InternalElkGraphJson.g:2319:1: ruleKeyY returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"y\"' | kw= '\\'y\\'' | kw= 'y' ) ;
+    // InternalElkGraphJson.g:2344:1: ruleKeyY returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"y\"' | kw= '\\'y\\'' | kw= 'y' ) ;
     public final AntlrDatatypeRuleToken ruleKeyY() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -6371,10 +6415,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2325:2: ( (kw= '\"y\"' | kw= '\\'y\\'' | kw= 'y' ) )
-            // InternalElkGraphJson.g:2326:2: (kw= '\"y\"' | kw= '\\'y\\'' | kw= 'y' )
+            // InternalElkGraphJson.g:2350:2: ( (kw= '\"y\"' | kw= '\\'y\\'' | kw= 'y' ) )
+            // InternalElkGraphJson.g:2351:2: (kw= '\"y\"' | kw= '\\'y\\'' | kw= 'y' )
             {
-            // InternalElkGraphJson.g:2326:2: (kw= '\"y\"' | kw= '\\'y\\'' | kw= 'y' )
+            // InternalElkGraphJson.g:2351:2: (kw= '\"y\"' | kw= '\\'y\\'' | kw= 'y' )
             int alt56=3;
             switch ( input.LA(1) ) {
             case 46:
@@ -6401,7 +6445,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt56) {
                 case 1 :
-                    // InternalElkGraphJson.g:2327:3: kw= '\"y\"'
+                    // InternalElkGraphJson.g:2352:3: kw= '\"y\"'
                     {
                     kw=(Token)match(input,46,FOLLOW_2); 
 
@@ -6412,7 +6456,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2333:3: kw= '\\'y\\''
+                    // InternalElkGraphJson.g:2358:3: kw= '\\'y\\''
                     {
                     kw=(Token)match(input,47,FOLLOW_2); 
 
@@ -6423,7 +6467,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2339:3: kw= 'y'
+                    // InternalElkGraphJson.g:2364:3: kw= 'y'
                     {
                     kw=(Token)match(input,48,FOLLOW_2); 
 
@@ -6456,7 +6500,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyWidth"
-    // InternalElkGraphJson.g:2348:1: entryRuleKeyWidth returns [String current=null] : iv_ruleKeyWidth= ruleKeyWidth EOF ;
+    // InternalElkGraphJson.g:2373:1: entryRuleKeyWidth returns [String current=null] : iv_ruleKeyWidth= ruleKeyWidth EOF ;
     public final String entryRuleKeyWidth() throws RecognitionException {
         String current = null;
 
@@ -6464,8 +6508,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2348:48: (iv_ruleKeyWidth= ruleKeyWidth EOF )
-            // InternalElkGraphJson.g:2349:2: iv_ruleKeyWidth= ruleKeyWidth EOF
+            // InternalElkGraphJson.g:2373:48: (iv_ruleKeyWidth= ruleKeyWidth EOF )
+            // InternalElkGraphJson.g:2374:2: iv_ruleKeyWidth= ruleKeyWidth EOF
             {
              newCompositeNode(grammarAccess.getKeyWidthRule()); 
             pushFollow(FOLLOW_1);
@@ -6492,7 +6536,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyWidth"
-    // InternalElkGraphJson.g:2355:1: ruleKeyWidth returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"width\"' | kw= '\\'width\\'' | kw= 'width' ) ;
+    // InternalElkGraphJson.g:2380:1: ruleKeyWidth returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"width\"' | kw= '\\'width\\'' | kw= 'width' ) ;
     public final AntlrDatatypeRuleToken ruleKeyWidth() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -6502,10 +6546,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2361:2: ( (kw= '\"width\"' | kw= '\\'width\\'' | kw= 'width' ) )
-            // InternalElkGraphJson.g:2362:2: (kw= '\"width\"' | kw= '\\'width\\'' | kw= 'width' )
+            // InternalElkGraphJson.g:2386:2: ( (kw= '\"width\"' | kw= '\\'width\\'' | kw= 'width' ) )
+            // InternalElkGraphJson.g:2387:2: (kw= '\"width\"' | kw= '\\'width\\'' | kw= 'width' )
             {
-            // InternalElkGraphJson.g:2362:2: (kw= '\"width\"' | kw= '\\'width\\'' | kw= 'width' )
+            // InternalElkGraphJson.g:2387:2: (kw= '\"width\"' | kw= '\\'width\\'' | kw= 'width' )
             int alt57=3;
             switch ( input.LA(1) ) {
             case 49:
@@ -6532,7 +6576,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt57) {
                 case 1 :
-                    // InternalElkGraphJson.g:2363:3: kw= '\"width\"'
+                    // InternalElkGraphJson.g:2388:3: kw= '\"width\"'
                     {
                     kw=(Token)match(input,49,FOLLOW_2); 
 
@@ -6543,7 +6587,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2369:3: kw= '\\'width\\''
+                    // InternalElkGraphJson.g:2394:3: kw= '\\'width\\''
                     {
                     kw=(Token)match(input,50,FOLLOW_2); 
 
@@ -6554,7 +6598,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2375:3: kw= 'width'
+                    // InternalElkGraphJson.g:2400:3: kw= 'width'
                     {
                     kw=(Token)match(input,51,FOLLOW_2); 
 
@@ -6587,7 +6631,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyHeight"
-    // InternalElkGraphJson.g:2384:1: entryRuleKeyHeight returns [String current=null] : iv_ruleKeyHeight= ruleKeyHeight EOF ;
+    // InternalElkGraphJson.g:2409:1: entryRuleKeyHeight returns [String current=null] : iv_ruleKeyHeight= ruleKeyHeight EOF ;
     public final String entryRuleKeyHeight() throws RecognitionException {
         String current = null;
 
@@ -6595,8 +6639,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2384:49: (iv_ruleKeyHeight= ruleKeyHeight EOF )
-            // InternalElkGraphJson.g:2385:2: iv_ruleKeyHeight= ruleKeyHeight EOF
+            // InternalElkGraphJson.g:2409:49: (iv_ruleKeyHeight= ruleKeyHeight EOF )
+            // InternalElkGraphJson.g:2410:2: iv_ruleKeyHeight= ruleKeyHeight EOF
             {
              newCompositeNode(grammarAccess.getKeyHeightRule()); 
             pushFollow(FOLLOW_1);
@@ -6623,7 +6667,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyHeight"
-    // InternalElkGraphJson.g:2391:1: ruleKeyHeight returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"height\"' | kw= '\\'height\\'' | kw= 'height' ) ;
+    // InternalElkGraphJson.g:2416:1: ruleKeyHeight returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"height\"' | kw= '\\'height\\'' | kw= 'height' ) ;
     public final AntlrDatatypeRuleToken ruleKeyHeight() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -6633,10 +6677,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2397:2: ( (kw= '\"height\"' | kw= '\\'height\\'' | kw= 'height' ) )
-            // InternalElkGraphJson.g:2398:2: (kw= '\"height\"' | kw= '\\'height\\'' | kw= 'height' )
+            // InternalElkGraphJson.g:2422:2: ( (kw= '\"height\"' | kw= '\\'height\\'' | kw= 'height' ) )
+            // InternalElkGraphJson.g:2423:2: (kw= '\"height\"' | kw= '\\'height\\'' | kw= 'height' )
             {
-            // InternalElkGraphJson.g:2398:2: (kw= '\"height\"' | kw= '\\'height\\'' | kw= 'height' )
+            // InternalElkGraphJson.g:2423:2: (kw= '\"height\"' | kw= '\\'height\\'' | kw= 'height' )
             int alt58=3;
             switch ( input.LA(1) ) {
             case 52:
@@ -6663,7 +6707,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt58) {
                 case 1 :
-                    // InternalElkGraphJson.g:2399:3: kw= '\"height\"'
+                    // InternalElkGraphJson.g:2424:3: kw= '\"height\"'
                     {
                     kw=(Token)match(input,52,FOLLOW_2); 
 
@@ -6674,7 +6718,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2405:3: kw= '\\'height\\''
+                    // InternalElkGraphJson.g:2430:3: kw= '\\'height\\''
                     {
                     kw=(Token)match(input,53,FOLLOW_2); 
 
@@ -6685,7 +6729,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2411:3: kw= 'height'
+                    // InternalElkGraphJson.g:2436:3: kw= 'height'
                     {
                     kw=(Token)match(input,54,FOLLOW_2); 
 
@@ -6718,7 +6762,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeySources"
-    // InternalElkGraphJson.g:2420:1: entryRuleKeySources returns [String current=null] : iv_ruleKeySources= ruleKeySources EOF ;
+    // InternalElkGraphJson.g:2445:1: entryRuleKeySources returns [String current=null] : iv_ruleKeySources= ruleKeySources EOF ;
     public final String entryRuleKeySources() throws RecognitionException {
         String current = null;
 
@@ -6726,8 +6770,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2420:50: (iv_ruleKeySources= ruleKeySources EOF )
-            // InternalElkGraphJson.g:2421:2: iv_ruleKeySources= ruleKeySources EOF
+            // InternalElkGraphJson.g:2445:50: (iv_ruleKeySources= ruleKeySources EOF )
+            // InternalElkGraphJson.g:2446:2: iv_ruleKeySources= ruleKeySources EOF
             {
              newCompositeNode(grammarAccess.getKeySourcesRule()); 
             pushFollow(FOLLOW_1);
@@ -6754,7 +6798,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeySources"
-    // InternalElkGraphJson.g:2427:1: ruleKeySources returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"sources\"' | kw= '\\'sources\\'' | kw= 'sources' ) ;
+    // InternalElkGraphJson.g:2452:1: ruleKeySources returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"sources\"' | kw= '\\'sources\\'' | kw= 'sources' ) ;
     public final AntlrDatatypeRuleToken ruleKeySources() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -6764,10 +6808,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2433:2: ( (kw= '\"sources\"' | kw= '\\'sources\\'' | kw= 'sources' ) )
-            // InternalElkGraphJson.g:2434:2: (kw= '\"sources\"' | kw= '\\'sources\\'' | kw= 'sources' )
+            // InternalElkGraphJson.g:2458:2: ( (kw= '\"sources\"' | kw= '\\'sources\\'' | kw= 'sources' ) )
+            // InternalElkGraphJson.g:2459:2: (kw= '\"sources\"' | kw= '\\'sources\\'' | kw= 'sources' )
             {
-            // InternalElkGraphJson.g:2434:2: (kw= '\"sources\"' | kw= '\\'sources\\'' | kw= 'sources' )
+            // InternalElkGraphJson.g:2459:2: (kw= '\"sources\"' | kw= '\\'sources\\'' | kw= 'sources' )
             int alt59=3;
             switch ( input.LA(1) ) {
             case 55:
@@ -6794,7 +6838,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt59) {
                 case 1 :
-                    // InternalElkGraphJson.g:2435:3: kw= '\"sources\"'
+                    // InternalElkGraphJson.g:2460:3: kw= '\"sources\"'
                     {
                     kw=(Token)match(input,55,FOLLOW_2); 
 
@@ -6805,7 +6849,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2441:3: kw= '\\'sources\\''
+                    // InternalElkGraphJson.g:2466:3: kw= '\\'sources\\''
                     {
                     kw=(Token)match(input,56,FOLLOW_2); 
 
@@ -6816,7 +6860,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2447:3: kw= 'sources'
+                    // InternalElkGraphJson.g:2472:3: kw= 'sources'
                     {
                     kw=(Token)match(input,57,FOLLOW_2); 
 
@@ -6849,7 +6893,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyTargets"
-    // InternalElkGraphJson.g:2456:1: entryRuleKeyTargets returns [String current=null] : iv_ruleKeyTargets= ruleKeyTargets EOF ;
+    // InternalElkGraphJson.g:2481:1: entryRuleKeyTargets returns [String current=null] : iv_ruleKeyTargets= ruleKeyTargets EOF ;
     public final String entryRuleKeyTargets() throws RecognitionException {
         String current = null;
 
@@ -6857,8 +6901,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2456:50: (iv_ruleKeyTargets= ruleKeyTargets EOF )
-            // InternalElkGraphJson.g:2457:2: iv_ruleKeyTargets= ruleKeyTargets EOF
+            // InternalElkGraphJson.g:2481:50: (iv_ruleKeyTargets= ruleKeyTargets EOF )
+            // InternalElkGraphJson.g:2482:2: iv_ruleKeyTargets= ruleKeyTargets EOF
             {
              newCompositeNode(grammarAccess.getKeyTargetsRule()); 
             pushFollow(FOLLOW_1);
@@ -6885,7 +6929,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyTargets"
-    // InternalElkGraphJson.g:2463:1: ruleKeyTargets returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"targets\"' | kw= '\\'targets\\'' | kw= 'targets' ) ;
+    // InternalElkGraphJson.g:2488:1: ruleKeyTargets returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"targets\"' | kw= '\\'targets\\'' | kw= 'targets' ) ;
     public final AntlrDatatypeRuleToken ruleKeyTargets() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -6895,10 +6939,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2469:2: ( (kw= '\"targets\"' | kw= '\\'targets\\'' | kw= 'targets' ) )
-            // InternalElkGraphJson.g:2470:2: (kw= '\"targets\"' | kw= '\\'targets\\'' | kw= 'targets' )
+            // InternalElkGraphJson.g:2494:2: ( (kw= '\"targets\"' | kw= '\\'targets\\'' | kw= 'targets' ) )
+            // InternalElkGraphJson.g:2495:2: (kw= '\"targets\"' | kw= '\\'targets\\'' | kw= 'targets' )
             {
-            // InternalElkGraphJson.g:2470:2: (kw= '\"targets\"' | kw= '\\'targets\\'' | kw= 'targets' )
+            // InternalElkGraphJson.g:2495:2: (kw= '\"targets\"' | kw= '\\'targets\\'' | kw= 'targets' )
             int alt60=3;
             switch ( input.LA(1) ) {
             case 58:
@@ -6925,7 +6969,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt60) {
                 case 1 :
-                    // InternalElkGraphJson.g:2471:3: kw= '\"targets\"'
+                    // InternalElkGraphJson.g:2496:3: kw= '\"targets\"'
                     {
                     kw=(Token)match(input,58,FOLLOW_2); 
 
@@ -6936,7 +6980,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2477:3: kw= '\\'targets\\''
+                    // InternalElkGraphJson.g:2502:3: kw= '\\'targets\\''
                     {
                     kw=(Token)match(input,59,FOLLOW_2); 
 
@@ -6947,7 +6991,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2483:3: kw= 'targets'
+                    // InternalElkGraphJson.g:2508:3: kw= 'targets'
                     {
                     kw=(Token)match(input,60,FOLLOW_2); 
 
@@ -6980,7 +7024,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleKeyText"
-    // InternalElkGraphJson.g:2492:1: entryRuleKeyText returns [String current=null] : iv_ruleKeyText= ruleKeyText EOF ;
+    // InternalElkGraphJson.g:2517:1: entryRuleKeyText returns [String current=null] : iv_ruleKeyText= ruleKeyText EOF ;
     public final String entryRuleKeyText() throws RecognitionException {
         String current = null;
 
@@ -6988,8 +7032,8 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalElkGraphJson.g:2492:47: (iv_ruleKeyText= ruleKeyText EOF )
-            // InternalElkGraphJson.g:2493:2: iv_ruleKeyText= ruleKeyText EOF
+            // InternalElkGraphJson.g:2517:47: (iv_ruleKeyText= ruleKeyText EOF )
+            // InternalElkGraphJson.g:2518:2: iv_ruleKeyText= ruleKeyText EOF
             {
              newCompositeNode(grammarAccess.getKeyTextRule()); 
             pushFollow(FOLLOW_1);
@@ -7016,7 +7060,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleKeyText"
-    // InternalElkGraphJson.g:2499:1: ruleKeyText returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"text\"' | kw= '\\'text\\'' | kw= 'text' ) ;
+    // InternalElkGraphJson.g:2524:1: ruleKeyText returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '\"text\"' | kw= '\\'text\\'' | kw= 'text' ) ;
     public final AntlrDatatypeRuleToken ruleKeyText() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -7026,10 +7070,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalElkGraphJson.g:2505:2: ( (kw= '\"text\"' | kw= '\\'text\\'' | kw= 'text' ) )
-            // InternalElkGraphJson.g:2506:2: (kw= '\"text\"' | kw= '\\'text\\'' | kw= 'text' )
+            // InternalElkGraphJson.g:2530:2: ( (kw= '\"text\"' | kw= '\\'text\\'' | kw= 'text' ) )
+            // InternalElkGraphJson.g:2531:2: (kw= '\"text\"' | kw= '\\'text\\'' | kw= 'text' )
             {
-            // InternalElkGraphJson.g:2506:2: (kw= '\"text\"' | kw= '\\'text\\'' | kw= 'text' )
+            // InternalElkGraphJson.g:2531:2: (kw= '\"text\"' | kw= '\\'text\\'' | kw= 'text' )
             int alt61=3;
             switch ( input.LA(1) ) {
             case 61:
@@ -7056,7 +7100,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
 
             switch (alt61) {
                 case 1 :
-                    // InternalElkGraphJson.g:2507:3: kw= '\"text\"'
+                    // InternalElkGraphJson.g:2532:3: kw= '\"text\"'
                     {
                     kw=(Token)match(input,61,FOLLOW_2); 
 
@@ -7067,7 +7111,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2513:3: kw= '\\'text\\''
+                    // InternalElkGraphJson.g:2538:3: kw= '\\'text\\''
                     {
                     kw=(Token)match(input,62,FOLLOW_2); 
 
@@ -7078,7 +7122,7 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalElkGraphJson.g:2519:3: kw= 'text'
+                    // InternalElkGraphJson.g:2544:3: kw= 'text'
                     {
                     kw=(Token)match(input,63,FOLLOW_2); 
 
@@ -7109,6 +7153,357 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
     }
     // $ANTLR end "ruleKeyText"
 
+
+    // $ANTLR start "entryRuleListValue"
+    // InternalElkGraphJson.g:2553:1: entryRuleListValue returns [String current=null] : iv_ruleListValue= ruleListValue EOF ;
+    public final String entryRuleListValue() throws RecognitionException {
+        String current = null;
+
+        AntlrDatatypeRuleToken iv_ruleListValue = null;
+
+
+        try {
+            // InternalElkGraphJson.g:2553:49: (iv_ruleListValue= ruleListValue EOF )
+            // InternalElkGraphJson.g:2554:2: iv_ruleListValue= ruleListValue EOF
+            {
+             newCompositeNode(grammarAccess.getListValueRule());
+            pushFollow(FOLLOW_1);
+            iv_ruleListValue=ruleListValue();
+
+            state._fsp--;
+
+             current =iv_ruleListValue.getText();
+            match(input,EOF,FOLLOW_2);
+
+            }
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "entryRuleListValue"
+
+
+    // $ANTLR start "ruleListValue"
+    // InternalElkGraphJson.g:2560:1: ruleListValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']' ) ;
+    public final AntlrDatatypeRuleToken ruleListValue() throws RecognitionException {
+        AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
+
+        Token kw=null;
+        AntlrDatatypeRuleToken this_ListElement_1 = null;
+
+        AntlrDatatypeRuleToken this_ListElement_3 = null;
+
+
+
+            enterRule();
+
+        try {
+            // InternalElkGraphJson.g:2566:2: ( (kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']' ) )
+            // InternalElkGraphJson.g:2567:2: (kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']' )
+            {
+            // InternalElkGraphJson.g:2567:2: (kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']' )
+            // InternalElkGraphJson.g:2568:3: kw= '[' (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )? kw= ']'
+            {
+            kw=(Token)match(input,17,FOLLOW_23);
+
+                        current.merge(kw);
+                        newLeafNode(kw, grammarAccess.getListValueAccess().getLeftSquareBracketKeyword_0());
+
+            // InternalElkGraphJson.g:2573:3: (this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )* )?
+            int alt63=2;
+            int LA63_0 = input.LA(1);
+
+            if ( (LA63_0==RULE_STRING||(LA63_0>=RULE_SIGNED_INT && LA63_0<=RULE_FLOAT)||(LA63_0>=19 && LA63_0<=21)) ) {
+                alt63=1;
+            }
+            switch (alt63) {
+                case 1 :
+                    // InternalElkGraphJson.g:2574:4: this_ListElement_1= ruleListElement (kw= ',' this_ListElement_3= ruleListElement )*
+                    {
+
+                                    newCompositeNode(grammarAccess.getListValueAccess().getListElementParserRuleCall_1_0());
+
+                    pushFollow(FOLLOW_14);
+                    this_ListElement_1=ruleListElement();
+
+                    state._fsp--;
+
+
+                                    current.merge(this_ListElement_1);
+
+
+                                    afterParserOrEnumRuleCall();
+
+                    // InternalElkGraphJson.g:2584:4: (kw= ',' this_ListElement_3= ruleListElement )*
+                    loop62:
+                    do {
+                        int alt62=2;
+                        int LA62_0 = input.LA(1);
+
+                        if ( (LA62_0==14) ) {
+                            alt62=1;
+                        }
+
+
+                        switch (alt62) {
+                        case 1 :
+                            // InternalElkGraphJson.g:2585:5: kw= ',' this_ListElement_3= ruleListElement
+                            {
+                            kw=(Token)match(input,14,FOLLOW_24);
+
+                                                current.merge(kw);
+                                                newLeafNode(kw, grammarAccess.getListValueAccess().getCommaKeyword_1_1_0());
+
+
+                                                newCompositeNode(grammarAccess.getListValueAccess().getListElementParserRuleCall_1_1_1());
+
+                            pushFollow(FOLLOW_14);
+                            this_ListElement_3=ruleListElement();
+
+                            state._fsp--;
+
+
+                                                current.merge(this_ListElement_3);
+
+
+                                                afterParserOrEnumRuleCall();
+
+
+                            }
+                            break;
+
+                        default :
+                            break loop62;
+                        }
+                    } while (true);
+
+
+                    }
+                    break;
+
+            }
+
+            kw=(Token)match(input,18,FOLLOW_2);
+
+                        current.merge(kw);
+                        newLeafNode(kw, grammarAccess.getListValueAccess().getRightSquareBracketKeyword_2());
+
+
+            }
+
+
+            }
+
+
+                leaveRule();
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "ruleListValue"
+
+
+    // $ANTLR start "entryRuleListElement"
+    // InternalElkGraphJson.g:2611:1: entryRuleListElement returns [String current=null] : iv_ruleListElement= ruleListElement EOF ;
+    public final String entryRuleListElement() throws RecognitionException {
+        String current = null;
+
+        AntlrDatatypeRuleToken iv_ruleListElement = null;
+
+
+        try {
+            // InternalElkGraphJson.g:2611:51: (iv_ruleListElement= ruleListElement EOF )
+            // InternalElkGraphJson.g:2612:2: iv_ruleListElement= ruleListElement EOF
+            {
+             newCompositeNode(grammarAccess.getListElementRule());
+            pushFollow(FOLLOW_1);
+            iv_ruleListElement=ruleListElement();
+
+            state._fsp--;
+
+             current =iv_ruleListElement.getText();
+            match(input,EOF,FOLLOW_2);
+
+            }
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "entryRuleListElement"
+
+
+    // $ANTLR start "ruleListElement"
+    // InternalElkGraphJson.g:2618:1: ruleListElement returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT | this_STRING_2= RULE_STRING | kw= 'true' | kw= 'false' | kw= 'null' ) ;
+    public final AntlrDatatypeRuleToken ruleListElement() throws RecognitionException {
+        AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
+
+        Token this_SIGNED_INT_0=null;
+        Token this_FLOAT_1=null;
+        Token this_STRING_2=null;
+        Token kw=null;
+
+
+            enterRule();
+
+        try {
+            // InternalElkGraphJson.g:2624:2: ( (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT | this_STRING_2= RULE_STRING | kw= 'true' | kw= 'false' | kw= 'null' ) )
+            // InternalElkGraphJson.g:2625:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT | this_STRING_2= RULE_STRING | kw= 'true' | kw= 'false' | kw= 'null' )
+            {
+            // InternalElkGraphJson.g:2625:2: (this_SIGNED_INT_0= RULE_SIGNED_INT | this_FLOAT_1= RULE_FLOAT | this_STRING_2= RULE_STRING | kw= 'true' | kw= 'false' | kw= 'null' )
+            int alt64=6;
+            switch ( input.LA(1) ) {
+            case RULE_SIGNED_INT:
+                {
+                alt64=1;
+                }
+                break;
+            case RULE_FLOAT:
+                {
+                alt64=2;
+                }
+                break;
+            case RULE_STRING:
+                {
+                alt64=3;
+                }
+                break;
+            case 19:
+                {
+                alt64=4;
+                }
+                break;
+            case 20:
+                {
+                alt64=5;
+                }
+                break;
+            case 21:
+                {
+                alt64=6;
+                }
+                break;
+            default:
+                NoViableAltException nvae =
+                    new NoViableAltException("", 64, 0, input);
+
+                throw nvae;
+            }
+
+            switch (alt64) {
+                case 1 :
+                    // InternalElkGraphJson.g:2626:3: this_SIGNED_INT_0= RULE_SIGNED_INT
+                    {
+                    this_SIGNED_INT_0=(Token)match(input,RULE_SIGNED_INT,FOLLOW_2);
+
+                                current.merge(this_SIGNED_INT_0);
+
+
+                                newLeafNode(this_SIGNED_INT_0, grammarAccess.getListElementAccess().getSIGNED_INTTerminalRuleCall_0());
+
+
+                    }
+                    break;
+                case 2 :
+                    // InternalElkGraphJson.g:2634:3: this_FLOAT_1= RULE_FLOAT
+                    {
+                    this_FLOAT_1=(Token)match(input,RULE_FLOAT,FOLLOW_2);
+
+                                current.merge(this_FLOAT_1);
+
+
+                                newLeafNode(this_FLOAT_1, grammarAccess.getListElementAccess().getFLOATTerminalRuleCall_1());
+
+
+                    }
+                    break;
+                case 3 :
+                    // InternalElkGraphJson.g:2642:3: this_STRING_2= RULE_STRING
+                    {
+                    this_STRING_2=(Token)match(input,RULE_STRING,FOLLOW_2);
+
+                                current.merge(this_STRING_2);
+
+
+                                newLeafNode(this_STRING_2, grammarAccess.getListElementAccess().getSTRINGTerminalRuleCall_2());
+
+
+                    }
+                    break;
+                case 4 :
+                    // InternalElkGraphJson.g:2650:3: kw= 'true'
+                    {
+                    kw=(Token)match(input,19,FOLLOW_2);
+
+                                current.merge(kw);
+                                newLeafNode(kw, grammarAccess.getListElementAccess().getTrueKeyword_3());
+
+
+                    }
+                    break;
+                case 5 :
+                    // InternalElkGraphJson.g:2656:3: kw= 'false'
+                    {
+                    kw=(Token)match(input,20,FOLLOW_2);
+
+                                current.merge(kw);
+                                newLeafNode(kw, grammarAccess.getListElementAccess().getFalseKeyword_4());
+
+
+                    }
+                    break;
+                case 6 :
+                    // InternalElkGraphJson.g:2662:3: kw= 'null'
+                    {
+                    kw=(Token)match(input,21,FOLLOW_2);
+
+                                current.merge(kw);
+                                newLeafNode(kw, grammarAccess.getListElementAccess().getNullKeyword_5());
+
+
+                    }
+                    break;
+
+            }
+
+
+            }
+
+
+                leaveRule();
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "ruleListElement"
+
     // Delegated rules
 
 
@@ -7133,8 +7528,10 @@ public class InternalElkGraphJsonParser extends AbstractInternalAntlrParser {
     public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x000000000000C030L});
     public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000000000000030L});
     public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x00000000000000C0L});
-    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x00000000001800D0L});
+    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x00000000001A00D0L});
     public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x00000000003E60D0L});
     public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x00000000003A20D0L});
+    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x00000000003C00D0L});
+    public static final BitSet FOLLOW_24 = new BitSet(new long[]{0x00000000003800D0L});
 
 }

@@ -14,6 +14,8 @@
  *******************************************************************************/
 package org.eclipse.elk.core.util.internal;
 
+import java.util.List;
+
 import org.eclipse.elk.core.data.LayoutMetaDataService;
 import org.eclipse.elk.core.data.LayoutOptionData;
 import org.eclipse.elk.graph.properties.IProperty;
@@ -26,8 +28,13 @@ import org.eclipse.elk.graph.properties.Property;
  */
 public final class LayoutOptionProxy implements IPropertyValueProxy {
     
+    private enum Form {
+        STORED, SCALAR, LIST
+    }
+
     /** the serialized layout option value. */
-    private String value;
+    private final String value;
+    private final Form form;
     
     /**
      * Create a layout option proxy for the given value.
@@ -35,7 +42,48 @@ public final class LayoutOptionProxy implements IPropertyValueProxy {
      * @param value the serialized layout option value
      */
     public LayoutOptionProxy(final String value) {
+        this(value, Form.STORED);
+    }
+
+    private LayoutOptionProxy(final String value, final Form form) {
         this.value = value;
+        this.form = form;
+    }
+
+    /** Creates a proxy for a scalar literal from a graph language. */
+    public static LayoutOptionProxy forScalar(final String value) {
+        return new LayoutOptionProxy(value, Form.SCALAR);
+    }
+
+    /** Creates a proxy for a bracketed list literal from a graph language. */
+    public static LayoutOptionProxy forList(final String value) {
+        return new LayoutOptionProxy(value, Form.LIST);
+    }
+
+    /** Returns the serialized list literal for a list-valued property, or {@code null}. */
+    public static LayoutOptionProxy listLiteral(final IProperty<?> property, final Object value) {
+        if (value instanceof LayoutOptionProxy && ((LayoutOptionProxy) value).isList()) {
+            return (LayoutOptionProxy) value;
+        }
+        LayoutOptionData option = getOptionData(property);
+        if (option == null || option.getType() != LayoutOptionData.Type.LIST || !option.canParseValue()) {
+            return null;
+        }
+        Object resolved = value instanceof IPropertyValueProxy
+                ? ((IPropertyValueProxy) value).resolveValue(option) : value;
+        return resolved instanceof List<?> ? forList(option.formatListValue((List<?>) resolved)) : null;
+    }
+
+    private static LayoutOptionData getOptionData(final IProperty<?> property) {
+        if (property instanceof LayoutOptionData) {
+            return (LayoutOptionData) property;
+        }
+        return property == null ? null : LayoutMetaDataService.getInstance().getOptionData(property.getId());
+    }
+
+    /** Returns whether the original literal was a list. */
+    public boolean isList() {
+        return form == Form.LIST;
     }
     
     /**
@@ -55,20 +103,10 @@ public final class LayoutOptionProxy implements IPropertyValueProxy {
     @Override
     @SuppressWarnings("unchecked")
     public <T> T resolveValue(final IProperty<T> property) {
-        if (property != null) {
-            LayoutOptionData optionData;
-            
-            if (property instanceof LayoutOptionData) {
-                optionData = (LayoutOptionData) property;
-            } else {
-                optionData = LayoutMetaDataService.getInstance().getOptionData(property.getId());
-            }
-            
-            if (optionData != null) {
-                return (T) optionData.parseValue(value);
-            }
+        LayoutOptionData option = getOptionData(property);
+        if (option != null && (form == Form.STORED || isList() == (option.getType() == LayoutOptionData.Type.LIST))) {
+            return (T) option.parseValue(value);
         }
-        
         return null;
     }
     
@@ -81,7 +119,7 @@ public final class LayoutOptionProxy implements IPropertyValueProxy {
     public boolean equals(final Object object) {
         if (object instanceof LayoutOptionProxy) {
             LayoutOptionProxy other = (LayoutOptionProxy) object;
-            return this.value == null ? other.value == null : this.value.equals(other.value);
+            return form == other.form && (value == null ? other.value == null : value.equals(other.value));
         }
         return false;
     }

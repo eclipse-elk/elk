@@ -4,7 +4,7 @@
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
-
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License v. 2.0 are satisfied: GPL-3.0 which is available at
@@ -29,11 +29,11 @@ import org.eclipse.xtext.ParserRule;
 import org.eclipse.xtext.RuleCall;
 import org.eclipse.xtext.TerminalRule;
 import org.eclipse.xtext.common.services.TerminalsGrammarAccess;
-import org.eclipse.xtext.service.AbstractElementFinder.AbstractGrammarElementFinder;
+import org.eclipse.xtext.service.AbstractElementFinder;
 import org.eclipse.xtext.service.GrammarProvider;
 
 @Singleton
-public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
+public class ElkGraphJsonGrammarAccess extends AbstractElementFinder.AbstractGrammarElementFinder {
 	
 	public class ElkNodeElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.eclipse.elk.graph.json.text.ElkGraphJson.ElkNode");
@@ -48,8 +48,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cCommaKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		private final Keyword cRightCurlyBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
-		///* - - Nodes - - */ ElkNode:
-		//	{ElkNode} '{' (NodeElement (',' NodeElement)*)? ','? '}';
+		///* - - Nodes - - */
+		//ElkNode returns ElkNode:
+		//     {ElkNode} '{' (NodeElement (',' NodeElement)*)? ','? '}'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//{ElkNode} '{' (NodeElement (',' NodeElement)*)? ','? '}'
@@ -110,18 +112,25 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final RuleCall cJsonMemberParserRuleCall_7 = (RuleCall)cAlternatives.eContents().get(7);
 		
 		//fragment NodeElement returns ElkNode:
-		//	ElkId
-		//	| ShapeElement
-		//	| KeyChildren ':' ElkNodeChildren
-		//	| KeyPorts ':' ElkNodePorts
-		//	| KeyLabels ':' ElkGraphElementLabels
-		//	| KeyEdges ':' ElkNodeEdges
-		//	| KeyLayoutOptions ':' ElkGraphElementProperties
-		//	| JsonMember;
+		//    ElkId
+		//    | ShapeElement
+		//    | KeyChildren      ':' ElkNodeChildren
+		//    | KeyPorts         ':' ElkNodePorts
+		//    | KeyLabels        ':' ElkGraphElementLabels
+		//    | KeyEdges         ':' ElkNodeEdges
+		//    | KeyLayoutOptions ':' ElkGraphElementProperties
+		//    | JsonMember
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//ElkId | ShapeElement | KeyChildren ':' ElkNodeChildren | KeyPorts ':' ElkNodePorts | KeyLabels ':' ElkGraphElementLabels
-		//| KeyEdges ':' ElkNodeEdges | KeyLayoutOptions ':' ElkGraphElementProperties | JsonMember
+		//ElkId
+		//| ShapeElement
+		//| KeyChildren      ':' ElkNodeChildren
+		//| KeyPorts         ':' ElkNodePorts
+		//| KeyLabels        ':' ElkGraphElementLabels
+		//| KeyEdges         ':' ElkNodeEdges
+		//| KeyLayoutOptions ':' ElkGraphElementProperties
+		//| JsonMember
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//ElkId
@@ -130,7 +139,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//ShapeElement
 		public RuleCall getShapeElementParserRuleCall_1() { return cShapeElementParserRuleCall_1; }
 		
-		//KeyChildren ':' ElkNodeChildren
+		//KeyChildren      ':' ElkNodeChildren
 		public Group getGroup_2() { return cGroup_2; }
 		
 		//KeyChildren
@@ -142,7 +151,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//ElkNodeChildren
 		public RuleCall getElkNodeChildrenParserRuleCall_2_2() { return cElkNodeChildrenParserRuleCall_2_2; }
 		
-		//KeyPorts ':' ElkNodePorts
+		//KeyPorts         ':' ElkNodePorts
 		public Group getGroup_3() { return cGroup_3; }
 		
 		//KeyPorts
@@ -154,7 +163,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//ElkNodePorts
 		public RuleCall getElkNodePortsParserRuleCall_3_2() { return cElkNodePortsParserRuleCall_3_2; }
 		
-		//KeyLabels ':' ElkGraphElementLabels
+		//KeyLabels        ':' ElkGraphElementLabels
 		public Group getGroup_4() { return cGroup_4; }
 		
 		//KeyLabels
@@ -166,7 +175,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//ElkGraphElementLabels
 		public RuleCall getElkGraphElementLabelsParserRuleCall_4_2() { return cElkGraphElementLabelsParserRuleCall_4_2; }
 		
-		//KeyEdges ':' ElkNodeEdges
+		//KeyEdges         ':' ElkNodeEdges
 		public Group getGroup_5() { return cGroup_5; }
 		
 		//KeyEdges
@@ -204,8 +213,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cCommaKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		private final Keyword cRightCurlyBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
-		///* - - Ports - - */ ElkPort:
-		//	'{' PortElement (',' PortElement)* ','? '}';
+		///* - - Ports - - */
+		//ElkPort returns ElkPort:
+		//    '{' PortElement (',' PortElement)* ','? '}'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'{' PortElement (',' PortElement)* ','? '}'
@@ -248,14 +259,19 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final RuleCall cJsonMemberParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
 		
 		//fragment PortElement returns ElkPort:
-		//	ElkId
-		//	| ShapeElement
-		//	| KeyLabels ':' ElkGraphElementLabels
-		//	| KeyLayoutOptions ':' ElkGraphElementProperties
-		//	| JsonMember;
+		//    ElkId
+		//    | ShapeElement
+		//    | KeyLabels        ':' ElkGraphElementLabels
+		//    | KeyLayoutOptions ':' ElkGraphElementProperties
+		//    | JsonMember
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//ElkId | ShapeElement | KeyLabels ':' ElkGraphElementLabels | KeyLayoutOptions ':' ElkGraphElementProperties | JsonMember
+		//ElkId
+		//| ShapeElement
+		//| KeyLabels        ':' ElkGraphElementLabels
+		//| KeyLayoutOptions ':' ElkGraphElementProperties
+		//| JsonMember
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//ElkId
@@ -264,7 +280,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//ShapeElement
 		public RuleCall getShapeElementParserRuleCall_1() { return cShapeElementParserRuleCall_1; }
 		
-		//KeyLabels ':' ElkGraphElementLabels
+		//KeyLabels        ':' ElkGraphElementLabels
 		public Group getGroup_2() { return cGroup_2; }
 		
 		//KeyLabels
@@ -302,8 +318,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cCommaKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		private final Keyword cRightCurlyBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
-		///* - - Labels - - */ ElkLabel:
-		//	'{' LabelElement (',' LabelElement)* ','? '}';
+		///* - - Labels - - */
+		//ElkLabel returns ElkLabel:
+		//    '{' LabelElement (',' LabelElement)* ','? '}'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'{' LabelElement (',' LabelElement)* ','? '}'
@@ -351,16 +369,21 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final RuleCall cJsonMemberParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
 		
 		//fragment LabelElement returns ElkLabel:
-		//	ElkId
-		//	| ShapeElement
-		//	| KeyText ':' text=STRING
-		//	| KeyLabels ':' ElkGraphElementLabels
-		//	| KeyLayoutOptions ':' ElkGraphElementProperties
-		//	| JsonMember;
+		//    ElkId
+		//    | ShapeElement
+		//    | KeyText          ':' text=STRING
+		//    | KeyLabels        ':' ElkGraphElementLabels
+		//    | KeyLayoutOptions ':' ElkGraphElementProperties
+		//    | JsonMember
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//ElkId | ShapeElement | KeyText ':' text=STRING | KeyLabels ':' ElkGraphElementLabels | KeyLayoutOptions ':'
-		//ElkGraphElementProperties | JsonMember
+		//ElkId
+		//| ShapeElement
+		//| KeyText          ':' text=STRING
+		//| KeyLabels        ':' ElkGraphElementLabels
+		//| KeyLayoutOptions ':' ElkGraphElementProperties
+		//| JsonMember
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//ElkId
@@ -369,7 +392,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//ShapeElement
 		public RuleCall getShapeElementParserRuleCall_1() { return cShapeElementParserRuleCall_1; }
 		
-		//KeyText ':' text=STRING
+		//KeyText          ':' text=STRING
 		public Group getGroup_2() { return cGroup_2; }
 		
 		//KeyText
@@ -384,7 +407,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//STRING
 		public RuleCall getTextSTRINGTerminalRuleCall_2_2_0() { return cTextSTRINGTerminalRuleCall_2_2_0; }
 		
-		//KeyLabels ':' ElkGraphElementLabels
+		//KeyLabels        ':' ElkGraphElementLabels
 		public Group getGroup_3() { return cGroup_3; }
 		
 		//KeyLabels
@@ -422,8 +445,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cCommaKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		private final Keyword cRightCurlyBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
-		///* - - Edges - - */ ElkEdge:
-		//	'{' EdgeElement (',' EdgeElement)* ','? '}';
+		///* - - Edges - - */
+		//ElkEdge returns ElkEdge:
+		//    '{' EdgeElement (',' EdgeElement)* ','? '}'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'{' EdgeElement (',' EdgeElement)* ','? '}'
@@ -473,24 +498,29 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final RuleCall cJsonMemberParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
 		
 		//fragment EdgeElement returns ElkEdge:
-		//	ElkId
-		//	// TODO EdgeLayout
-		//	| KeySources ':' ElkEdgeSources
-		//	| KeyTargets ':' ElkEdgeTargets
-		//	| KeyLabels ':' ElkGraphElementLabels
-		//	| KeyLayoutOptions ':' ElkGraphElementProperties
-		//	| JsonMember;
+		//    ElkId
+		//    // TODO EdgeLayout
+		//    | KeySources       ':' ElkEdgeSources
+		//    | KeyTargets       ':' ElkEdgeTargets
+		//    | KeyLabels        ':' ElkGraphElementLabels
+		//    | KeyLayoutOptions ':' ElkGraphElementProperties
+		//    | JsonMember
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//ElkId // TODO EdgeLayout
-		//| KeySources ':' ElkEdgeSources | KeyTargets ':' ElkEdgeTargets | KeyLabels ':' ElkGraphElementLabels | KeyLayoutOptions
-		//':' ElkGraphElementProperties | JsonMember
+		//ElkId
+		//// TODO EdgeLayout
+		//| KeySources       ':' ElkEdgeSources
+		//| KeyTargets       ':' ElkEdgeTargets
+		//| KeyLabels        ':' ElkGraphElementLabels
+		//| KeyLayoutOptions ':' ElkGraphElementProperties
+		//| JsonMember
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//ElkId
 		public RuleCall getElkIdParserRuleCall_0() { return cElkIdParserRuleCall_0; }
 		
-		//KeySources ':' ElkEdgeSources
+		//KeySources       ':' ElkEdgeSources
 		public Group getGroup_1() { return cGroup_1; }
 		
 		//KeySources
@@ -502,7 +532,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//ElkEdgeSources
 		public RuleCall getElkEdgeSourcesParserRuleCall_1_2() { return cElkEdgeSourcesParserRuleCall_1_2; }
 		
-		//KeyTargets ':' ElkEdgeTargets
+		//KeyTargets       ':' ElkEdgeTargets
 		public Group getGroup_2() { return cGroup_2; }
 		
 		//KeyTargets
@@ -514,7 +544,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//ElkEdgeTargets
 		public RuleCall getElkEdgeTargetsParserRuleCall_2_2() { return cElkEdgeTargetsParserRuleCall_2_2; }
 		
-		//KeyLabels ':' ElkGraphElementLabels
+		//KeyLabels        ':' ElkGraphElementLabels
 		public Group getGroup_3() { return cGroup_3; }
 		
 		//KeyLabels
@@ -557,8 +587,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cCommaKeyword_2 = (Keyword)cGroup.eContents().get(2);
 		private final Keyword cRightSquareBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
-		///* SuppressWarnings[BidirectionalReference] */ fragment ElkEdgeSources returns ElkEdge:
-		//	'[' (sources+=[ElkConnectableShape|STRING] (',' sources+=[ElkConnectableShape|STRING])*)? ','? ']';
+		///* SuppressWarnings[BidirectionalReference] */
+		//fragment ElkEdgeSources returns ElkEdge:
+		//    '[' (sources+=[ElkConnectableShape|STRING] (',' sources+=[ElkConnectableShape|STRING])*)? ','? ']'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'[' (sources+=[ElkConnectableShape|STRING] (',' sources+=[ElkConnectableShape|STRING])*)? ','? ']'
@@ -616,8 +648,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cCommaKeyword_2 = (Keyword)cGroup.eContents().get(2);
 		private final Keyword cRightSquareBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
-		///* SuppressWarnings[BidirectionalReference] */ fragment ElkEdgeTargets returns ElkEdge:
-		//	'[' (targets+=[ElkConnectableShape|STRING] (',' targets+=[ElkConnectableShape|STRING])*)? ','? ']';
+		///* SuppressWarnings[BidirectionalReference] */
+		//fragment ElkEdgeTargets returns ElkEdge:
+		//    '[' (targets+=[ElkConnectableShape|STRING] (',' targets+=[ElkConnectableShape|STRING])*)? ','? ']'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'[' (targets+=[ElkConnectableShape|STRING] (',' targets+=[ElkConnectableShape|STRING])*)? ','? ']'
@@ -667,8 +701,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Assignment cIdentifierAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cIdentifierSTRINGTerminalRuleCall_2_0 = (RuleCall)cIdentifierAssignment_2.eContents().get(0);
 		
-		///* - - ElkGraphElement fragments - - */ fragment ElkId returns ElkGraphElement:
-		//	KeyId ':' identifier=STRING;
+		///* - - ElkGraphElement fragments - - */
+		//fragment ElkId returns ElkGraphElement:
+		//    KeyId ':' identifier=STRING
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//KeyId ':' identifier=STRING
@@ -701,7 +737,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cRightSquareBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
 		//fragment ElkNodeChildren returns ElkNode:
-		//	'[' (children+=ElkNode (',' children+=ElkNode)*)? ','? ']';
+		//    '[' (children+=ElkNode (',' children+=ElkNode)*)? ','? ']'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'[' (children+=ElkNode (',' children+=ElkNode)*)? ','? ']'
@@ -752,7 +789,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cRightSquareBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
 		//fragment ElkNodePorts returns ElkNode:
-		//	'[' (ports+=ElkPort (',' ports+=ElkPort)*)? ','? ']';
+		//    '[' (ports+=ElkPort (',' ports+=ElkPort)*)? ','? ']'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'[' (ports+=ElkPort (',' ports+=ElkPort)*)? ','? ']'
@@ -803,7 +841,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cRightSquareBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
 		//fragment ElkNodeEdges returns ElkNode:
-		//	'[' (containedEdges+=ElkEdge (',' containedEdges+=ElkEdge)*)? ','? ']';
+		//    '[' (containedEdges+=ElkEdge (',' containedEdges+=ElkEdge)*)? ','? ']'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'[' (containedEdges+=ElkEdge (',' containedEdges+=ElkEdge)*)? ','? ']'
@@ -854,7 +893,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cRightSquareBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
 		//fragment ElkGraphElementLabels returns ElkGraphElement:
-		//	'[' (labels+=ElkLabel (',' labels+=ElkLabel)*)? ','? ']';
+		//    '[' (labels+=ElkLabel (',' labels+=ElkLabel)*)? ','? ']'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'[' (labels+=ElkLabel (',' labels+=ElkLabel)*)? ','? ']'
@@ -905,7 +945,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cRightCurlyBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
 		//fragment ElkGraphElementProperties returns ElkGraphElement:
-		//	'{' (properties+=Property (',' properties+=Property)*)? ','? '}';
+		//    '{' (properties+=Property (',' properties+=Property)*)? ','? '}'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'{' (properties+=Property (',' properties+=Property)*)? ','? '}'
@@ -965,17 +1006,22 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Assignment cHeightAssignment_3_2 = (Assignment)cGroup_3.eContents().get(2);
 		private final RuleCall cHeightNumberParserRuleCall_3_2_0 = (RuleCall)cHeightAssignment_3_2.eContents().get(0);
 		
-		///* - - Shape - - */ fragment ShapeElement returns ElkShape:
-		//	KeyX ':' x=Number
-		//	| KeyY ':' y=Number
-		//	| KeyWidth ':' width=Number
-		//	| KeyHeight ':' height=Number;
+		///* - - Shape - - */
+		//fragment ShapeElement returns ElkShape:
+		//    KeyX        ':' x=Number
+		//    | KeyY      ':' y=Number
+		//    | KeyWidth  ':' width=Number
+		//    | KeyHeight ':' height=Number
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//KeyX ':' x=Number | KeyY ':' y=Number | KeyWidth ':' width=Number | KeyHeight ':' height=Number
+		//KeyX        ':' x=Number
+		//| KeyY      ':' y=Number
+		//| KeyWidth  ':' width=Number
+		//| KeyHeight ':' height=Number
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
-		//KeyX ':' x=Number
+		//KeyX        ':' x=Number
 		public Group getGroup_0() { return cGroup_0; }
 		
 		//KeyX
@@ -990,7 +1036,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//Number
 		public RuleCall getXNumberParserRuleCall_0_2_0() { return cXNumberParserRuleCall_0_2_0; }
 		
-		//KeyY ':' y=Number
+		//KeyY      ':' y=Number
 		public Group getGroup_1() { return cGroup_1; }
 		
 		//KeyY
@@ -1005,7 +1051,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//Number
 		public RuleCall getYNumberParserRuleCall_1_2_0() { return cYNumberParserRuleCall_1_2_0; }
 		
-		//KeyWidth ':' width=Number
+		//KeyWidth  ':' width=Number
 		public Group getGroup_2() { return cGroup_2; }
 		
 		//KeyWidth
@@ -1048,12 +1094,15 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final RuleCall cValueNumberValueParserRuleCall_2_1_0 = (RuleCall)cValueAssignment_2_1.eContents().get(0);
 		private final Assignment cValueAssignment_2_2 = (Assignment)cAlternatives_2.eContents().get(2);
 		private final RuleCall cValueBooleanValueParserRuleCall_2_2_0 = (RuleCall)cValueAssignment_2_2.eContents().get(0);
+		private final Assignment cValueAssignment_2_3 = (Assignment)cAlternatives_2.eContents().get(3);
+		private final RuleCall cValueListValueParserRuleCall_2_3_0 = (RuleCall)cValueAssignment_2_3.eContents().get(0);
 		
-		//Property ElkPropertyToValueMapEntry:
-		//	key=PropertyKey ':' (value=StringValue | value=NumberValue | value=BooleanValue);
+		//Property returns ElkPropertyToValueMapEntry:
+		//    key=PropertyKey ':' (value=StringValue | value=NumberValue | value=BooleanValue | value=ListValue)
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//key=PropertyKey ':' (value=StringValue | value=NumberValue | value=BooleanValue)
+		//key=PropertyKey ':' (value=StringValue | value=NumberValue | value=BooleanValue | value=ListValue)
 		public Group getGroup() { return cGroup; }
 		
 		//key=PropertyKey
@@ -1065,7 +1114,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		//':'
 		public Keyword getColonKeyword_1() { return cColonKeyword_1; }
 		
-		//(value=StringValue | value=NumberValue | value=BooleanValue)
+		//(value=StringValue | value=NumberValue | value=BooleanValue | value=ListValue)
 		public Alternatives getAlternatives_2() { return cAlternatives_2; }
 		
 		//value=StringValue
@@ -1085,6 +1134,12 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		
 		//BooleanValue
 		public RuleCall getValueBooleanValueParserRuleCall_2_2_0() { return cValueBooleanValueParserRuleCall_2_2_0; }
+
+		//value=ListValue
+		public Assignment getValueAssignment_2_3() { return cValueAssignment_2_3; }
+
+		//ListValue
+		public RuleCall getValueListValueParserRuleCall_2_3_0() { return cValueListValueParserRuleCall_2_3_0; }
 	}
 	public class PropertyKeyElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.eclipse.elk.graph.json.text.ElkGraphJson.PropertyKey");
@@ -1092,8 +1147,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final RuleCall cSTRINGTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
 		private final RuleCall cIDTerminalRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
 		
-		//PropertyKey IProperty hidden():
-		//	STRING | ID;
+		//PropertyKey returns IProperty hidden():
+		//    STRING | ID
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//STRING | ID
@@ -1109,8 +1165,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.eclipse.elk.graph.json.text.ElkGraphJson.StringValue");
 		private final RuleCall cSTRINGTerminalRuleCall = (RuleCall)rule.eContents().get(1);
 		
-		//StringValue ecore::EJavaObject:
-		//	STRING;
+		//StringValue returns ecore::EJavaObject:
+		//    STRING
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//STRING
@@ -1122,8 +1179,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final RuleCall cSIGNED_INTTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
 		private final RuleCall cFLOATTerminalRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
 		
-		//NumberValue ecore::EJavaObject:
-		//	SIGNED_INT | FLOAT;
+		//NumberValue returns ecore::EJavaObject:
+		//    SIGNED_INT | FLOAT
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//SIGNED_INT | FLOAT
@@ -1141,8 +1199,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cTrueKeyword_0 = (Keyword)cAlternatives.eContents().get(0);
 		private final Keyword cFalseKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		
-		//BooleanValue ecore::EJavaObject:
-		//	'true' | 'false';
+		//BooleanValue returns ecore::EJavaObject:
+		//    'true' | 'false';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'true' | 'false'
@@ -1160,8 +1218,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final RuleCall cSIGNED_INTTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
 		private final RuleCall cFLOATTerminalRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
 		
-		//Number ecore::EDouble:
-		//	SIGNED_INT | FLOAT;
+		//Number returns ecore::EDouble:
+		//    SIGNED_INT | FLOAT
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//SIGNED_INT | FLOAT
@@ -1185,8 +1244,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cCommaKeyword_2 = (Keyword)cGroup.eContents().get(2);
 		private final Keyword cRightCurlyBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
-		///* - - Arbitrary JSON (see https://www.json.org/json-en.html) - - */ JsonObject:
-		//	'{' (JsonMember (',' JsonMember)*)? ','? '}';
+		///* - - Arbitrary JSON (see https://www.json.org/json-en.html) - - */
+		//JsonObject: '{' (JsonMember (',' JsonMember)*)? ','? '}';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'{' (JsonMember (',' JsonMember)*)? ','? '}'
@@ -1228,8 +1287,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cCommaKeyword_2 = (Keyword)cGroup.eContents().get(2);
 		private final Keyword cRightSquareBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
-		//JsonArray:
-		//	'[' (JsonValue (',' JsonValue)*)? ','? ']';
+		//JsonArray: '[' (JsonValue (',' JsonValue)*)? ','? ']';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'[' (JsonValue (',' JsonValue)*)? ','? ']'
@@ -1268,8 +1326,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cColonKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		private final RuleCall cJsonValueParserRuleCall_2 = (RuleCall)cGroup.eContents().get(2);
 		
-		//JsonMember:
-		//	(STRING | ID) ':' JsonValue;
+		//JsonMember: (STRING | ID) ':' JsonValue;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//(STRING | ID) ':' JsonValue
@@ -1300,8 +1357,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final RuleCall cBooleanValueParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
 		private final Keyword cNullKeyword_5 = (Keyword)cAlternatives.eContents().get(5);
 		
-		//JsonValue:
-		//	STRING | Number | JsonObject | JsonArray | BooleanValue | 'null';
+		//JsonValue: STRING | Number | JsonObject | JsonArray | BooleanValue | 'null' ;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//STRING | Number | JsonObject | JsonArray | BooleanValue | 'null'
@@ -1332,8 +1388,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cChildrenKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cChildrenKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		///* - - Keys (allowing single and double quotes) - - */ KeyChildren:
-		//	'"children"' | "'children'" | 'children';
+		///* - - Keys (allowing single and double quotes) - - */
+		//KeyChildren: '"children"' | "'children'" | 'children';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"children"' | "'children'" | 'children'
@@ -1355,8 +1411,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cPortsKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cPortsKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyPorts:
-		//	'"ports"' | "'ports'" | 'ports';
+		//KeyPorts: '"ports"' | "'ports'" | 'ports';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"ports"' | "'ports'" | 'ports'
@@ -1378,8 +1433,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cLabelsKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cLabelsKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyLabels:
-		//	'"labels"' | "'labels'" | 'labels';
+		//KeyLabels: '"labels"' | "'labels'" | 'labels';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"labels"' | "'labels'" | 'labels'
@@ -1401,8 +1455,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cEdgesKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cEdgesKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyEdges:
-		//	'"edges"' | "'edges'" | 'edges';
+		//KeyEdges: '"edges"' | "'edges'" | 'edges';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"edges"' | "'edges'" | 'edges'
@@ -1428,11 +1481,13 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cPropertiesKeyword_5 = (Keyword)cAlternatives.eContents().get(5);
 		
 		//KeyLayoutOptions:
-		//	'"layoutOptions"' | "'layoutOptions'" | 'layoutOptions'
-		//	| '"properties"' | "'properties'" | 'properties';
+		//    '"layoutOptions"' | "'layoutOptions'" | 'layoutOptions'
+		//    | '"properties"' | "'properties'" | 'properties'
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//'"layoutOptions"' | "'layoutOptions'" | 'layoutOptions' | '"properties"' | "'properties'" | 'properties'
+		//'"layoutOptions"' | "'layoutOptions'" | 'layoutOptions'
+		//| '"properties"' | "'properties'" | 'properties'
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//'"layoutOptions"'
@@ -1460,8 +1515,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cIdKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cIdKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyId:
-		//	'"id"' | "'id'" | 'id';
+		//KeyId: '"id"' | "'id'" | 'id';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"id"' | "'id'" | 'id'
@@ -1483,8 +1537,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cXKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cXKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyX:
-		//	'"x"' | "'x'" | 'x';
+		//KeyX: '"x"' | "'x'" | 'x';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"x"' | "'x'" | 'x'
@@ -1506,8 +1559,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cYKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cYKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyY:
-		//	'"y"' | "'y'" | 'y';
+		//KeyY: '"y"' | "'y'" | 'y';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"y"' | "'y'" | 'y'
@@ -1529,8 +1581,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cWidthKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cWidthKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyWidth:
-		//	'"width"' | "'width'" | 'width';
+		//KeyWidth: '"width"' | "'width'" | 'width';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"width"' | "'width'" | 'width'
@@ -1552,8 +1603,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cHeightKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cHeightKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyHeight:
-		//	'"height"' | "'height'" | 'height';
+		//KeyHeight: '"height"' | "'height'" | 'height';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"height"' | "'height'" | 'height'
@@ -1575,8 +1625,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cSourcesKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cSourcesKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeySources:
-		//	'"sources"' | "'sources'" | 'sources';
+		//KeySources: '"sources"' | "'sources'" | 'sources';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"sources"' | "'sources'" | 'sources'
@@ -1598,8 +1647,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cTargetsKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cTargetsKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyTargets:
-		//	'"targets"' | "'targets'" | 'targets';
+		//KeyTargets: '"targets"' | "'targets'" | 'targets';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"targets"' | "'targets'" | 'targets'
@@ -1621,8 +1669,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		private final Keyword cTextKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
 		private final Keyword cTextKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
 		
-		//KeyText:
-		//	'"text"' | "'text'" | 'text';
+		//KeyText: '"text"' | "'text'" | 'text';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'"text"' | "'text'" | 'text'
@@ -1636,6 +1683,80 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		
 		//'text'
 		public Keyword getTextKeyword_2() { return cTextKeyword_2; }
+	}
+	public class ListValueElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.eclipse.elk.graph.json.text.ElkGraphJson.ListValue");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cLeftSquareBracketKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Group cGroup_1 = (Group)cGroup.eContents().get(1);
+		private final RuleCall cListElementParserRuleCall_1_0 = (RuleCall)cGroup_1.eContents().get(0);
+		private final Group cGroup_1_1 = (Group)cGroup_1.eContents().get(1);
+		private final Keyword cCommaKeyword_1_1_0 = (Keyword)cGroup_1_1.eContents().get(0);
+		private final RuleCall cListElementParserRuleCall_1_1_1 = (RuleCall)cGroup_1_1.eContents().get(1);
+		private final Keyword cRightSquareBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
+
+		//ListValue returns ecore::EJavaObject:
+		//    '[' (ListElement (',' ListElement)*)? ']';
+		@Override public ParserRule getRule() { return rule; }
+
+		//'[' (ListElement (',' ListElement)*)? ']'
+		public Group getGroup() { return cGroup; }
+
+		//'['
+		public Keyword getLeftSquareBracketKeyword_0() { return cLeftSquareBracketKeyword_0; }
+
+		//(ListElement (',' ListElement)*)?
+		public Group getGroup_1() { return cGroup_1; }
+
+		//ListElement
+		public RuleCall getListElementParserRuleCall_1_0() { return cListElementParserRuleCall_1_0; }
+
+		//(',' ListElement)*
+		public Group getGroup_1_1() { return cGroup_1_1; }
+
+		//','
+		public Keyword getCommaKeyword_1_1_0() { return cCommaKeyword_1_1_0; }
+
+		//ListElement
+		public RuleCall getListElementParserRuleCall_1_1_1() { return cListElementParserRuleCall_1_1_1; }
+
+		//']'
+		public Keyword getRightSquareBracketKeyword_2() { return cRightSquareBracketKeyword_2; }
+	}
+	public class ListElementElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.eclipse.elk.graph.json.text.ElkGraphJson.ListElement");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cSIGNED_INTTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cFLOATTerminalRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cSTRINGTerminalRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		private final Keyword cTrueKeyword_3 = (Keyword)cAlternatives.eContents().get(3);
+		private final Keyword cFalseKeyword_4 = (Keyword)cAlternatives.eContents().get(4);
+		private final Keyword cNullKeyword_5 = (Keyword)cAlternatives.eContents().get(5);
+
+		//ListElement:
+		//    SIGNED_INT | FLOAT | STRING | 'true' | 'false' | 'null';
+		@Override public ParserRule getRule() { return rule; }
+
+		//SIGNED_INT | FLOAT | STRING | 'true' | 'false' | 'null'
+		public Alternatives getAlternatives() { return cAlternatives; }
+
+		//SIGNED_INT
+		public RuleCall getSIGNED_INTTerminalRuleCall_0() { return cSIGNED_INTTerminalRuleCall_0; }
+
+		//FLOAT
+		public RuleCall getFLOATTerminalRuleCall_1() { return cFLOATTerminalRuleCall_1; }
+
+		//STRING
+		public RuleCall getSTRINGTerminalRuleCall_2() { return cSTRINGTerminalRuleCall_2; }
+
+		//'true'
+		public Keyword getTrueKeyword_3() { return cTrueKeyword_3; }
+
+		//'false'
+		public Keyword getFalseKeyword_4() { return cFalseKeyword_4; }
+
+		//'null'
+		public Keyword getNullKeyword_5() { return cNullKeyword_5; }
 	}
 	
 	
@@ -1681,6 +1802,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	private final KeySourcesElements pKeySources;
 	private final KeyTargetsElements pKeyTargets;
 	private final KeyTextElements pKeyText;
+	private final ListValueElements pListValue;
+	private final ListElementElements pListElement;
 	
 	private final Grammar grammar;
 	
@@ -1733,6 +1856,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		this.pKeySources = new KeySourcesElements();
 		this.pKeyTargets = new KeyTargetsElements();
 		this.pKeyText = new KeyTextElements();
+		this.pListValue = new ListValueElements();
+		this.pListElement = new ListElementElements();
 	}
 	
 	protected Grammar internalFindGrammar(GrammarProvider grammarProvider) {
@@ -1762,8 +1887,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 
 	
-	///* - - Nodes - - */ ElkNode:
-	//	{ElkNode} '{' (NodeElement (',' NodeElement)*)? ','? '}';
+	///* - - Nodes - - */
+	//ElkNode returns ElkNode:
+	//     {ElkNode} '{' (NodeElement (',' NodeElement)*)? ','? '}'
+	//;
 	public ElkNodeElements getElkNodeAccess() {
 		return pElkNode;
 	}
@@ -1773,14 +1900,15 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//fragment NodeElement returns ElkNode:
-	//	ElkId
-	//	| ShapeElement
-	//	| KeyChildren ':' ElkNodeChildren
-	//	| KeyPorts ':' ElkNodePorts
-	//	| KeyLabels ':' ElkGraphElementLabels
-	//	| KeyEdges ':' ElkNodeEdges
-	//	| KeyLayoutOptions ':' ElkGraphElementProperties
-	//	| JsonMember;
+	//    ElkId
+	//    | ShapeElement
+	//    | KeyChildren      ':' ElkNodeChildren
+	//    | KeyPorts         ':' ElkNodePorts
+	//    | KeyLabels        ':' ElkGraphElementLabels
+	//    | KeyEdges         ':' ElkNodeEdges
+	//    | KeyLayoutOptions ':' ElkGraphElementProperties
+	//    | JsonMember
+	//;
 	public NodeElementElements getNodeElementAccess() {
 		return pNodeElement;
 	}
@@ -1789,8 +1917,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getNodeElementAccess().getRule();
 	}
 	
-	///* - - Ports - - */ ElkPort:
-	//	'{' PortElement (',' PortElement)* ','? '}';
+	///* - - Ports - - */
+	//ElkPort returns ElkPort:
+	//    '{' PortElement (',' PortElement)* ','? '}'
+	//;
 	public ElkPortElements getElkPortAccess() {
 		return pElkPort;
 	}
@@ -1800,11 +1930,12 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//fragment PortElement returns ElkPort:
-	//	ElkId
-	//	| ShapeElement
-	//	| KeyLabels ':' ElkGraphElementLabels
-	//	| KeyLayoutOptions ':' ElkGraphElementProperties
-	//	| JsonMember;
+	//    ElkId
+	//    | ShapeElement
+	//    | KeyLabels        ':' ElkGraphElementLabels
+	//    | KeyLayoutOptions ':' ElkGraphElementProperties
+	//    | JsonMember
+	//;
 	public PortElementElements getPortElementAccess() {
 		return pPortElement;
 	}
@@ -1813,8 +1944,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getPortElementAccess().getRule();
 	}
 	
-	///* - - Labels - - */ ElkLabel:
-	//	'{' LabelElement (',' LabelElement)* ','? '}';
+	///* - - Labels - - */
+	//ElkLabel returns ElkLabel:
+	//    '{' LabelElement (',' LabelElement)* ','? '}'
+	//;
 	public ElkLabelElements getElkLabelAccess() {
 		return pElkLabel;
 	}
@@ -1824,12 +1957,13 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//fragment LabelElement returns ElkLabel:
-	//	ElkId
-	//	| ShapeElement
-	//	| KeyText ':' text=STRING
-	//	| KeyLabels ':' ElkGraphElementLabels
-	//	| KeyLayoutOptions ':' ElkGraphElementProperties
-	//	| JsonMember;
+	//    ElkId
+	//    | ShapeElement
+	//    | KeyText          ':' text=STRING
+	//    | KeyLabels        ':' ElkGraphElementLabels
+	//    | KeyLayoutOptions ':' ElkGraphElementProperties
+	//    | JsonMember
+	//;
 	public LabelElementElements getLabelElementAccess() {
 		return pLabelElement;
 	}
@@ -1838,8 +1972,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getLabelElementAccess().getRule();
 	}
 	
-	///* - - Edges - - */ ElkEdge:
-	//	'{' EdgeElement (',' EdgeElement)* ','? '}';
+	///* - - Edges - - */
+	//ElkEdge returns ElkEdge:
+	//    '{' EdgeElement (',' EdgeElement)* ','? '}'
+	//;
 	public ElkEdgeElements getElkEdgeAccess() {
 		return pElkEdge;
 	}
@@ -1849,13 +1985,14 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//fragment EdgeElement returns ElkEdge:
-	//	ElkId
-	//	// TODO EdgeLayout
-	//	| KeySources ':' ElkEdgeSources
-	//	| KeyTargets ':' ElkEdgeTargets
-	//	| KeyLabels ':' ElkGraphElementLabels
-	//	| KeyLayoutOptions ':' ElkGraphElementProperties
-	//	| JsonMember;
+	//    ElkId
+	//    // TODO EdgeLayout
+	//    | KeySources       ':' ElkEdgeSources
+	//    | KeyTargets       ':' ElkEdgeTargets
+	//    | KeyLabels        ':' ElkGraphElementLabels
+	//    | KeyLayoutOptions ':' ElkGraphElementProperties
+	//    | JsonMember
+	//;
 	public EdgeElementElements getEdgeElementAccess() {
 		return pEdgeElement;
 	}
@@ -1864,8 +2001,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getEdgeElementAccess().getRule();
 	}
 	
-	///* SuppressWarnings[BidirectionalReference] */ fragment ElkEdgeSources returns ElkEdge:
-	//	'[' (sources+=[ElkConnectableShape|STRING] (',' sources+=[ElkConnectableShape|STRING])*)? ','? ']';
+	///* SuppressWarnings[BidirectionalReference] */
+	//fragment ElkEdgeSources returns ElkEdge:
+	//    '[' (sources+=[ElkConnectableShape|STRING] (',' sources+=[ElkConnectableShape|STRING])*)? ','? ']'
+	//;
 	public ElkEdgeSourcesElements getElkEdgeSourcesAccess() {
 		return pElkEdgeSources;
 	}
@@ -1874,8 +2013,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getElkEdgeSourcesAccess().getRule();
 	}
 	
-	///* SuppressWarnings[BidirectionalReference] */ fragment ElkEdgeTargets returns ElkEdge:
-	//	'[' (targets+=[ElkConnectableShape|STRING] (',' targets+=[ElkConnectableShape|STRING])*)? ','? ']';
+	///* SuppressWarnings[BidirectionalReference] */
+	//fragment ElkEdgeTargets returns ElkEdge:
+	//    '[' (targets+=[ElkConnectableShape|STRING] (',' targets+=[ElkConnectableShape|STRING])*)? ','? ']'
+	//;
 	public ElkEdgeTargetsElements getElkEdgeTargetsAccess() {
 		return pElkEdgeTargets;
 	}
@@ -1884,8 +2025,10 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getElkEdgeTargetsAccess().getRule();
 	}
 	
-	///* - - ElkGraphElement fragments - - */ fragment ElkId returns ElkGraphElement:
-	//	KeyId ':' identifier=STRING;
+	///* - - ElkGraphElement fragments - - */
+	//fragment ElkId returns ElkGraphElement:
+	//    KeyId ':' identifier=STRING
+	//;
 	public ElkIdElements getElkIdAccess() {
 		return pElkId;
 	}
@@ -1895,7 +2038,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//fragment ElkNodeChildren returns ElkNode:
-	//	'[' (children+=ElkNode (',' children+=ElkNode)*)? ','? ']';
+	//    '[' (children+=ElkNode (',' children+=ElkNode)*)? ','? ']'
+	//;
 	public ElkNodeChildrenElements getElkNodeChildrenAccess() {
 		return pElkNodeChildren;
 	}
@@ -1905,7 +2049,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//fragment ElkNodePorts returns ElkNode:
-	//	'[' (ports+=ElkPort (',' ports+=ElkPort)*)? ','? ']';
+	//    '[' (ports+=ElkPort (',' ports+=ElkPort)*)? ','? ']'
+	//;
 	public ElkNodePortsElements getElkNodePortsAccess() {
 		return pElkNodePorts;
 	}
@@ -1915,7 +2060,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//fragment ElkNodeEdges returns ElkNode:
-	//	'[' (containedEdges+=ElkEdge (',' containedEdges+=ElkEdge)*)? ','? ']';
+	//    '[' (containedEdges+=ElkEdge (',' containedEdges+=ElkEdge)*)? ','? ']'
+	//;
 	public ElkNodeEdgesElements getElkNodeEdgesAccess() {
 		return pElkNodeEdges;
 	}
@@ -1925,7 +2071,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//fragment ElkGraphElementLabels returns ElkGraphElement:
-	//	'[' (labels+=ElkLabel (',' labels+=ElkLabel)*)? ','? ']';
+	//    '[' (labels+=ElkLabel (',' labels+=ElkLabel)*)? ','? ']'
+	//;
 	public ElkGraphElementLabelsElements getElkGraphElementLabelsAccess() {
 		return pElkGraphElementLabels;
 	}
@@ -1935,7 +2082,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//fragment ElkGraphElementProperties returns ElkGraphElement:
-	//	'{' (properties+=Property (',' properties+=Property)*)? ','? '}';
+	//    '{' (properties+=Property (',' properties+=Property)*)? ','? '}'
+	//;
 	public ElkGraphElementPropertiesElements getElkGraphElementPropertiesAccess() {
 		return pElkGraphElementProperties;
 	}
@@ -1944,11 +2092,13 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getElkGraphElementPropertiesAccess().getRule();
 	}
 	
-	///* - - Shape - - */ fragment ShapeElement returns ElkShape:
-	//	KeyX ':' x=Number
-	//	| KeyY ':' y=Number
-	//	| KeyWidth ':' width=Number
-	//	| KeyHeight ':' height=Number;
+	///* - - Shape - - */
+	//fragment ShapeElement returns ElkShape:
+	//    KeyX        ':' x=Number
+	//    | KeyY      ':' y=Number
+	//    | KeyWidth  ':' width=Number
+	//    | KeyHeight ':' height=Number
+	//;
 	public ShapeElementElements getShapeElementAccess() {
 		return pShapeElement;
 	}
@@ -1957,8 +2107,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getShapeElementAccess().getRule();
 	}
 	
-	//Property ElkPropertyToValueMapEntry:
-	//	key=PropertyKey ':' (value=StringValue | value=NumberValue | value=BooleanValue);
+	//Property returns ElkPropertyToValueMapEntry:
+	//    key=PropertyKey ':' (value=StringValue | value=NumberValue | value=BooleanValue | value=ListValue)
+	//;
 	public PropertyElements getPropertyAccess() {
 		return pProperty;
 	}
@@ -1967,8 +2118,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getPropertyAccess().getRule();
 	}
 	
-	//PropertyKey IProperty hidden():
-	//	STRING | ID;
+	//PropertyKey returns IProperty hidden():
+	//    STRING | ID
+	//;
 	public PropertyKeyElements getPropertyKeyAccess() {
 		return pPropertyKey;
 	}
@@ -1977,8 +2129,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getPropertyKeyAccess().getRule();
 	}
 	
-	//StringValue ecore::EJavaObject:
-	//	STRING;
+	//StringValue returns ecore::EJavaObject:
+	//    STRING
+	//;
 	public StringValueElements getStringValueAccess() {
 		return pStringValue;
 	}
@@ -1987,8 +2140,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getStringValueAccess().getRule();
 	}
 	
-	//NumberValue ecore::EJavaObject:
-	//	SIGNED_INT | FLOAT;
+	//NumberValue returns ecore::EJavaObject:
+	//    SIGNED_INT | FLOAT
+	//;
 	public NumberValueElements getNumberValueAccess() {
 		return pNumberValue;
 	}
@@ -1997,8 +2151,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getNumberValueAccess().getRule();
 	}
 	
-	//BooleanValue ecore::EJavaObject:
-	//	'true' | 'false';
+	//BooleanValue returns ecore::EJavaObject:
+	//    'true' | 'false';
 	public BooleanValueElements getBooleanValueAccess() {
 		return pBooleanValue;
 	}
@@ -2007,8 +2161,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getBooleanValueAccess().getRule();
 	}
 	
-	//Number ecore::EDouble:
-	//	SIGNED_INT | FLOAT;
+	//Number returns ecore::EDouble:
+	//    SIGNED_INT | FLOAT
+	//;
 	public NumberElements getNumberAccess() {
 		return pNumber;
 	}
@@ -2018,19 +2173,21 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//terminal SIGNED_INT returns ecore::EInt:
-	//	('+' | '-')? INT;
+	//    ('+'|'-')? INT
+	//;
 	public TerminalRule getSIGNED_INTRule() {
 		return tSIGNED_INT;
 	}
 	
 	//terminal FLOAT returns ecore::EDouble:
-	//	('+' | '-')? (INT '.' INT | INT ('.' INT)? ('e' | 'E') ('+' | '-')? INT);
+	//    ('+'|'-')? (INT '.' INT | INT ('.' INT)? ('e'|'E') ('+'|'-')? INT)
+	//;
 	public TerminalRule getFLOATRule() {
 		return tFLOAT;
 	}
 	
-	///* - - Arbitrary JSON (see https://www.json.org/json-en.html) - - */ JsonObject:
-	//	'{' (JsonMember (',' JsonMember)*)? ','? '}';
+	///* - - Arbitrary JSON (see https://www.json.org/json-en.html) - - */
+	//JsonObject: '{' (JsonMember (',' JsonMember)*)? ','? '}';
 	public JsonObjectElements getJsonObjectAccess() {
 		return pJsonObject;
 	}
@@ -2039,8 +2196,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getJsonObjectAccess().getRule();
 	}
 	
-	//JsonArray:
-	//	'[' (JsonValue (',' JsonValue)*)? ','? ']';
+	//JsonArray: '[' (JsonValue (',' JsonValue)*)? ','? ']';
 	public JsonArrayElements getJsonArrayAccess() {
 		return pJsonArray;
 	}
@@ -2049,8 +2205,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getJsonArrayAccess().getRule();
 	}
 	
-	//JsonMember:
-	//	(STRING | ID) ':' JsonValue;
+	//JsonMember: (STRING | ID) ':' JsonValue;
 	public JsonMemberElements getJsonMemberAccess() {
 		return pJsonMember;
 	}
@@ -2059,8 +2214,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getJsonMemberAccess().getRule();
 	}
 	
-	//JsonValue:
-	//	STRING | Number | JsonObject | JsonArray | BooleanValue | 'null';
+	//JsonValue: STRING | Number | JsonObject | JsonArray | BooleanValue | 'null' ;
 	public JsonValueElements getJsonValueAccess() {
 		return pJsonValue;
 	}
@@ -2069,8 +2223,8 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getJsonValueAccess().getRule();
 	}
 	
-	///* - - Keys (allowing single and double quotes) - - */ KeyChildren:
-	//	'"children"' | "'children'" | 'children';
+	///* - - Keys (allowing single and double quotes) - - */
+	//KeyChildren: '"children"' | "'children'" | 'children';
 	public KeyChildrenElements getKeyChildrenAccess() {
 		return pKeyChildren;
 	}
@@ -2079,8 +2233,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyChildrenAccess().getRule();
 	}
 	
-	//KeyPorts:
-	//	'"ports"' | "'ports'" | 'ports';
+	//KeyPorts: '"ports"' | "'ports'" | 'ports';
 	public KeyPortsElements getKeyPortsAccess() {
 		return pKeyPorts;
 	}
@@ -2089,8 +2242,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyPortsAccess().getRule();
 	}
 	
-	//KeyLabels:
-	//	'"labels"' | "'labels'" | 'labels';
+	//KeyLabels: '"labels"' | "'labels'" | 'labels';
 	public KeyLabelsElements getKeyLabelsAccess() {
 		return pKeyLabels;
 	}
@@ -2099,8 +2251,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyLabelsAccess().getRule();
 	}
 	
-	//KeyEdges:
-	//	'"edges"' | "'edges'" | 'edges';
+	//KeyEdges: '"edges"' | "'edges'" | 'edges';
 	public KeyEdgesElements getKeyEdgesAccess() {
 		return pKeyEdges;
 	}
@@ -2110,8 +2261,9 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 	}
 	
 	//KeyLayoutOptions:
-	//	'"layoutOptions"' | "'layoutOptions'" | 'layoutOptions'
-	//	| '"properties"' | "'properties'" | 'properties';
+	//    '"layoutOptions"' | "'layoutOptions'" | 'layoutOptions'
+	//    | '"properties"' | "'properties'" | 'properties'
+	//;
 	public KeyLayoutOptionsElements getKeyLayoutOptionsAccess() {
 		return pKeyLayoutOptions;
 	}
@@ -2120,8 +2272,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyLayoutOptionsAccess().getRule();
 	}
 	
-	//KeyId:
-	//	'"id"' | "'id'" | 'id';
+	//KeyId: '"id"' | "'id'" | 'id';
 	public KeyIdElements getKeyIdAccess() {
 		return pKeyId;
 	}
@@ -2130,8 +2281,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyIdAccess().getRule();
 	}
 	
-	//KeyX:
-	//	'"x"' | "'x'" | 'x';
+	//KeyX: '"x"' | "'x'" | 'x';
 	public KeyXElements getKeyXAccess() {
 		return pKeyX;
 	}
@@ -2140,8 +2290,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyXAccess().getRule();
 	}
 	
-	//KeyY:
-	//	'"y"' | "'y'" | 'y';
+	//KeyY: '"y"' | "'y'" | 'y';
 	public KeyYElements getKeyYAccess() {
 		return pKeyY;
 	}
@@ -2150,8 +2299,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyYAccess().getRule();
 	}
 	
-	//KeyWidth:
-	//	'"width"' | "'width'" | 'width';
+	//KeyWidth: '"width"' | "'width'" | 'width';
 	public KeyWidthElements getKeyWidthAccess() {
 		return pKeyWidth;
 	}
@@ -2160,8 +2308,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyWidthAccess().getRule();
 	}
 	
-	//KeyHeight:
-	//	'"height"' | "'height'" | 'height';
+	//KeyHeight: '"height"' | "'height'" | 'height';
 	public KeyHeightElements getKeyHeightAccess() {
 		return pKeyHeight;
 	}
@@ -2170,8 +2317,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyHeightAccess().getRule();
 	}
 	
-	//KeySources:
-	//	'"sources"' | "'sources'" | 'sources';
+	//KeySources: '"sources"' | "'sources'" | 'sources';
 	public KeySourcesElements getKeySourcesAccess() {
 		return pKeySources;
 	}
@@ -2180,8 +2326,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeySourcesAccess().getRule();
 	}
 	
-	//KeyTargets:
-	//	'"targets"' | "'targets'" | 'targets';
+	//KeyTargets: '"targets"' | "'targets'" | 'targets';
 	public KeyTargetsElements getKeyTargetsAccess() {
 		return pKeyTargets;
 	}
@@ -2190,8 +2335,7 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyTargetsAccess().getRule();
 	}
 	
-	//KeyText:
-	//	'"text"' | "'text'" | 'text';
+	//KeyText: '"text"' | "'text'" | 'text';
 	public KeyTextElements getKeyTextAccess() {
 		return pKeyText;
 	}
@@ -2200,44 +2344,60 @@ public class ElkGraphJsonGrammarAccess extends AbstractGrammarElementFinder {
 		return getKeyTextAccess().getRule();
 	}
 	
-	//terminal ID:
-	//	'^'? ('a'..'z' | 'A'..'Z' | '_') ('a'..'z' | 'A'..'Z' | '_' | '0'..'9')*;
+	//ListValue returns ecore::EJavaObject:
+	//    '[' (ListElement (',' ListElement)*)? ']';
+	public ListValueElements getListValueAccess() {
+		return pListValue;
+	}
+
+	public ParserRule getListValueRule() {
+		return getListValueAccess().getRule();
+	}
+
+	//ListElement:
+	//    SIGNED_INT | FLOAT | STRING | 'true' | 'false' | 'null';
+	public ListElementElements getListElementAccess() {
+		return pListElement;
+	}
+
+	public ParserRule getListElementRule() {
+		return getListElementAccess().getRule();
+	}
+
+	//terminal ID: '^'?('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'_'|'0'..'9')*;
 	public TerminalRule getIDRule() {
 		return gaTerminals.getIDRule();
 	}
 	
-	//terminal INT returns ecore::EInt:
-	//	'0'..'9'+;
+	//terminal INT returns ecore::EInt: ('0'..'9')+;
 	public TerminalRule getINTRule() {
 		return gaTerminals.getINTRule();
 	}
 	
 	//terminal STRING:
-	//	'"' ('\\' . | !('\\' | '"'))* '"' | "'" ('\\' . | !('\\' | "'"))* "'";
+	//            '"' ( '\\' . /* 'b'|'t'|'n'|'f'|'r'|'u'|'"'|"'"|'\\' */ | !('\\'|'"') )* '"' |
+	//            "'" ( '\\' . /* 'b'|'t'|'n'|'f'|'r'|'u'|'"'|"'"|'\\' */ | !('\\'|"'") )* "'"
+	//        ;
 	public TerminalRule getSTRINGRule() {
 		return gaTerminals.getSTRINGRule();
 	}
 	
-	//terminal ML_COMMENT:
-	//	'/*'->'*/';
+	//terminal ML_COMMENT : '/*' -> '*/';
 	public TerminalRule getML_COMMENTRule() {
 		return gaTerminals.getML_COMMENTRule();
 	}
 	
-	//terminal SL_COMMENT:
-	//	'//' !('\n' | '\r')* ('\r'? '\n')?;
+	//terminal SL_COMMENT : '//' !('\n'|'\r')* ('\r'? '\n')?;
 	public TerminalRule getSL_COMMENTRule() {
 		return gaTerminals.getSL_COMMENTRule();
 	}
 	
-	//terminal WS:
-	//	' ' | '\t' | '\r' | '\n'+;
+	//terminal WS         : (' '|'\t'|'\r'|'\n')+;
 	public TerminalRule getWSRule() {
 		return gaTerminals.getWSRule();
 	}
 	
-	//terminal ANY_OTHER:
-	//	.;
+	//terminal ANY_OTHER: .;
 	public TerminalRule getANY_OTHERRule() {
 		return gaTerminals.getANY_OTHERRule();
 	}

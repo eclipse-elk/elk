@@ -1155,10 +1155,10 @@ public class InternalElkGraphJsonLexer extends Lexer {
         try {
             int _type = RULE_SIGNED_INT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalElkGraphJson.g:2527:17: ( ( '+' | '-' )? RULE_INT )
-            // InternalElkGraphJson.g:2527:19: ( '+' | '-' )? RULE_INT
+            // InternalElkGraphJson.g:2670:17: ( ( '+' | '-' )? RULE_INT )
+            // InternalElkGraphJson.g:2670:19: ( '+' | '-' )? RULE_INT
             {
-            // InternalElkGraphJson.g:2527:19: ( '+' | '-' )?
+            // InternalElkGraphJson.g:2670:19: ( '+' | '-' )?
             int alt1=2;
             int LA1_0 = input.LA(1);
 
@@ -1201,10 +1201,10 @@ public class InternalElkGraphJsonLexer extends Lexer {
         try {
             int _type = RULE_FLOAT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalElkGraphJson.g:2529:12: ( ( '+' | '-' )? ( RULE_INT '.' RULE_INT | RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT ) )
-            // InternalElkGraphJson.g:2529:14: ( '+' | '-' )? ( RULE_INT '.' RULE_INT | RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT )
+            // InternalElkGraphJson.g:2672:12: ( ( '+' | '-' )? ( RULE_INT '.' RULE_INT | RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT ) )
+            // InternalElkGraphJson.g:2672:14: ( '+' | '-' )? ( RULE_INT '.' RULE_INT | RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT )
             {
-            // InternalElkGraphJson.g:2529:14: ( '+' | '-' )?
+            // InternalElkGraphJson.g:2672:14: ( '+' | '-' )?
             int alt2=2;
             int LA2_0 = input.LA(1);
 
@@ -1230,12 +1230,12 @@ public class InternalElkGraphJsonLexer extends Lexer {
 
             }
 
-            // InternalElkGraphJson.g:2529:25: ( RULE_INT '.' RULE_INT | RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT )
+            // InternalElkGraphJson.g:2672:25: ( RULE_INT '.' RULE_INT | RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT )
             int alt5=2;
             alt5 = dfa5.predict(input);
             switch (alt5) {
                 case 1 :
-                    // InternalElkGraphJson.g:2529:26: RULE_INT '.' RULE_INT
+                    // InternalElkGraphJson.g:2672:26: RULE_INT '.' RULE_INT
                     {
                     mRULE_INT(); 
                     match('.'); 
@@ -1244,10 +1244,10 @@ public class InternalElkGraphJsonLexer extends Lexer {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2529:48: RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT
+                    // InternalElkGraphJson.g:2672:48: RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT
                     {
                     mRULE_INT(); 
-                    // InternalElkGraphJson.g:2529:57: ( '.' RULE_INT )?
+                    // InternalElkGraphJson.g:2672:57: ( '.' RULE_INT )?
                     int alt3=2;
                     int LA3_0 = input.LA(1);
 
@@ -1256,7 +1256,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
                     }
                     switch (alt3) {
                         case 1 :
-                            // InternalElkGraphJson.g:2529:58: '.' RULE_INT
+                            // InternalElkGraphJson.g:2672:58: '.' RULE_INT
                             {
                             match('.'); 
                             mRULE_INT(); 
@@ -1275,7 +1275,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
                         recover(mse);
                         throw mse;}
 
-                    // InternalElkGraphJson.g:2529:83: ( '+' | '-' )?
+                    // InternalElkGraphJson.g:2672:83: ( '+' | '-' )?
                     int alt4=2;
                     int LA4_0 = input.LA(1);
 
@@ -1324,10 +1324,10 @@ public class InternalElkGraphJsonLexer extends Lexer {
         try {
             int _type = RULE_ID;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalElkGraphJson.g:2531:9: ( ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )* )
-            // InternalElkGraphJson.g:2531:11: ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
+            // InternalElkGraphJson.g:2674:9: ( ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )* )
+            // InternalElkGraphJson.g:2674:11: ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
             {
-            // InternalElkGraphJson.g:2531:11: ( '^' )?
+            // InternalElkGraphJson.g:2674:11: ( '^' )?
             int alt6=2;
             int LA6_0 = input.LA(1);
 
@@ -1336,7 +1336,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
             }
             switch (alt6) {
                 case 1 :
-                    // InternalElkGraphJson.g:2531:11: '^'
+                    // InternalElkGraphJson.g:2674:11: '^'
                     {
                     match('^'); 
 
@@ -1354,7 +1354,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
                 recover(mse);
                 throw mse;}
 
-            // InternalElkGraphJson.g:2531:40: ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
+            // InternalElkGraphJson.g:2674:40: ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
             loop7:
             do {
                 int alt7=2;
@@ -1401,10 +1401,10 @@ public class InternalElkGraphJsonLexer extends Lexer {
     // $ANTLR start "RULE_INT"
     public final void mRULE_INT() throws RecognitionException {
         try {
-            // InternalElkGraphJson.g:2533:19: ( ( '0' .. '9' )+ )
-            // InternalElkGraphJson.g:2533:21: ( '0' .. '9' )+
+            // InternalElkGraphJson.g:2676:19: ( ( '0' .. '9' )+ )
+            // InternalElkGraphJson.g:2676:21: ( '0' .. '9' )+
             {
-            // InternalElkGraphJson.g:2533:21: ( '0' .. '9' )+
+            // InternalElkGraphJson.g:2676:21: ( '0' .. '9' )+
             int cnt8=0;
             loop8:
             do {
@@ -1418,7 +1418,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
 
                 switch (alt8) {
             	case 1 :
-            	    // InternalElkGraphJson.g:2533:22: '0' .. '9'
+                    // InternalElkGraphJson.g:2676:22: '0' .. '9'
             	    {
             	    matchRange('0','9'); 
 
@@ -1448,10 +1448,10 @@ public class InternalElkGraphJsonLexer extends Lexer {
         try {
             int _type = RULE_STRING;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalElkGraphJson.g:2535:13: ( ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' ) )
-            // InternalElkGraphJson.g:2535:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
+            // InternalElkGraphJson.g:2678:13: ( ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' ) )
+            // InternalElkGraphJson.g:2678:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
             {
-            // InternalElkGraphJson.g:2535:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
+            // InternalElkGraphJson.g:2678:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
             int alt11=2;
             int LA11_0 = input.LA(1);
 
@@ -1469,10 +1469,10 @@ public class InternalElkGraphJsonLexer extends Lexer {
             }
             switch (alt11) {
                 case 1 :
-                    // InternalElkGraphJson.g:2535:16: '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"'
+                    // InternalElkGraphJson.g:2678:16: '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"'
                     {
                     match('\"'); 
-                    // InternalElkGraphJson.g:2535:20: ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )*
+                    // InternalElkGraphJson.g:2678:20: ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )*
                     loop9:
                     do {
                         int alt9=3;
@@ -1488,7 +1488,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
 
                         switch (alt9) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:2535:21: '\\\\' .
+                            // InternalElkGraphJson.g:2678:21: '\\\\' .
                     	    {
                     	    match('\\'); 
                     	    matchAny(); 
@@ -1496,7 +1496,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
                     	    }
                     	    break;
                     	case 2 :
-                    	    // InternalElkGraphJson.g:2535:28: ~ ( ( '\\\\' | '\"' ) )
+                            // InternalElkGraphJson.g:2678:28: ~ ( ( '\\\\' | '\"' ) )
                     	    {
                     	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='!')||(input.LA(1)>='#' && input.LA(1)<='[')||(input.LA(1)>=']' && input.LA(1)<='\uFFFF') ) {
                     	        input.consume();
@@ -1521,10 +1521,10 @@ public class InternalElkGraphJsonLexer extends Lexer {
                     }
                     break;
                 case 2 :
-                    // InternalElkGraphJson.g:2535:48: '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\''
+                    // InternalElkGraphJson.g:2678:48: '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\''
                     {
                     match('\''); 
-                    // InternalElkGraphJson.g:2535:53: ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )*
+                    // InternalElkGraphJson.g:2678:53: ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )*
                     loop10:
                     do {
                         int alt10=3;
@@ -1540,7 +1540,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
 
                         switch (alt10) {
                     	case 1 :
-                    	    // InternalElkGraphJson.g:2535:54: '\\\\' .
+                            // InternalElkGraphJson.g:2678:54: '\\\\' .
                     	    {
                     	    match('\\'); 
                     	    matchAny(); 
@@ -1548,7 +1548,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
                     	    }
                     	    break;
                     	case 2 :
-                    	    // InternalElkGraphJson.g:2535:61: ~ ( ( '\\\\' | '\\'' ) )
+                            // InternalElkGraphJson.g:2678:61: ~ ( ( '\\\\' | '\\'' ) )
                     	    {
                     	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='&')||(input.LA(1)>='(' && input.LA(1)<='[')||(input.LA(1)>=']' && input.LA(1)<='\uFFFF') ) {
                     	        input.consume();
@@ -1591,12 +1591,12 @@ public class InternalElkGraphJsonLexer extends Lexer {
         try {
             int _type = RULE_ML_COMMENT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalElkGraphJson.g:2537:17: ( '/*' ( options {greedy=false; } : . )* '*/' )
-            // InternalElkGraphJson.g:2537:19: '/*' ( options {greedy=false; } : . )* '*/'
+            // InternalElkGraphJson.g:2680:17: ( '/*' ( options {greedy=false; } : . )* '*/' )
+            // InternalElkGraphJson.g:2680:19: '/*' ( options {greedy=false; } : . )* '*/'
             {
             match("/*"); 
 
-            // InternalElkGraphJson.g:2537:24: ( options {greedy=false; } : . )*
+            // InternalElkGraphJson.g:2680:24: ( options {greedy=false; } : . )*
             loop12:
             do {
                 int alt12=2;
@@ -1621,7 +1621,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
 
                 switch (alt12) {
             	case 1 :
-            	    // InternalElkGraphJson.g:2537:52: .
+                    // InternalElkGraphJson.g:2680:52: .
             	    {
             	    matchAny(); 
 
@@ -1651,12 +1651,12 @@ public class InternalElkGraphJsonLexer extends Lexer {
         try {
             int _type = RULE_SL_COMMENT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalElkGraphJson.g:2539:17: ( '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )? )
-            // InternalElkGraphJson.g:2539:19: '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )?
+            // InternalElkGraphJson.g:2682:17: ( '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )? )
+            // InternalElkGraphJson.g:2682:19: '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )?
             {
             match("//"); 
 
-            // InternalElkGraphJson.g:2539:24: (~ ( ( '\\n' | '\\r' ) ) )*
+            // InternalElkGraphJson.g:2682:24: (~ ( ( '\\n' | '\\r' ) ) )*
             loop13:
             do {
                 int alt13=2;
@@ -1669,7 +1669,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
 
                 switch (alt13) {
             	case 1 :
-            	    // InternalElkGraphJson.g:2539:24: ~ ( ( '\\n' | '\\r' ) )
+                    // InternalElkGraphJson.g:2682:24: ~ ( ( '\\n' | '\\r' ) )
             	    {
             	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='\t')||(input.LA(1)>='\u000B' && input.LA(1)<='\f')||(input.LA(1)>='\u000E' && input.LA(1)<='\uFFFF') ) {
             	        input.consume();
@@ -1689,7 +1689,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
                 }
             } while (true);
 
-            // InternalElkGraphJson.g:2539:40: ( ( '\\r' )? '\\n' )?
+            // InternalElkGraphJson.g:2682:40: ( ( '\\r' )? '\\n' )?
             int alt15=2;
             int LA15_0 = input.LA(1);
 
@@ -1698,9 +1698,9 @@ public class InternalElkGraphJsonLexer extends Lexer {
             }
             switch (alt15) {
                 case 1 :
-                    // InternalElkGraphJson.g:2539:41: ( '\\r' )? '\\n'
+                    // InternalElkGraphJson.g:2682:41: ( '\\r' )? '\\n'
                     {
-                    // InternalElkGraphJson.g:2539:41: ( '\\r' )?
+                    // InternalElkGraphJson.g:2682:41: ( '\\r' )?
                     int alt14=2;
                     int LA14_0 = input.LA(1);
 
@@ -1709,7 +1709,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
                     }
                     switch (alt14) {
                         case 1 :
-                            // InternalElkGraphJson.g:2539:41: '\\r'
+                            // InternalElkGraphJson.g:2682:41: '\\r'
                             {
                             match('\r'); 
 
@@ -1741,10 +1741,10 @@ public class InternalElkGraphJsonLexer extends Lexer {
         try {
             int _type = RULE_WS;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalElkGraphJson.g:2541:9: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
-            // InternalElkGraphJson.g:2541:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
+            // InternalElkGraphJson.g:2684:9: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
+            // InternalElkGraphJson.g:2684:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
             {
-            // InternalElkGraphJson.g:2541:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
+            // InternalElkGraphJson.g:2684:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
             int cnt16=0;
             loop16:
             do {
@@ -1798,8 +1798,8 @@ public class InternalElkGraphJsonLexer extends Lexer {
         try {
             int _type = RULE_ANY_OTHER;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalElkGraphJson.g:2543:16: ( . )
-            // InternalElkGraphJson.g:2543:18: .
+            // InternalElkGraphJson.g:2686:16: ( . )
+            // InternalElkGraphJson.g:2686:18: .
             {
             matchAny(); 
 
@@ -2290,7 +2290,7 @@ public class InternalElkGraphJsonLexer extends Lexer {
             this.transition = DFA5_transition;
         }
         public String getDescription() {
-            return "2529:25: ( RULE_INT '.' RULE_INT | RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT )";
+            return "2672:25: ( RULE_INT '.' RULE_INT | RULE_INT ( '.' RULE_INT )? ( 'e' | 'E' ) ( '+' | '-' )? RULE_INT )";
         }
     }
     static final String DFA17_eotS =

@@ -14,14 +14,19 @@
  *******************************************************************************/
 package org.eclipse.elk.core.util.persistence;
 
+import java.util.List;
+
 import org.eclipse.elk.core.data.LayoutMetaDataService;
 import org.eclipse.elk.core.util.IDataObject;
 import org.eclipse.elk.core.util.internal.LayoutOptionProxy;
 import org.eclipse.elk.graph.ElkGraphPackage;
+import org.eclipse.elk.graph.impl.ElkPropertyToValueMapEntryImpl;
 import org.eclipse.elk.graph.properties.IProperty;
 import org.eclipse.elk.graph.properties.Property;
 import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EFactory;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.xmi.XMLResource;
 import org.eclipse.emf.ecore.xmi.impl.XMIHelperImpl;
 
@@ -44,6 +49,20 @@ final class ElkGraphXMIHelper extends XMIHelperImpl {
     }
     
     
+    @Override
+    public Object getValue(final EObject object, final EStructuralFeature feature) {
+        Object value = super.getValue(object, feature);
+        if (feature == ElkGraphPackage.Literals.ELK_PROPERTY_TO_VALUE_MAP_ENTRY__VALUE
+                && object instanceof ElkPropertyToValueMapEntryImpl && value instanceof List<?>) {
+            ElkPropertyToValueMapEntryImpl entry = (ElkPropertyToValueMapEntryImpl) object;
+            LayoutOptionProxy literal = LayoutOptionProxy.listLiteral(entry.getKey(), value);
+            if (literal != null) {
+                return literal;
+            }
+        }
+        return value;
+    }
+
     @Override
     protected Object createFromString(final EFactory eFactory, final EDataType eDataType, final String value) {
         // We know how to obtain IProperty and parse option values
