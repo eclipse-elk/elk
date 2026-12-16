@@ -86,12 +86,12 @@ jobs:
     # to build your code.
     # ℹ️ Command-line programs to run using the OS shell.
     # 📚 See https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsrun
-    - name: Set up Java 17
+    - name: Set up Java 25
       if: matrix.language == 'java-kotlin'
       uses: actions/setup-java@v4
       with:
         distribution: zulu
-        java-version: 17
+        java-version: 25
 
     - name: Install Maven
       if: matrix.language == 'java-kotlin'
