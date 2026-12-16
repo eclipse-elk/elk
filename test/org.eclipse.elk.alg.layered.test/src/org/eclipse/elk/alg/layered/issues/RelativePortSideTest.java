@@ -161,6 +161,16 @@ public class RelativePortSideTest {
     /**
      * Lays out a parentless root with boundary ports twice. The flush port stays flush as the
      * direction changes and the other port keeps its explicit offset.
+     *
+     * <pre>
+     * RIGHT                              DOWN
+     * +---------------------------+      +------o flush------+
+     * o flush --&gt; [child] --&gt; offset o     |      v            |
+     * +---------------------------+      |   [child]         |
+     *                                    |      v            |
+     *                                    +-------------------+
+     *                                           o offset
+     * </pre>
      */
     @Test
     public void laysOutBoundaryPortsAgainWithoutDerivingAnOffsetFromTheOldSide() {
@@ -183,6 +193,20 @@ public class RelativePortSideTest {
         assertFalse(flush.hasProperty(LayeredOptions.PORT_BORDER_OFFSET));
     }
 
+    /**
+     * The included compound and its enclosing graph share the root's DOWN direction.
+     * Its BACKWARD port is NORTH, and both edges are routed through it.
+     *
+     * <pre>
+     *          [outside]
+     *              |
+     *              v
+     *     +--------o BACKWARD (NORTH)
+     *     |        v         |
+     *     |     [child]      | compound requests UP
+     *     +------------------+
+     * </pre>
+     */
     @Test
     public void resolvesIncludedCompoundBoundaryInTheSharedDirection() {
         ElkNode graph = graph(Direction.DOWN);
@@ -200,6 +224,16 @@ public class RelativePortSideTest {
         assertFalse(outer.getSections().isEmpty());
     }
 
+    /**
+     * The enclosing graph resolves to RIGHT from its aspect ratio. The separate compound
+     * uses DOWN internally, while its FORWARD port is EAST with or without the outer edge.
+     *
+     * <pre>
+     * +--------------------+
+     * | [child] ----------&gt;o FORWARD (EAST) --&gt; [outside] (optional)
+     * +--------------------+
+     * </pre>
+     */
     @Test
     public void usesEnclosingDirectionForSeparateCompoundBoundary() {
         for (boolean hasOuterEdge : new boolean[] {false, true}) {
@@ -210,6 +244,19 @@ public class RelativePortSideTest {
         }
     }
 
+    /**
+     * The enclosing node is included in the root's RIGHT layout. The separate compound's
+     * FORWARD port therefore resolves to EAST, and the inner and outer edges meet at it.
+     *
+     * <pre>
+     * root RIGHT
+     * +--- enclosing requests DOWN ----------------+
+     * | +-- separate compound DOWN --+             |
+     * | | [child] -------------------&gt;o --&gt; [outside] |
+     * | +-----------------------------+             |
+     * +---------------------------------------------+
+     * </pre>
+     */
     @Test
     public void usesSharedEnclosingDirectionWithinIncludedHierarchy() {
         ElkNode graph = graph(Direction.RIGHT);
