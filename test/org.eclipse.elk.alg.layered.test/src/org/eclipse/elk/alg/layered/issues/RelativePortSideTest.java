@@ -165,7 +165,7 @@ public class RelativePortSideTest {
      * <pre>
      * RIGHT                              DOWN
      * +---------------------------+      +------o flush------+
-     * o flush --&gt; [child] --&gt; offset o     |      v            |
+     * o flush --> [child] --> offset o     |      v            |
      * +---------------------------+      |   [child]         |
      *                                    |      v            |
      *                                    +-------------------+
@@ -230,7 +230,7 @@ public class RelativePortSideTest {
      *
      * <pre>
      * +--------------------+
-     * | [child] ----------&gt;o FORWARD (EAST) --&gt; [outside] (optional)
+     * | [child] ---------->o FORWARD (EAST) --> [outside] (optional)
      * +--------------------+
      * </pre>
      */
@@ -252,7 +252,7 @@ public class RelativePortSideTest {
      * root RIGHT
      * +--- enclosing requests DOWN ----------------+
      * | +-- separate compound DOWN --+             |
-     * | | [child] -------------------&gt;o --&gt; [outside] |
+     * | | [child] ------------------->o --> [outside] |
      * | +-----------------------------+             |
      * +---------------------------------------------+
      * </pre>
