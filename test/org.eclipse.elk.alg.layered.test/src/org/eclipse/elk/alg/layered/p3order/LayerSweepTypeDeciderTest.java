@@ -166,8 +166,9 @@ public class LayerSweepTypeDeciderTest extends TestGraphCreator {
 
     /**
      * A deep nested graph in which every node is connected to every node of the next layer. The number of paths
-     * through it grows exponentially with the number of layers and exceeds the range of an int. There are more paths
-     * from the external ports than from the source node r, so the decision must stay hierarchical.
+     * through it grows exponentially with the number of layers: with 12 layers it exceeds the range of an int, with 23
+     * the range of a long. There are more paths from the external ports than from the source node r, so the decision
+     * must stay hierarchical.
      * 
      * <pre>
      *   _______________________
@@ -179,7 +180,22 @@ public class LayerSweepTypeDeciderTest extends TestGraphCreator {
      */
     @Test
     public void manyPaths_DoNotOverflowIntoBottomUp() throws Exception {
-        final int layerCount = 12;
+        assertFalse(useBottomUpForDenseLayers(12));
+    }
+
+    /** As {@link #manyPaths_DoNotOverflowIntoBottomUp()}, deep enough that the counts exceed the range of a long. */
+    @Test
+    public void moreThanLongPaths_DoNotOverflowIntoBottomUp() throws Exception {
+        assertFalse(useBottomUpForDenseLayers(23));
+    }
+
+    /** As {@link #manyPaths_DoNotOverflowIntoBottomUp()}, far beyond the range of a long. */
+    @Test
+    public void farMoreThanLongPaths_DoNotOverflowIntoBottomUp() throws Exception {
+        assertFalse(useBottomUpForDenseLayers(60));
+    }
+
+    private boolean useBottomUpForDenseLayers(final int layerCount) {
         final int nodesPerLayer = 6;
 
         LNode leftNode = addNodeToLayer(makeLayer());
@@ -227,7 +243,7 @@ public class LayerSweepTypeDeciderTest extends TestGraphCreator {
                 Arrays.asList(new GraphInfoHolder(graph, CrossMinType.BARYCENTER, null)));
         LayerSweepTypeDecider td = new LayerSweepTypeDecider(gd);
         IInitializable.init(Arrays.asList(td), innerGraph.toNodeArray());
-        assertFalse(td.useBottomUp());
+        return td.useBottomUp();
     }
 
 }
