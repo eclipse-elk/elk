@@ -88,6 +88,9 @@ public class BreakingPointProcessor implements ILayoutProcessor<LGraph> {
             improveUnneccesarilyLongEdges(graph, false);
         }
         
+        // #3 remove the layers left empty by the wrapping, or by the improvement moving a breaking point out of them
+        graph.getLayers().removeIf(layer -> layer.getNodes().isEmpty());
+        
         progressMonitor.done();
     }
     
@@ -160,15 +163,6 @@ public class BreakingPointProcessor implements ILayoutProcessor<LGraph> {
             }
             
             idx++;
-        }
-    
-        // remove old layers that are now empty
-        ListIterator<Layer> it = graph.getLayers().listIterator();
-        while (it.hasNext()) {
-            Layer l = it.next();
-            if (l.getNodes().isEmpty()) {
-                it.remove();
-            }
         }
     }
 
