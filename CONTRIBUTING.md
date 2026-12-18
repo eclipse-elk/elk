@@ -24,6 +24,22 @@ For questions regarding layout options, the [reference](https://eclipse.dev/elk/
 can help. In particular you can see what options are supported by which algorithms.
 If these resources are not sufficient to solve your problem, please create an issue using the appropriate template!
 
+If your graph contains private data, recreate the problem with a small synthetic
+graph. Keep the node sizes, port constraints, edges, and layout options that
+trigger the behavior. Open the reduced graph in ELK Live to check that it still
+shows the issue. If the problem only occurs in elkjs, include the package version,
+a minimal call to `layout()`, and the runtime where it reproduces.
+
+## From a reproducer to a regression test
+
+Start with the same input and options that reproduce the issue in ELK Live.
+Add a focused case to the matching algorithm's [test module](test), or to
+[the JSON test module](test/org.eclipse.elk.graph.json.test) if the problem is in
+import or export. Check the behavior that matters to the report, such as port
+side, spacing, or whether layout completes. When practical, check that the case
+fails before the fix and passes afterward. See the [build and test guide](docs/content/documentation/contributors/buildingelk.md)
+for the Maven command and the `elk-models` checkout.
+
 ## Developer resources
 
 Information regarding source code management, builds, and more.
