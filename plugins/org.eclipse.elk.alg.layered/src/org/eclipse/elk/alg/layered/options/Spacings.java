@@ -120,6 +120,10 @@ public final class Spacings {
         nodeTypeSpacing(NodeType.BREAKING_POINT, NodeType.LONG_EDGE, 
                 LayeredOptions.SPACING_EDGE_NODE,
                 LayeredOptions.SPACING_EDGE_NODE_BETWEEN_LAYERS);
+        nodeTypeSpacing(NodeType.BREAKING_POINT, NodeType.NORTH_SOUTH_PORT, 
+                LayeredOptions.SPACING_EDGE_NODE);
+        nodeTypeSpacing(NodeType.BREAKING_POINT, NodeType.EXTERNAL_PORT, 
+                LayeredOptions.SPACING_EDGE_NODE);
         
     }
 
