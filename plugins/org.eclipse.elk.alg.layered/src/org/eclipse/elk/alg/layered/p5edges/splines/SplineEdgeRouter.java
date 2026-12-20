@@ -370,7 +370,9 @@ public final class SplineEdgeRouter implements ILayoutPhase<LayeredPhases, LGrap
         // iterate over all outgoing edges on the left layer.
         if (leftLayer != null) {
             for (final LNode node : leftLayer.getNodes()) { 
-                for (final LPort sourcePort : node.getPorts(PortSide.EAST)) {
+                // edges leaving north or south ports run to the next layer as well
+                for (final LPort sourcePort : Iterables.concat(node.getPorts(PortSide.EAST),
+                        node.getPorts(PortSide.NORTH), node.getPorts(PortSide.SOUTH))) {
                     leftPortsLayer.add(sourcePort);
                     
                     for (final LEdge edge : sourcePort.getOutgoingEdges()) {
