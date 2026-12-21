@@ -245,14 +245,15 @@ public final class ElkUtil {
     }
 
     /**
-     * Resize a node to the given width and height, adjusting port and label positions if needed.
+     * Resize a node to the given width and height, adjusting port and label positions if needed. Ports keep their
+     * relative position along their side, or their absolute one if the node had a width or height of 0 there.
      *
      * @param node a node
      * @param newWidth the new width to set
      * @param newHeight the new height to set
      * @param movePorts whether port positions should be adjusted
      * @param moveLabels whether label positions should be adjusted
-     * @return a vector holding the width and height resizing ratio
+     * @return a vector holding the width and height resizing ratio, which is 1 where the old size was 0
      */
     public static KVector resizeNode(final ElkNode node, final double newWidth, final double newHeight,
             final boolean movePorts, final boolean moveLabels) {
@@ -263,8 +264,9 @@ public final class ElkUtil {
         newSize.x = Math.max(newSize.x, newWidth);
         newSize.y = Math.max(newSize.y, newHeight);
 
-        double widthRatio = newSize.x / oldSize.x;
-        double heightRatio = newSize.y / oldSize.y;
+        // a node without an extent has no relative port positions to keep, and dividing by 0 would make them NaN
+        double widthRatio = oldSize.x == 0 ? 1 : newSize.x / oldSize.x;
+        double heightRatio = oldSize.y == 0 ? 1 : newSize.y / oldSize.y;
         double widthDiff = newSize.x - oldSize.x;
         double heightDiff = newSize.y - oldSize.y;
 
