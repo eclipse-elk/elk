@@ -90,7 +90,7 @@ public class BreakingPointProcessor implements ILayoutProcessor<LGraph> {
         
         // #3 remove the layers left empty by the wrapping, or by the improvement moving a breaking point out of them
         graph.getLayers().removeIf(layer -> layer.getNodes().isEmpty());
-        
+
         progressMonitor.done();
     }
     
