@@ -73,8 +73,11 @@ public class LayerSweepTypeDecider implements IInitializable {
             return false;
         }
 
-        int pathsToRandom = 0;
-        int pathsToHierarchical = 0;
+        // The number of paths grows exponentially with the depth of a densely connected graph and overflows any
+        // integer type. A double only loses precision, which does not matter for the ratio below, and it counts
+        // as elkjs does.
+        double pathsToRandom = 0;
+        double pathsToHierarchical = 0;
 
         List<LNode> nsPortDummies = new ArrayList<>();
         for (LNode[] layer : graphData.currentNodeOrder()) {
@@ -157,9 +160,9 @@ public class LayerSweepTypeDecider implements IInitializable {
      * 
      */
     static class NodeInfo {
-        private int connectedEdges;
-        private int hierarchicalInfluence;
-        private int randomInfluence;
+        private double connectedEdges;
+        private double hierarchicalInfluence;
+        private double randomInfluence;
 
         public void transfer(final NodeInfo nodeInfo) {
             hierarchicalInfluence += nodeInfo.hierarchicalInfluence;
