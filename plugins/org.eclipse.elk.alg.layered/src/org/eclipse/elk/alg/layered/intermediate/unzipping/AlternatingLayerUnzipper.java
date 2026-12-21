@@ -65,7 +65,7 @@ public class AlternatingLayerUnzipper implements ILayoutProcessor<LGraph> {
             if (!isSplittable(graph.getLayers().get(i))) {
                 continue;
             }
-            
+
             int N = getLayerSplitProperty(graph.getLayers().get(i));
             boolean resetOnLongEdges = getResetOnLongEdgesProperty(graph.getLayers().get(i));
             boolean minimizeEdgeLength = getMinimizeEdgeLengthProperty(graph.getLayers().get(i));
@@ -160,7 +160,7 @@ public class AlternatingLayerUnzipper implements ILayoutProcessor<LGraph> {
      * Checks whether the nodes of a layer may end up in different sub-layers. Two kinds of nodes have to stay in one
      * layer: the two ends of an in-layer edge (created for inverted ports and by graph wrapping), and a north/south
      * port dummy and the node it belongs to, which no edge connects.
-     * 
+     *
      * @param layer The layer to check.
      * @return {@code false} if the layer must not be split
      */
