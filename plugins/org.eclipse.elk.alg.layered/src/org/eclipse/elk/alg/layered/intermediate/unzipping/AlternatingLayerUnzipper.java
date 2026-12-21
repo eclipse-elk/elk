@@ -44,7 +44,8 @@ import com.google.common.collect.Lists;
  * <dt>Postconditions:</dt>
  *   <dd>Layers are split up into multiple layers with the nodes alternating between them. For example, if layerSplit
  *   is set to 3 and there are 5 nodes in a layer, then node 1 is placed in sublayer 1, node 2 in sublayer 2, node 3 in
- *   sublayer 3, node 4 in sublayer 1 and node 5 in sublayer 2.</dd>
+ *   sublayer 3, node 4 in sublayer 1 and node 5 in sublayer 2. Layers with in-layer edges or north/south port dummies
+ *   are left whole.</dd>
  * <dt>Slots:</dt>
  *   <dd>Before phase 4.</dd>
  * <dt>Same-slot dependencies:</dt>
@@ -61,6 +62,10 @@ public class AlternatingLayerUnzipper implements ILayoutProcessor<LGraph> {
         List<Pair<Layer, Integer>> newLayers = new ArrayList<>();
         for (int i = 0; i < graph.getLayers().size(); i++) {
             
+            if (!isSplittable(graph.getLayers().get(i))) {
+                continue;
+            }
+
             int N = getLayerSplitProperty(graph.getLayers().get(i));
             boolean resetOnLongEdges = getResetOnLongEdgesProperty(graph.getLayers().get(i));
             boolean minimizeEdgeLength = getMinimizeEdgeLengthProperty(graph.getLayers().get(i));
@@ -149,6 +154,28 @@ public class AlternatingLayerUnzipper implements ILayoutProcessor<LGraph> {
         }
         
         
+    }
+
+    /**
+     * Checks whether the nodes of a layer may end up in different sub-layers. Two kinds of nodes have to stay in one
+     * layer: the two ends of an in-layer edge (created for inverted ports and by graph wrapping), and a north/south
+     * port dummy and the node it belongs to, which no edge connects.
+     *
+     * @param layer The layer to check.
+     * @return {@code false} if the layer must not be split
+     */
+    private boolean isSplittable(Layer layer) {
+        for (LNode node : layer) {
+            if (node.getType() == NodeType.NORTH_SOUTH_PORT) {
+                return false;
+            }
+            for (LEdge edge : node.getOutgoingEdges()) {
+                if (edge.isInLayerEdge()) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     /**
