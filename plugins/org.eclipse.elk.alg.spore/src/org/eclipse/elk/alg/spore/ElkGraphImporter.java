@@ -14,6 +14,8 @@
  *******************************************************************************/
 package org.eclipse.elk.alg.spore;
 
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -38,6 +40,7 @@ import org.eclipse.elk.core.util.ElkUtil;
 import org.eclipse.elk.core.util.Pair;
 import org.eclipse.elk.core.util.adapters.ElkGraphAdapters;
 import org.eclipse.elk.core.util.adapters.ElkGraphAdapters.ElkGraphAdapter;
+import org.eclipse.elk.graph.ElkBendPoint;
 import org.eclipse.elk.graph.ElkEdge;
 import org.eclipse.elk.graph.ElkEdgeSection;
 import org.eclipse.elk.graph.ElkNode;
@@ -283,32 +286,81 @@ public class ElkGraphImporter implements IGraphImporter<ElkNode> {
             maxY = Math.max(maxY, elkNode.getY() + elkNode.getHeight());
         }
         
+        routeEdges();
+        // Self-loops can extend beyond the bounding box of the nodes.
+        for (ElkEdge edge : elkGraph.getContainedEdges()) {
+            List<ElkEdgeSection> sections = edge.getSections();
+            ElkEdgeSection section = sections.get(0);
+            minX = Math.min(minX, Math.min(section.getStartX(), section.getEndX()));
+            minY = Math.min(minY, Math.min(section.getStartY(), section.getEndY()));
+            maxX = Math.max(maxX, Math.max(section.getStartX(), section.getEndX()));
+            maxY = Math.max(maxY, Math.max(section.getStartY(), section.getEndY()));
+            List<ElkBendPoint> bends = section.getBendPoints();
+            for (ElkBendPoint bend : bends) {
+                minX = Math.min(minX, bend.getX());
+                minY = Math.min(minY, bend.getY());
+                maxX = Math.max(maxX, bend.getX());
+                maxY = Math.max(maxY, bend.getY());
+            }
+        }
+
         // set new dimensions of parent node
         ElkPadding padding = elkGraph.getProperty(SporeCompactionOptions.PADDING);
         ElkUtil.resizeNode(elkGraph, maxX - minX + padding.getHorizontal(), 
                 maxY - minY + padding.getVertical(), true, true);
         ElkUtil.translate(elkGraph, -minX + padding.left, -minY + padding.top);
-        
-        // update edges and route them as straight lines
+    }
+
+    /** 
+     * Update edges and route them as straight lines, except for self-loops, which are routed outside their nodes.
+     **/
+    private void routeEdges() {
+        Map<ElkNode, Integer> loopIndices = new LinkedHashMap<>();
+        double edgeSpacing = elkGraph.getProperty(CoreOptions.SPACING_EDGE_EDGE);
+        double nodeSpacing = elkGraph.getProperty(CoreOptions.SPACING_EDGE_NODE);
         for (ElkEdge e : elkGraph.getContainedEdges()) {
-            ElkEdgeSection kedgeSection = ElkGraphUtil.firstEdgeSection(e, true, true);
-            
             ElkNode source = ElkGraphUtil.getSourceNode(e);
-            ElkNode target = ElkGraphUtil.getTargetNode(e);
-            KVector startLocation = new KVector(source.getX() + source.getWidth() / 2,
-                    source.getY() + source.getHeight() / 2);
-            KVector endLocation = new KVector(target.getX() + target.getWidth() / 2,
-                    target.getY() + target.getHeight() / 2);
-            
-            KVector uv = endLocation.clone().sub(startLocation);
-            ElkMath.clipVector(uv, source.getWidth(), source.getHeight());
-            startLocation.add(uv);
-            KVector vu = startLocation.clone().sub(endLocation);
-            ElkMath.clipVector(vu, target.getWidth(), target.getHeight());
-            endLocation.add(vu);
-            
-            kedgeSection.setStartLocation(startLocation.x, startLocation.y);
-            kedgeSection.setEndLocation(endLocation.x, endLocation.y);
+            if (source == ElkGraphUtil.getTargetNode(e)) {
+                int index = loopIndices.getOrDefault(source, 0);
+                routeSelfLoop(e, source, nodeSpacing + index * edgeSpacing);
+                loopIndices.put(source, index + 1);
+            } else {
+                routeEdge(e);
+            }
         }
+    }
+
+    private void routeEdge(final ElkEdge e) {
+    	ElkEdgeSection kedgeSection = ElkGraphUtil.firstEdgeSection(e, true, true);
+        
+        ElkNode source = ElkGraphUtil.getSourceNode(e);
+        ElkNode target = ElkGraphUtil.getTargetNode(e);
+        KVector startLocation = new KVector(source.getX() + source.getWidth() / 2,
+                source.getY() + source.getHeight() / 2);
+        KVector endLocation = new KVector(target.getX() + target.getWidth() / 2,
+                target.getY() + target.getHeight() / 2);
+        
+        KVector uv = endLocation.clone().sub(startLocation);
+        ElkMath.clipVector(uv, source.getWidth(), source.getHeight());
+        startLocation.add(uv);
+        KVector vu = startLocation.clone().sub(endLocation);
+        ElkMath.clipVector(vu, target.getWidth(), target.getHeight());
+        endLocation.add(vu);
+        
+        kedgeSection.setStartLocation(startLocation.x, startLocation.y);
+        kedgeSection.setEndLocation(endLocation.x, endLocation.y);
+    }
+
+    private void routeSelfLoop(final ElkEdge edge, final ElkNode sourceAndTargetNode, final double spacingFromNode) {
+        ElkEdgeSection section = ElkGraphUtil.firstEdgeSection(edge, true, true);
+        // A nonzero extent also gives loops on point-sized nodes a visible route.
+        double extent = Math.max(1, spacingFromNode);
+        double centerX = sourceAndTargetNode.getX() + sourceAndTargetNode.getWidth() / 2;
+        double anchorOffset = sourceAndTargetNode.getWidth() / 6;
+        double bendOffset = Math.max(anchorOffset, extent / 2);
+        section.setStartLocation(centerX - anchorOffset, sourceAndTargetNode.getY());
+        section.setEndLocation(centerX + anchorOffset, sourceAndTargetNode.getY());
+        ElkGraphUtil.createBendPoint(section, centerX - bendOffset, sourceAndTargetNode.getY() - extent);
+        ElkGraphUtil.createBendPoint(section, centerX + bendOffset, sourceAndTargetNode.getY() - extent);
     }
 }
