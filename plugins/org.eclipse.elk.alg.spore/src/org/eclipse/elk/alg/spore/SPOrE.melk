@@ -30,9 +30,14 @@ algorithm sporeOverlap(OverlapRemovalLayoutProvider) {
         "A node overlap removal algorithm proposed by Nachmanson et al. in \"Node overlap removal 
          by growing a tree\"."
     preview images/overlap-removal.png
+    features self_loops, multi_edges
     supports underlyingLayoutAlgorithm
     supports org.eclipse.elk.padding = new ElkPadding(8)
     supports org.eclipse.elk.spacing.nodeNode = 8
+    supports org.eclipse.elk.spacing.edgeEdge
+        documentation "Additional outward distance between successive self-loops on the same node. A zero value makes their routes coincide. For multiple connections between the same pair of nodes, including opposite directions, this also controls the horizontal or vertical spacing between their bend points. Connection i among n connections in model order uses the offset (i - (n - 1) / 2) * spacing.edgeEdge. For example, two opposite connections with value 24 use offsets -12 and +12. Single connections remain straight. This is not a minimum distance along the entire routes. Edges may still overlap other nodes."
+    supports org.eclipse.elk.spacing.edgeNode
+        documentation "Distance above the node used to route its first self-loop. The loop with index k, starting at zero, is routed at max(1, spacing.edgeNode + k * spacing.edgeEdge) above the node. For example, values 27 and 24 place successive loops at distances 27, 51, and 75. This option does not affect ordinary connections. Self-loops may still overlap other nodes."
     supports structure.structureExtractionStrategy
     supports overlapRemoval.maxIterations
     supports overlapRemoval.runScanline
@@ -48,6 +53,7 @@ algorithm sporeCompaction(ShrinkTreeLayoutProvider) {
          The relocation of diagram elements is based on contracting a spanning tree."
     preview images/compaction-example.png
     documentation "@spore.md"
+    features self_loops, multi_edges
     supports underlyingLayoutAlgorithm
     supports processingOrder.treeConstruction
     supports processingOrder.spanningTreeCostFunction
@@ -55,6 +61,10 @@ algorithm sporeCompaction(ShrinkTreeLayoutProvider) {
     supports processingOrder.rootSelection
     supports org.eclipse.elk.padding = new ElkPadding(8)
     supports org.eclipse.elk.spacing.nodeNode = 8
+    supports org.eclipse.elk.spacing.edgeEdge
+        documentation "Additional outward distance between successive self-loops on the same node. A zero value makes their routes coincide. For multiple connections between the same pair of nodes, including opposite directions, this also controls the horizontal or vertical spacing between their bend points. Connection i among n connections in model order uses the offset (i - (n - 1) / 2) * spacing.edgeEdge. For example, two opposite connections with value 24 use offsets -12 and +12. Single connections remain straight. This is not a minimum distance along the entire routes. Edges may still overlap other nodes."
+    supports org.eclipse.elk.spacing.edgeNode
+        documentation "Distance above the node used to route its first self-loop. The loop with index k, starting at zero, is routed at max(1, spacing.edgeNode + k * spacing.edgeEdge) above the node. For example, values 27 and 24 place successive loops at distances 27, 51, and 75. This option does not affect ordinary connections. Self-loops may still overlap other nodes."
     supports structure.structureExtractionStrategy
     supports compaction.compactionStrategy
     supports compaction.orthogonal
