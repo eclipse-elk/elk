@@ -96,7 +96,7 @@ Number returns ecore::EDouble:
     SIGNED_INT | FLOAT;
 
 Property returns ElkPropertyToValueMapEntry:
-    key=PropertyKey ':' (value=StringValue | value=QualifiedIdValue | value=NumberValue | value=BooleanValue | 'null');
+    key=PropertyKey ':' (value=StringValue | value=QualifiedIdValue | value=NumberValue | value=BooleanValue | value=ListValue | 'null');
 
 PropertyKey returns IProperty hidden():
     ID ('.' ID)*;
@@ -118,3 +118,9 @@ terminal SIGNED_INT returns ecore::EInt:
 
 terminal FLOAT returns ecore::EDouble: 
     ('+'|'-')? (INT '.' INT | INT ('.' INT)? ('e'|'E') ('+'|'-')? INT);
+
+ListValue returns ecore::EJavaObject:
+    '[' (ListElement (',' ListElement)*)? ']';
+
+ListElement:
+    SIGNED_INT | FLOAT | STRING | 'true' | 'false' | 'null' | QualifiedId;

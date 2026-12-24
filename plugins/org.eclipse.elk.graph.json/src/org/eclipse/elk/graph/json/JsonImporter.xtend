@@ -19,8 +19,11 @@ import com.google.common.collect.HashBiMap
 import com.google.common.collect.HashMultimap
 import com.google.common.collect.Maps
 import com.google.common.collect.Multimap
+import java.util.ArrayList
 import java.util.Map
 import org.eclipse.elk.core.data.LayoutMetaDataService
+import org.eclipse.elk.core.data.LayoutOptionData
+import org.eclipse.elk.core.data.LayoutOptionData.Type
 import org.eclipse.elk.core.options.CoreOptions
 import org.eclipse.elk.core.options.EdgeCoords
 import org.eclipse.elk.core.options.ShapeCoords
@@ -436,8 +439,7 @@ final class JsonImporter {
         if (layoutOptions !== null) {
             val opts = layoutOptions
             opts?.keysJsonObj?.forEach[ k |
-                val value = opts.getJsonObj(k)?.stringVal
-                layoutData.setOption(k, value)
+                layoutData.setOption(opts, k)
             ]
         }
     }
@@ -453,21 +455,46 @@ final class JsonImporter {
             val individualSpacings = layoutData.getProperty(CoreOptions.SPACING_INDIVIDUAL);
             val opts = jsonIndividualSpacings
             opts?.keysJsonObj?.forEach[ k |
-                val value = opts.getJsonObj(k)?.stringVal
-                individualSpacings.setOption(k, value)
+                individualSpacings.setOption(opts, k)
             ]
         }
     }
        
-    private def setOption(IPropertyHolder e, String id, String value) {
-        val optionData = LayoutMetaDataService.instance.getOptionDataBySuffix(id)
-        if (optionData !== null) {
-            val parsed = optionData.parseValue(value)
+    private def void setOption(IPropertyHolder holder, Object options, String id) {
+        val option = LayoutMetaDataService.instance.getOptionDataBySuffix(id)
+        if (option !== null) {
+            val parsed = option.parseLayoutOptionValue(options, id)
             if (parsed !== null) {
-                e.setProperty(optionData, parsed)
+                holder.setProperty(option, parsed)
             }
         }
-    } 
+    }
+
+    /**
+     * Parses the option at {@code id} in the given JSON object. Returns {@code null} if the value cannot be parsed.
+     */
+    def Object parseLayoutOptionValue(LayoutOptionData option, Object options, String id) {
+        val value = options.toJsonObject.getJsonObj(id)
+        val array = value.optLayoutOptionArray
+        if (option.type === Type.LIST) {
+            if (array === null || !option.canParseValue) {
+                return null
+            }
+            val elements = new ArrayList<Object>(array.sizeJsonArr)
+            for (i : 0 ..< array.sizeJsonArr) {
+                val element = option.parseListElement(array.getJsonArr(i).layoutOptionLiteral)
+                if (element === null) {
+                    return null
+                }
+                elements.add(element)
+            }
+            return elements
+        }
+        if (array === null) {
+            return option.parseValue(value?.stringVal)
+        }
+        return null
+    }
 
     private def transformLabels(Object jsonObjA, ElkGraphElement element) {
         val jsonObj = jsonObjA.toJsonObject

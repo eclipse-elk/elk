@@ -44,6 +44,8 @@ class PropertyKeyValueConverter extends AbstractValueConverter<IProperty<?>> {
     override toString(IProperty<?> value) throws ValueConverterException {
         if (value === null)
             throw new ValueConverterException("IProperty value may not be null.", null, null)
+        if (value.id.unquoteIfNecessary != value.id)
+            return value.id
         val metaDataService = LayoutMetaDataService.instance
         val split = Strings.split(value.id, '.')
         var String suffix
@@ -57,7 +59,7 @@ class PropertyKeyValueConverter extends AbstractValueConverter<IProperty<?>> {
             val knownOption = metaDataService.getOptionDataBySuffix(suffix)
             // make sure to always add the option's group
             if (knownOption !== null && (knownOption.group.nullOrEmpty || suffix.contains(knownOption.group)))
-                return suffix
+                return if (suffix.contains('.')) '"' + suffix + '"' else suffix
         }
         return '"' + split.map[idValueConverter.toString(it)].join('.') + '"'
     }
