@@ -30,8 +30,8 @@
     <maven.compiler.release>${targetJdk}</maven.compiler.release>
     <maven.compiler.source>${targetJdk}</maven.compiler.source>
     <maven.compiler.target>${targetJdk}</maven.compiler.target>
-    <tycho-version>4.0.13</tycho-version>
-    <xtext-version>2.36.0</xtext-version>
+    <tycho-version>5.0.4</tycho-version>
+    <xtext-version>2.45.0</xtext-version>
     <elk-version>${project.version}</elk-version>
 
     <!-- chsch: copied from https://eclipse.googlesource.com/recommenders/org.eclipse.recommenders/+/3dae4575d3370da2da25a1cbce3dfcff198f0611/features/pom.xml -->
@@ -297,6 +297,8 @@
         <version>${tycho-version}</version>
         <configuration>
           <requireEagerResolve>true</requireEagerResolve>
+          <!-- Eclipse 2026-12 requires Java 25 for target-platform resolution. -->
+          <executionEnvironment>JavaSE-25</executionEnvironment>
           <target>
             <artifact>
               <groupId>org.eclipse.elk</groupId>
@@ -414,7 +416,7 @@
 
         <!-- Maven Xtend plugin to tell maven how to compile Xtend code -->
         <plugin>
-          <groupId>org.eclipse.xtend</groupId>
+          <groupId>org.eclipse.xtext</groupId>
           <artifactId>xtend-maven-plugin</artifactId>
           <version>${xtext-version}</version>
           <configuration>
@@ -533,7 +535,7 @@
                   <pluginExecutionFilter>
                     <groupId>org.eclipse.tycho</groupId>
                     <artifactId>target-platform-configuration</artifactId>
-                    <versionRange>[4.0.13,)</versionRange>
+                    <versionRange>[5.0.4,)</versionRange>
                     <goals>
                       <goal>target-platform</goal>
                     </goals>
